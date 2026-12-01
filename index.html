@@ -553,7 +553,10 @@
       white-space: nowrap;
     }
     .pay-btn.active, .delivery-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .pay-btn.promo-pay { border-color: rgba(74, 222, 128, 0.35); }
+    .pay-btn.promo-pay.active { border-color: var(--green); background: var(--green-soft); }
     .pay-btn span, .delivery-btn .opt-sub { font-size: 12px; color: var(--hint); text-align: right; white-space: nowrap; }
+    .pay-btn.promo-pay span { color: var(--green); font-weight: 700; }
     .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; }
     .delivery-sub { font-size: 11px; color: var(--hint); font-weight: 500; }
     .free-badge {
@@ -704,6 +707,11 @@
       background: rgba(249, 115, 22, 0.22);
       border: 1px solid rgba(251, 146, 60, 0.35);
     }
+    .promo-badge.green {
+      color: #bbf7d0;
+      background: var(--green-soft);
+      border: 1px solid rgba(74, 222, 128, 0.32);
+    }
     .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
     .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; }
     .promo-desc { font-size: 13px; color: #d4d4d8; line-height: 1.5; }
@@ -785,6 +793,27 @@
       line-height: 1.55;
     }
     .accordion-body b { color: var(--text); }
+
+    /* Блоки сравнения в Инфо */
+    .diff-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .diff-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      line-height: 1.48;
+    }
+    .diff-item-title {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 13px;
+    }
 
     /* Компактный список условий в одну строку */
     .combo-lines {
@@ -966,6 +995,27 @@
     <details class="accordion-card">
       <summary>
         <div class="acc-left">
+          <div class="promo-badge green" style="margin-bottom: 5px;">🎓 Ежемесячная акция</div>
+          <div class="promo-title">Оплата «До стипендии»</div>
+          <div class="acc-sub">С 1-го по 15-е число • 0 BYN доплат</div>
+        </div>
+        <span class="acc-toggle">
+          <span class="acc-label-closed">Подробнее</span>
+          <span class="acc-label-open">Скрыть</span>
+          <span class="acc-arrow">▾</span>
+        </span>
+      </summary>
+      <div class="accordion-body">
+        Каждый месяц <b>с 1-го по 15-е число</b> вместо обычного «В долг» в корзине появляется оплата <b>«До стипендии»</b>:<br><br>
+        • Забираешь товар прямо сейчас, а платишь в день стипендии.<br>
+        • <b>Без доплат (0 BYN сверху)</b> — и наличкой, и переводом на карту.<br>
+        • С 16-го числа в корзине снова возвращается обычный «В долг» (+1 BYN за позицию).
+      </div>
+    </details>
+
+    <details class="accordion-card">
+      <summary>
+        <div class="acc-left">
           <div class="promo-badge" style="margin-bottom: 5px;">🎁 Акция 1</div>
           <div class="promo-title">Комплект: Жижа + картридж</div>
           <div class="acc-sub">Скидка до −2 BYN</div>
@@ -1052,8 +1102,38 @@
     <details class="accordion-card">
       <summary>
         <div class="acc-left">
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">❓ В чём разница: В долг / Бронь / До стипендии</div>
+          <div class="acc-sub">Чтобы не запутаться при заказе</div>
+        </div>
+        <span class="acc-toggle">
+          <span class="acc-label-closed">Подробнее</span>
+          <span class="acc-label-open">Скрыть</span>
+          <span class="acc-arrow">▾</span>
+        </span>
+      </summary>
+      <div class="accordion-body">
+        <div class="diff-list">
+          <div class="diff-item">
+            <div class="diff-item-title">🤝 В долг (с 16-го числа до конца месяца)</div>
+            Товар уже в наличии — забираешь сейчас, а отдаёшь деньги в течение недели. Доплата <b>+1 BYN за каждую позицию</b> (наличкой или на карту).
+          </div>
+          <div class="diff-item">
+            <div class="diff-item-title">🎓 До стипендии (с 1-го по 15-е число)</div>
+            Ежемесячная акция вместо обычного «В долг»: забираешь товар сейчас, а платишь в день стипендии. <b>Без доплат (0 BYN)</b> — хоть наличкой, хоть на карту. С 16-го числа снова возвращается обычный «В долг».
+          </div>
+          <div class="diff-item">
+            <div class="diff-item-title">⏳ Бронь</div>
+            Предзаказ на товары, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="accordion-card">
+      <summary>
+        <div class="acc-left">
           <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">💳 Способы оплаты</div>
-          <div class="acc-sub">Наличка, карта, в долг</div>
+          <div class="acc-sub">Наличка, карта, до стипендии, в долг</div>
         </div>
         <span class="acc-toggle">
           <span class="acc-label-closed">Подробнее</span>
@@ -1064,8 +1144,8 @@
       <div class="accordion-body">
         1. <b>Наличкой</b> — без доплат.<br>
         2. <b>На карту</b> — +1 BYN к заказу.<br>
-        3. <b>В долг (до недели)</b> — +1 BYN за позиц.<br>
-        4. <b>В долг + на карту</b> — +1 BYN за позиц.
+        3. <b>До стипендии (1–15 числа)</b> — <b>без доплат (0 BYN)</b>, наличкой или на карту.<br>
+        4. <b>В долг (16–31 числа, до недели)</b> — +1 BYN за позиц. (наличкой или на карту).
         <div class="ps-note">Комиссии не распространяются на под-системы и услуги.</div>
       </div>
     </details>
@@ -1157,20 +1237,7 @@
 
       <div class="box-card">
         <div class="pay-label">Способ оплаты</div>
-        <div class="pay-options">
-          <button class="pay-btn active" onclick="selectPayment('cash', 'Наличкой', this)">
-            💵 Наличкой <span>без доплат</span>
-          </button>
-          <button class="pay-btn" onclick="selectPayment('card', 'На карту', this)">
-            💳 На карту <span>+1 BYN к заказу</span>
-          </button>
-          <button class="pay-btn" onclick="selectPayment('debt', 'В долг (до недели)', this)">
-            🤝 В долг (до недели) <span>+1 BYN за позиц.</span>
-          </button>
-          <button class="pay-btn" onclick="selectPayment('debt_card', 'В долг + на карту', this)">
-            🤝💳 В долг + на карту <span>+1 BYN за позиц.</span>
-          </button>
-        </div>
+        <div class="pay-options" id="pay-options"></div>
       </div>
 
       <div class="box-card">
@@ -1258,6 +1325,12 @@
 
     function isBronProduct(p) {
       return p.category === "Бронь";
+    }
+
+    // Акция «До стипендии» активна автоматически с 1-го по 15-е число каждого месяца
+    function isStipendPromoPeriod() {
+      const day = new Date().getDate();
+      return day >= 1 && day <= 15;
     }
 
     const PRODUCTS = [
@@ -1390,6 +1463,46 @@
       try { if (tg) tg.HapticFeedback.impactOccurred("light"); } catch (e) {}
     }
 
+    function renderPaymentOptions() {
+      const container = document.getElementById("pay-options");
+      if (!container) return;
+
+      const stipendActive = isStipendPromoPeriod();
+      const options = [
+        { code: "cash", label: "Наличкой", title: "💵 Наличкой", sub: "без доплат", promo: false },
+        { code: "card", label: "На карту", title: "💳 На карту", sub: "+1 BYN к заказу", promo: false }
+      ];
+
+      if (stipendActive) {
+        options.push({
+          code: "stipend",
+          label: "До стипендии (нал / карта)",
+          title: "🎓 До стипендии (нал / карта)",
+          sub: "без доплат • 1–15 числа",
+          promo: true
+        });
+      } else {
+        options.push(
+          { code: "debt", label: "В долг (до недели)", title: "🤝 В долг (до недели)", sub: "+1 BYN за позиц.", promo: false },
+          { code: "debt_card", label: "В долг + на карту", title: "🤝💳 В долг + на карту", sub: "+1 BYN за позиц.", promo: false }
+        );
+      }
+
+      if (!options.some(o => o.code === paymentCode)) {
+        paymentCode = "cash";
+        paymentMethod = "Наличкой";
+      }
+
+      container.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "pay-btn" + (opt.promo ? " promo-pay" : "") + (opt.code === paymentCode ? " active" : "");
+        btn.innerHTML = `${opt.title} <span>${opt.sub}</span>`;
+        btn.onclick = () => selectPayment(opt.code, opt.label, btn);
+        container.appendChild(btn);
+      });
+    }
+
     function onPromoType() {
       const inputEl = document.getElementById("promo-input");
       const errorEl = document.getElementById("promo-error");
@@ -1483,6 +1596,7 @@
 
     function openCart() {
       isCartOpen = true;
+      renderPaymentOptions();
       renderCart();
       document.getElementById("cart-backdrop").classList.add("open");
       document.getElementById("cart-drawer").classList.add("open");
@@ -1734,7 +1848,7 @@
       const promoApplied = Boolean(appliedPromo) && baseTotal > 0;
       const promoDiscount = promoApplied ? PROMO_DISCOUNT_AMOUNT : 0;
 
-      // Комиссии с учётом правил для Брони
+      // Комиссии: «До стипендии» (stipend) — всегда 0 BYN
       let fee = 0;
       if (paymentCode === "card") {
         fee = (regularEligibleCount > 0 || bronCount > 0) ? 1 : 0;
@@ -1742,6 +1856,8 @@
         fee = regularEligibleCount;
       } else if (paymentCode === "debt_card") {
         fee = regularEligibleCount > 0 ? regularEligibleCount : (bronCount > 0 ? 1 : 0);
+      } else if (paymentCode === "stipend") {
+        fee = 0;
       }
 
       const { onlyBron } = getCartFlags();
@@ -1787,6 +1903,7 @@
         ${comboDiscount > 0 ? `<div class="summary-row discount"><span>🎁 Комплект</span><span>−${formatPrice(comboDiscount)} BYN</span></div>` : ""}
         ${neighborDiscount > 0 ? `<div class="summary-row discount"><span>👥 Соседи</span><span>−${formatPrice(neighborDiscount)} BYN</span></div>` : ""}
         ${promoDiscount > 0 ? `<div class="summary-row discount"><span>🏷️ Промокод</span><span>−${formatPrice(promoDiscount)} BYN</span></div>` : ""}
+        ${paymentCode === "stipend" ? `<div class="summary-row discount"><span>🎓 До стипендии</span><span>Без доплат</span></div>` : ""}
         ${fee > 0 ? `<div class="summary-row"><span>Комиссия</span><span>+${formatPrice(fee)} BYN</span></div>` : ""}
         <div class="summary-row total"><span>Итого к оплате</span><span>${formatPrice(total)} BYN</span></div>
       `;
@@ -1970,6 +2087,7 @@
 
     applyCategoryTheme();
     renderCategories();
+    renderPaymentOptions();
     renderCatalog();
     renderCart();
     syncStocksFromSheet();
