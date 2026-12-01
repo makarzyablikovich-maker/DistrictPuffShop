@@ -555,9 +555,9 @@
     .pay-btn.active, .delivery-btn.active { border-color: var(--accent); background: var(--accent-soft); }
     .pay-btn.promo-pay { border-color: rgba(74, 222, 128, 0.35); }
     .pay-btn.promo-pay.active { border-color: var(--green); background: var(--green-soft); }
-    .pay-btn span, .delivery-btn .opt-sub { font-size: 12px; color: var(--hint); text-align: right; white-space: nowrap; }
+    .pay-btn span, .delivery-btn .opt-sub { font-size: 12px; color: var(--hint); text-align: right; white-space: nowrap; flex-shrink: 0; }
     .pay-btn.promo-pay span { color: var(--green); font-weight: 700; }
-    .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+    .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; min-width: 0; }
     .delivery-sub { font-size: 11px; color: var(--hint); font-weight: 500; }
     .free-badge {
       font-size: 11px;
@@ -1477,8 +1477,9 @@
         options.push({
           code: "stipend",
           label: "До стипендии (нал / карта)",
-          title: "🎓 До стипендии (нал / карта)",
-          sub: "без доплат • 1–15 числа",
+          title: "🎓 До стипендии",
+          hint: "нал / карта • 1–15 числа",
+          sub: "без доплат",
           promo: true
         });
       } else {
@@ -1497,7 +1498,9 @@
       options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "pay-btn" + (opt.promo ? " promo-pay" : "") + (opt.code === paymentCode ? " active" : "");
-        btn.innerHTML = `${opt.title} <span>${opt.sub}</span>`;
+        btn.innerHTML = opt.hint
+          ? `<div class="delivery-left"><div>${opt.title}</div><div class="delivery-sub">${opt.hint}</div></div><span>${opt.sub}</span>`
+          : `${opt.title} <span>${opt.sub}</span>`;
         btn.onclick = () => selectPayment(opt.code, opt.label, btn);
         container.appendChild(btn);
       });
