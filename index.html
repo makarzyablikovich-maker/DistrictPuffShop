@@ -1235,19 +1235,19 @@
         </div>
       </div>
 
-      <div class="box-card">
+      <div class="box-card" id="payment-box">
         <div class="pay-label">Способ оплаты</div>
         <div class="pay-options" id="pay-options"></div>
       </div>
 
-      <div class="box-card">
+      <div class="box-card" id="comment-box">
         <div class="pay-label">Комментарий к заказу</div>
         <input type="text" class="comment-input" id="comment" placeholder="Куда доставить и во сколько?" />
         <div class="comment-helper" id="comment-helper">Детали уточним с менеджером</div>
       </div>
 
       <!-- Плашка расчёта со встроенным компактным промокодом -->
-      <div class="box-card">
+      <div class="box-card" id="summary-box">
         <div class="summary-promo">
           <div class="promo-row">
             <input type="text" class="comment-input promo-compact" id="promo-input" placeholder="Промокод (если есть)" oninput="onPromoType()" />
@@ -1340,11 +1340,7 @@
       { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 1 },
       { id: 4, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Красная слива нектарин", price: 17, oldPrice: 20, stock: 1 },
 
-      // Классика
-      { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 1 },
-      { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 1 },
-      { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 2 },
-      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 1 },
+      // Классика (Catswill сверху)
       { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 1 },
       { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
       { id: 19, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Киви лёд кислинка", price: 15, oldPrice: null, stock: 1 },
@@ -1355,6 +1351,10 @@
       { id: 24, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислое земляничное мохито", price: 15, oldPrice: null, stock: 1 },
       { id: 25, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислый скитлс виноград ежевика", price: 15, oldPrice: null, stock: 1 },
       { id: 35, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 2 },
+      { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 1 },
+      { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 1 },
+      { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 2 },
+      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 1 },
 
       // Крепкие
       { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 1 },
@@ -1547,23 +1547,56 @@
     function getCartFlags() {
       let hasBron = false;
       let hasRegular = false;
+      let hasFreeService = false;
+      let hasNonService = false;
       cart.forEach((qty, id) => {
         if (qty <= 0) return;
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return;
         if (isBronProduct(p)) hasBron = true;
         else hasRegular = true;
+        if (p.category === "Услуги" && p.price === 0) hasFreeService = true;
+        else hasNonService = true;
       });
-      return { hasBron, hasRegular, onlyBron: hasBron && !hasRegular, isMixed: hasBron && hasRegular };
+      return {
+        hasBron,
+        hasRegular,
+        onlyBron: hasBron && !hasRegular,
+        isMixed: hasBron && hasRegular,
+        onlyFreeService: hasFreeService && !hasNonService
+      };
     }
 
     function updateCartDynamicTexts() {
-      const { onlyBron, isMixed } = getCartFlags();
+      const { onlyBron, isMixed, onlyFreeService } = getCartFlags();
+      const delBtn = document.getElementById("del-btn-delivery");
+      const pickBtn = document.getElementById("del-btn-pickup");
+      const paymentBox = document.getElementById("payment-box");
+      const commentBox = document.getElementById("comment-box");
+      const summaryBox = document.getElementById("summary-box");
       const delSub = document.getElementById("delivery-sub-text");
       const pickSub = document.getElementById("pickup-sub-text");
       const mixedNote = document.getElementById("bron-mixed-note");
       const commentInput = document.getElementById("comment");
       const commentHelper = document.getElementById("comment-helper");
+
+      if (onlyFreeService) {
+        deliveryCode = "pickup";
+        delBtn.style.display = "none";
+        delBtn.classList.remove("active");
+        pickBtn.classList.add("active");
+        pickSub.textContent = "забрать самому";
+        mixedNote.classList.remove("show");
+        paymentBox.style.display = "none";
+        commentBox.style.display = "none";
+        summaryBox.style.display = "none";
+        return;
+      }
+
+      delBtn.style.display = "flex";
+      paymentBox.style.display = "block";
+      commentBox.style.display = "block";
+      summaryBox.style.display = "block";
 
       if (onlyBron) {
         delSub.textContent = "доставим, когда будет в наличии";
@@ -1836,6 +1869,8 @@
         }
       });
 
+      const { onlyBron, onlyFreeService } = getCartFlags();
+
       let comboDiscount = 0;
       if (hasCartridge) {
         if (hasPremium) comboDiscount = 2;
@@ -1848,28 +1883,35 @@
         neighborDiscount = Math.min(neighborCount * NEIGHBOR_DISCOUNT_PER_PERSON, maxPossibleLiquidDiscount);
       }
 
-      const promoApplied = Boolean(appliedPromo) && baseTotal > 0;
+      const promoApplied = !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0;
       const promoDiscount = promoApplied ? PROMO_DISCOUNT_AMOUNT : 0;
 
-      // Комиссии: «До стипендии» (stipend) — всегда 0 BYN
+      // Комиссии: «До стипендии» (stipend) и бесплатная услуга — всегда 0 BYN
       let fee = 0;
-      if (paymentCode === "card") {
-        fee = (regularEligibleCount > 0 || bronCount > 0) ? 1 : 0;
-      } else if (paymentCode === "debt") {
-        fee = regularEligibleCount;
-      } else if (paymentCode === "debt_card") {
-        fee = regularEligibleCount > 0 ? regularEligibleCount : (bronCount > 0 ? 1 : 0);
-      } else if (paymentCode === "stipend") {
-        fee = 0;
+      if (!onlyFreeService) {
+        if (paymentCode === "card") {
+          fee = (regularEligibleCount > 0 || bronCount > 0) ? 1 : 0;
+        } else if (paymentCode === "debt") {
+          fee = regularEligibleCount;
+        } else if (paymentCode === "debt_card") {
+          fee = regularEligibleCount > 0 ? regularEligibleCount : (bronCount > 0 ? 1 : 0);
+        } else if (paymentCode === "stipend") {
+          fee = 0;
+        }
       }
 
-      const { onlyBron } = getCartFlags();
-      const deliveryLabel = deliveryCode === "delivery"
+      const effectiveDelivery = onlyFreeService ? "pickup" : deliveryCode;
+      const deliveryLabel = effectiveDelivery === "delivery"
         ? (onlyBron ? "Доставка (когда будет в наличии)" : "Доставка (обговаривается с менеджером)")
         : (onlyBron ? "Самовывоз (когда будет в наличии)" : "Самовывоз (забрать самому)");
 
-      const total = Math.max(0, +(baseTotal - comboDiscount - neighborDiscount - promoDiscount + fee).toFixed(2));
-      const comment = document.getElementById("comment").value.trim() || "Без комментария";
+      const total = onlyFreeService
+        ? 0
+        : Math.max(0, +(baseTotal - comboDiscount - neighborDiscount - promoDiscount + fee).toFixed(2));
+      const comment = onlyFreeService
+        ? "Без комментария"
+        : (document.getElementById("comment").value.trim() || "Без комментария");
+
       return {
         items,
         totalCount,
@@ -1882,7 +1924,7 @@
         promoDiscount,
         fee,
         delivery: deliveryLabel,
-        payment: paymentMethod,
+        payment: onlyFreeService ? "Бесплатно (услуга)" : paymentMethod,
         comment
       };
     }
@@ -1898,6 +1940,12 @@
 
     function renderCartSummary() {
       if (cart.size === 0) return;
+      const { onlyFreeService } = getCartFlags();
+      if (onlyFreeService) {
+        document.getElementById("confirm-btn").textContent = "Оформить заказ";
+        return;
+      }
+
       const { totalCount, baseTotal, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
       document.getElementById("cart-summary").innerHTML = `
         <div class="summary-row"><span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
