@@ -542,7 +542,18 @@
     const ORDERS_CHANNEL_ID = "-1004420885371";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
-    const STOCK_STORAGE_KEY = "dp_stocks_v12";
+    const STOCK_STORAGE_KEY = "dp_stocks_v13_stocks_sheet";
+
+    // Актуальные остатки по листу Stocks: старые ID 1–11, 15–35 = 0; новые ID 101–134 по 1 шт. (132 = 6 шт.)
+    const INITIAL_STOCKS = {
+      1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
+      15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0,
+      26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 0, 35: 0,
+      101: 1, 102: 1, 103: 1, 104: 1, 105: 1, 106: 1, 107: 1, 108: 1, 109: 1,
+      110: 1, 111: 1, 112: 1, 113: 1, 114: 1, 115: 1, 116: 1, 117: 1, 118: 1, 119: 1,
+      120: 1, 121: 1, 122: 1, 123: 1, 124: 1, 125: 1, 126: 1, 127: 1, 128: 1, 129: 1,
+      130: 1, 131: 1, 132: 6, 133: 1, 134: 1
+    };
 
     const LIQUID_CATEGORIES = new Set(["Премиум", "Классика", "Крепкие"]);
     const NO_FEE_CATEGORIES = new Set(["Девайсы", "Услуги"]);
@@ -574,10 +585,10 @@
     const isStipendPromoPeriod = () => { const d = new Date().getDate(); return d >= 1 && d <= 15; };
 
     const PRODUCTS = [
-      { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 1 },
-      { id: 2, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Вишня роза мята", price: 17, oldPrice: 20, stock: 1 },
-      { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 1 },
-      { id: 4, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Красная слива нектарин", price: 17, oldPrice: 20, stock: 1 },
+      { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 0 },
+      { id: 2, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Вишня роза мята", price: 17, oldPrice: 20, stock: 0 },
+      { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 0 },
+      { id: 4, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Красная слива нектарин", price: 17, oldPrice: 20, stock: 0 },
       { id: 101, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Ice", flavor: "Мятная Вишня со льдом", price: 18, oldPrice: null, stock: 1 },
       { id: 102, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислая Малина Клюква", price: 18, oldPrice: null, stock: 1 },
       { id: 103, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислый Энергетик", price: 18, oldPrice: null, stock: 1 },
@@ -588,20 +599,20 @@
       { id: 108, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Cherry Lime Raspberry", price: 18, oldPrice: null, stock: 1 },
       { id: 109, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Grape Mint", price: 18, oldPrice: null, stock: 1 },
 
-      { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 1 },
-      { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
-      { id: 19, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Киви лёд кислинка", price: 15, oldPrice: null, stock: 1 },
-      { id: 20, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Клубнично-арбузная хубба-бубба", price: 15, oldPrice: null, stock: 1 },
-      { id: 21, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта с голубой малиной", price: 15, oldPrice: null, stock: 1 },
-      { id: 22, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Морозный чёрный виноград", price: 15, oldPrice: null, stock: 1 },
-      { id: 23, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Яблочная холодная фанта", price: 15, oldPrice: null, stock: 1 },
-      { id: 24, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислое земляничное мохито", price: 15, oldPrice: null, stock: 1 },
-      { id: 25, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислый скитлс виноград ежевика", price: 15, oldPrice: null, stock: 1 },
-      { id: 35, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 2 },
-      { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 1 },
-      { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 1 },
-      { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 2 },
-      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 1 },
+      { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 0 },
+      { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 0 },
+      { id: 19, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Киви лёд кислинка", price: 15, oldPrice: null, stock: 0 },
+      { id: 20, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Клубнично-арбузная хубба-бубба", price: 15, oldPrice: null, stock: 0 },
+      { id: 21, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта с голубой малиной", price: 15, oldPrice: null, stock: 0 },
+      { id: 22, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Морозный чёрный виноград", price: 15, oldPrice: null, stock: 0 },
+      { id: 23, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Яблочная холодная фанта", price: 15, oldPrice: null, stock: 0 },
+      { id: 24, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислое земляничное мохито", price: 15, oldPrice: null, stock: 0 },
+      { id: 25, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислый скитлс виноград ежевика", price: 15, oldPrice: null, stock: 0 },
+      { id: 35, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 0 },
+      { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 0 },
+      { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 0 },
+      { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 0 },
+      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 0 },
       { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Orange Soda", price: 16, oldPrice: 18, stock: 1 },
       { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Grapey", price: 16, oldPrice: 18, stock: 1 },
       { id: 112, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Mr Blue (Blueberry Blackberry Raspberry)", price: 16, oldPrice: 18, stock: 1 },
@@ -619,16 +630,16 @@
       { id: 124, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый скитлс апельсин яблоко", price: 15, oldPrice: null, stock: 1 },
       { id: 125, category: "Классика", bron: true, img: "", tag: "Классика • 50 mg", name: "Podonki & Malasian", flavor: "Double Bubble (Жвачка Клубника Киви - Двойной Лёд)", price: 15, oldPrice: null, stock: 1 },
 
-      { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 1 },
-      { id: 26, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Ананас Кокос", price: 15, oldPrice: 16, stock: 1 },
-      { id: 27, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Яблоко Груша", price: 15, oldPrice: 16, stock: 1 },
-      { id: 28, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Смородина Мята", price: 15, oldPrice: 16, stock: 1 },
-      { id: 29, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Киви Банан", price: 15, oldPrice: 16, stock: 1 },
-      { id: 30, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Личи Лайм", price: 15, oldPrice: 16, stock: 1 },
-      { id: 31, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Манго Персик", price: 15, oldPrice: 16, stock: 1 },
-      { id: 32, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Дыня Черника", price: 15, oldPrice: 16, stock: 1 },
-      { id: 33, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Кислые Лесные Ягоды", price: 15, oldPrice: 16, stock: 1 },
-      { id: 34, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Зелёная Мята Персик Кактус", price: 15, oldPrice: 16, stock: 1 },
+      { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 0 },
+      { id: 26, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Ананас Кокос", price: 15, oldPrice: 16, stock: 0 },
+      { id: 27, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Яблоко Груша", price: 15, oldPrice: 16, stock: 0 },
+      { id: 28, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Смородина Мята", price: 15, oldPrice: 16, stock: 0 },
+      { id: 29, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Киви Банан", price: 15, oldPrice: 16, stock: 0 },
+      { id: 30, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Личи Лайм", price: 15, oldPrice: 16, stock: 0 },
+      { id: 31, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Манго Персик", price: 15, oldPrice: 16, stock: 0 },
+      { id: 32, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Дыня Черника", price: 15, oldPrice: 16, stock: 0 },
+      { id: 33, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Кислые Лесные Ягоды", price: 15, oldPrice: 16, stock: 0 },
+      { id: 34, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Зелёная Мята Персик Кактус", price: 15, oldPrice: 16, stock: 0 },
       { id: 126, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лед New!", price: 16, oldPrice: null, stock: 1 },
       { id: 127, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонад Черная Смородина New!", price: 16, oldPrice: null, stock: 1 },
       { id: 128, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонный мармелад New!", price: 16, oldPrice: null, stock: 1 },
@@ -636,13 +647,13 @@
       { id: 130, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лед New!", price: 16, oldPrice: null, stock: 1 },
       { id: 131, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Клубничный Мохито New!", price: 16, oldPrice: null, stock: 1 },
 
-      { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 4 },
-      { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 4 },
-      { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 2 },
+      { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
+      { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
+      { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Основная партия • Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
       { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
 
-      { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 1 },
+      { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
 
       { id: 12, category: "Услуги", img: "https://i.postimg.cc/brVjrQ2n/IMG-9835.jpg", tag: "Услуги", name: "Залить жидкость R&M", flavor: "Гранатовый мармелад", price: 0, oldPrice: null, stock: null },
@@ -684,7 +695,12 @@
     }
 
     function loadSavedStocks() {
-      try { applyStocksMap(JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "{}")); } catch (e) {}
+      // Сначала применяем базовые остатки из листа Stocks, затем при наличии — сохранённые после заказов
+      applyStocksMap(INITIAL_STOCKS);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "{}");
+        if (saved && typeof saved === "object") applyStocksMap(saved);
+      } catch (e) {}
     }
 
     function saveStocks() {
@@ -1170,7 +1186,7 @@
               method: "POST",
               redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ client: `${tgName} (${tgUsername})`, order, message })
+              body: JSON.stringify({ client: `${tgName} (${tgUsername})`, items: order.items, order, message })
             });
             const data = await res.json();
             if (data && data.ok) {
