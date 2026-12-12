@@ -537,7 +537,7 @@
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbznSKMOtdN5FAbPUDZGzpsS_JbkOg6Ydx8MGcSLYCddeNbCr3gp3izDV6sIQpNUEgDN/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxmsuiBrwt63V3e-gu_DD9CWr9OfkxGCaIANzWxHE30kYHwp-7GNmxD_Eq6EkLYs0vH/exec";
     const BOT_TOKEN = "9051670683:AAEgc3aap1jii7BrlYyXOa5ZRePFfhszMUw";
     const ORDERS_CHANNEL_ID = "-1004420885371";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
@@ -672,10 +672,13 @@
     function applyStocksMap(stocksMap) {
       if (!stocksMap) return;
       PRODUCTS.forEach(p => {
-        if (p.stock !== null && typeof stocksMap[String(p.id)] === "number") {
-          p.stock = stocksMap[String(p.id)];
-          if (p.stock <= 0) cart.delete(p.id);
-          else if (cart.has(p.id) && cart.get(p.id) > p.stock) cart.set(p.id, p.stock);
+        if (p.stock !== null && Object.prototype.hasOwnProperty.call(stocksMap, String(p.id))) {
+          const nextStock = Number(stocksMap[String(p.id)]);
+          if (!Number.isNaN(nextStock)) {
+            p.stock = nextStock;
+            if (p.stock <= 0) cart.delete(p.id);
+            else if (cart.has(p.id) && cart.get(p.id) > p.stock) cart.set(p.id, p.stock);
+          }
         }
       });
     }
@@ -697,8 +700,17 @@
       try {
         const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { method: "GET", redirect: "follow" });
         const data = await res.json();
-        if (data && data.ok && data.stocks) {
-          applyStocksMap(data.stocks);
+        if (data && data.ok) {
+          if (data.stocks) {
+            applyStocksMap(data.stocks);
+          } else if (Array.isArray(data.items)) {
+            const map = {};
+            PRODUCTS.forEach(p => { if (p.stock !== null) map[String(p.id)] = 0; });
+            data.items.forEach(item => {
+              if (item && item.id !== undefined) map[String(item.id)] = Number(item.stock) || 0;
+            });
+            applyStocksMap(map);
+          }
           saveStocks();
           renderCatalog();
           renderCart();
@@ -1163,7 +1175,14 @@
             const data = await res.json();
             if (data && data.ok) {
               sentViaSheet = true;
-              if (data.stocks) applyStocksMap(data.stocks);
+              if (data.stocks) {
+                applyStocksMap(data.stocks);
+              } else {
+                order.items.forEach(item => {
+                  const p = PRODUCTS.find(x => x.id === item.id);
+                  if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
+                });
+              }
             }
           } catch (sheetErr) { sentViaSheet = false; }
         }
