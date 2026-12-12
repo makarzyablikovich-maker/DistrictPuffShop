@@ -10,16 +10,16 @@
       --bg: #0c0b12;
       --card: #15141f;
       --card-elevated: #1c1b29;
-      --card-border: rgba(139, 92, 246, 0.22);
-      --neon-border: rgba(139, 92, 246, 0.34);
-      --neon-glow: rgba(139, 92, 246, 0.14);
+      --card-border: rgba(139, 92, 246, 0.24);
+      --neon-border: rgba(139, 92, 246, 0.45);
+      --neon-glow: rgba(139, 92, 246, 0.22);
       --text: #f4f4f5;
       --hint: #9ca3af;
       --accent: #8b5cf6;
-      --accent-glow: rgba(139, 92, 246, 0.26);
-      --accent-soft: rgba(139, 92, 246, 0.14);
+      --accent-glow: rgba(139, 92, 246, 0.36);
+      --accent-soft: rgba(139, 92, 246, 0.16);
       --green: #4ade80;
-      --green-soft: rgba(74, 222, 128, 0.14);
+      --green-soft: rgba(74, 222, 128, 0.15);
       --fire: #fb923c;
       --danger: #f87171;
     }
@@ -35,9 +35,9 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.22), transparent 50%),
-        radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.14), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(124, 58, 237, 0.09), transparent 52%);
+        radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.28), transparent 48%),
+        radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 88%, rgba(124, 58, 237, 0.12), transparent 50%);
       color: var(--text);
       padding: 16px 16px 100px;
       min-height: 100vh;
@@ -45,54 +45,54 @@
       transition: background-color 0.35s ease;
     }
 
-    /* Мягкие оттенки фона и рамок под каждую категорию */
+    /* Тёмно-неоновые оттенки фона и рамок под каждую категорию */
     body.theme-premium {
-      --neon-border: rgba(139, 92, 246, 0.36);
-      --neon-glow: rgba(139, 92, 246, 0.15);
+      --neon-border: rgba(139, 92, 246, 0.50);
+      --neon-glow: rgba(139, 92, 246, 0.24);
       background-color: #0c0b14;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.24), transparent 50%),
-        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.15), transparent 46%);
+        radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.30), transparent 48%),
+        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.19), transparent 44%);
     }
     body.theme-classic {
-      --neon-border: rgba(168, 85, 247, 0.36);
-      --neon-glow: rgba(168, 85, 247, 0.15);
+      --neon-border: rgba(168, 85, 247, 0.50);
+      --neon-glow: rgba(168, 85, 247, 0.24);
       background-color: #0e0b16;
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.23), transparent 50%),
-        radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.14), transparent 46%);
+        radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.29), transparent 48%),
+        radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.18), transparent 44%);
     }
     body.theme-strong {
-      --neon-border: rgba(217, 70, 239, 0.34);
-      --neon-glow: rgba(217, 70, 239, 0.14);
+      --neon-border: rgba(217, 70, 239, 0.48);
+      --neon-glow: rgba(217, 70, 239, 0.23);
       background-color: #110a16;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(192, 38, 211, 0.22), transparent 50%),
-        radial-gradient(circle at 88% 18%, rgba(126, 34, 206, 0.16), transparent 46%);
+        radial-gradient(circle at 12% 0%, rgba(192, 38, 211, 0.28), transparent 48%),
+        radial-gradient(circle at 88% 18%, rgba(126, 34, 206, 0.20), transparent 44%);
     }
     body.theme-cartridges {
-      --neon-border: rgba(99, 102, 241, 0.38);
-      --neon-glow: rgba(99, 102, 241, 0.15);
+      --neon-border: rgba(99, 102, 241, 0.52);
+      --neon-glow: rgba(99, 102, 241, 0.25);
       background-color: #0a0c16;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.24), transparent 50%),
-        radial-gradient(circle at 88% 20%, rgba(124, 58, 237, 0.15), transparent 46%);
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.30), transparent 48%),
+        radial-gradient(circle at 88% 20%, rgba(124, 58, 237, 0.19), transparent 44%);
     }
     body.theme-devices {
-      --neon-border: rgba(124, 58, 237, 0.38);
-      --neon-glow: rgba(124, 58, 237, 0.15);
+      --neon-border: rgba(124, 58, 237, 0.52);
+      --neon-glow: rgba(124, 58, 237, 0.25);
       background-color: #0b0c17;
       background-image:
-        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.23), transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.16), transparent 46%);
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.29), transparent 48%),
+        radial-gradient(circle at 85% 20%, rgba(79, 70, 229, 0.20), transparent 44%);
     }
     body.theme-services {
-      --neon-border: rgba(192, 132, 252, 0.34);
-      --neon-glow: rgba(192, 132, 252, 0.14);
+      --neon-border: rgba(192, 132, 252, 0.48);
+      --neon-glow: rgba(192, 132, 252, 0.22);
       background-color: #0f0b16;
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(192, 132, 252, 0.21), transparent 50%),
-        radial-gradient(circle at 88% 20%, rgba(217, 70, 239, 0.14), transparent 46%);
+        radial-gradient(circle at 12% 0%, rgba(192, 132, 252, 0.27), transparent 48%),
+        radial-gradient(circle at 88% 20%, rgba(217, 70, 239, 0.18), transparent 44%);
     }
 
     /* Компактная шапка */
@@ -103,10 +103,10 @@
       margin: -16px -16px 14px;
       padding: 16px 16px 14px;
       background:
-        linear-gradient(180deg, rgba(12, 11, 18, 0.60) 0%, rgba(12, 11, 18, 0.88) 100%),
+        linear-gradient(180deg, rgba(12, 11, 18, 0.56) 0%, rgba(12, 11, 18, 0.86) 100%),
         url("https://i.postimg.cc/fbM5qkLf/IMG-9859.jpg") center / cover no-repeat;
       border-bottom: 1px solid var(--neon-border);
-      box-shadow: 0 4px 18px var(--neon-glow);
+      box-shadow: 0 4px 20px var(--neon-glow);
     }
     .brand-wrap {
       display: flex;
@@ -119,7 +119,7 @@
       height: 9px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
+      box-shadow: 0 0 12px var(--accent), 0 0 4px #fff;
     }
     .brand {
       font-size: 22px;
@@ -129,6 +129,7 @@
     }
     .brand span {
       color: var(--accent);
+      text-shadow: 0 0 14px rgba(139, 92, 246, 0.55);
     }
     .brand-tagline {
       font-size: 11.5px;
@@ -141,13 +142,14 @@
     /* Плашки-подсказки в категориях */
     .service-limit-note {
       background: var(--green-soft);
-      border: 1px solid rgba(74, 222, 128, 0.30);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       color: #bbf7d0;
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 12px;
       font-weight: 600;
       text-align: center;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.12);
     }
     .service-limit-note b { color: var(--green); }
 
@@ -186,13 +188,13 @@
     }
     .cat-btn.active {
       background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-      border-color: rgba(196, 181, 253, 0.55);
+      border-color: rgba(196, 181, 253, 0.65);
       color: #fff;
-      box-shadow: 0 3px 12px var(--accent-glow);
+      box-shadow: 0 3px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    /* Карточки товаров в стиле аккуратных плашек */
-    .grid { display: flex; flex-direction: column; gap: 13px; }
+    /* Карточки товаров */
+    .grid { display: flex; flex-direction: column; gap: 11px; }
     .empty-category {
       background: var(--card);
       border: 1px dashed var(--neon-border);
@@ -203,265 +205,182 @@
       color: var(--hint);
     }
     .card {
-      background: linear-gradient(180deg, #191826 0%, #14131d 100%);
+      background: linear-gradient(145deg, rgba(25, 23, 37, 0.96), rgba(18, 17, 28, 0.98));
       border: 1px solid var(--neon-border);
-      border-radius: 20px;
-      overflow: hidden;
+      border-radius: 17px;
+      padding: 12px;
       display: flex;
-      flex-direction: column;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), 0 0 10px var(--neon-glow);
+      justify-content: space-between;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36), 0 0 12px var(--neon-glow);
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
     .card.in-cart {
-      border-color: rgba(167, 139, 250, 0.65);
-      background: linear-gradient(180deg, #1f1b33 0%, #151422 100%);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.38), 0 0 14px var(--accent-glow);
+      border-color: rgba(167, 139, 250, 0.8);
+      background: linear-gradient(145deg, rgba(35, 29, 58, 0.96), rgba(21, 19, 34, 0.98));
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-glow);
     }
-
-    /* Верхняя зона фото / заглушки с угловыми бейджами */
-    .card-media {
-      position: relative;
-      width: 100%;
-      height: 152px;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.16), transparent 68%),
-        linear-gradient(180deg, #211f33 0%, #171624 100%);
-      border-bottom: 1px solid rgba(139, 92, 246, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .card.bron-card .card-media {
-      background:
-        radial-gradient(circle at 50% 35%, rgba(251, 146, 60, 0.11), transparent 68%),
-        linear-gradient(180deg, #221e30 0%, #171624 100%);
-    }
-    .card-media-img {
-      width: 100%;
-      height: 100%;
+    .product-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 13px;
       object-fit: cover;
-      display: block;
+      flex-shrink: 0;
+      background: var(--card-elevated);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
     }
-    .card-media-placeholder {
+    .product-placeholder {
+      width: 68px;
+      height: 68px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(99, 102, 241, 0.08));
+      border: 1px dashed rgba(167, 139, 250, 0.45);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      color: #e4e4e7;
-      padding-top: 12px;
+      gap: 3px;
+      color: #c4b5fd;
+      text-align: center;
+      padding: 4px;
     }
-    .card-media-placeholder svg {
-      width: 38px;
-      height: 38px;
-      stroke: #e4e4e7;
+    .product-placeholder svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
       fill: none;
-      stroke-width: 1.7;
+      stroke-width: 1.8;
       opacity: 0.9;
     }
-    .placeholder-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(12, 11, 18, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #d4d4d8;
-      backdrop-filter: blur(6px);
+    .product-placeholder span {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #a78bfa;
+      line-height: 1.1;
     }
-    .placeholder-pill svg {
-      width: 13px;
-      height: 13px;
-      stroke: #a1a1aa;
-    }
-
-    /* Угловые бейджи поверх медиа-зоны */
-    .media-badges {
-      position: absolute;
-      top: 11px;
-      left: 11px;
-      right: 11px;
+    .info { flex: 1; min-width: 0; }
+    .tag-row {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      pointer-events: none;
-      z-index: 2;
+      gap: 4px;
+      margin-bottom: 5px;
     }
-    .media-badge-left {
+    .tag {
+      display: inline-block;
       font-size: 11px;
       font-weight: 700;
       color: #c4b5fd;
-      background: rgba(24, 21, 42, 0.84);
-      border: 1px solid rgba(139, 92, 246, 0.34);
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 65%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      padding: 3px 8px;
+      border-radius: 6px;
     }
-    .media-badge-left.bron-pill {
-      color: #fed7aa;
-      background: rgba(36, 26, 22, 0.84);
-      border-color: rgba(251, 146, 60, 0.38);
-    }
-    .media-badge-right {
-      font-size: 11px;
-      font-weight: 600;
-      color: #e4e4e7;
-      background: rgba(12, 11, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Средняя часть карточки */
-    .card-body {
-      padding: 13px 15px 14px;
-      display: flex;
-      flex-direction: column;
-    }
-    .status-line {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #86efac;
-    }
-    .status-line.bron-status {
+    .bron-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
       color: #fdba74;
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      flex-shrink: 0;
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      padding: 3px 7px;
+      border-radius: 6px;
+      box-shadow: 0 0 8px rgba(251, 146, 60, 0.18);
     }
     .name {
-      font-weight: 800;
-      font-size: 16.5px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 3px;
       line-height: 1.25;
       color: var(--text);
-      margin-bottom: 3px;
     }
     .flavor {
-      font-size: 13px;
-      color: #a1a1aa;
-      line-height: 1.35;
+      font-size: 12.5px;
+      color: var(--hint);
+      line-height: 1.3;
     }
-
-    /* Нижний футер карточки с ценой и кнопкой */
-    .card-footer {
-      margin-top: 13px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .price-block {
+    .right-side {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
     }
-    .price-caption {
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--hint);
-    }
-    .price-row {
+    .price-box {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .price {
-      font-weight: 800;
-      font-size: 19px;
-      color: var(--text);
-      letter-spacing: -0.3px;
-    }
-    .price-unit {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--hint);
-    }
-    .price.sale {
-      color: #f87171;
-    }
-    .price.free {
-      color: var(--green);
-      font-size: 17px;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.1;
     }
     .old-price {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #71717a;
       text-decoration: line-through;
       text-decoration-thickness: 1.5px;
+      margin-bottom: 2px;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 16px;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .price.sale {
+      color: #f87171;
+      text-shadow: 0 0 10px rgba(248, 113, 113, 0.30);
+    }
+    .price.free {
+      color: var(--green);
+      font-size: 14px;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.30);
     }
 
     /* Кнопка добавления, счётчик и пометка наличия */
-    .card-action {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      flex-shrink: 0;
-    }
     .add-btn {
-      padding: 10px 16px;
-      border-radius: 13px;
-      border: 1px solid rgba(196, 181, 253, 0.28);
-      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
       color: #fff;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: transform 0.12s, box-shadow 0.18s;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+      box-shadow: 0 3px 12px var(--accent-glow);
     }
     .add-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
     .add-btn.added {
       background: var(--green-soft);
-      border-color: rgba(74, 222, 128, 0.38);
+      border-color: rgba(74, 222, 128, 0.42);
       color: var(--green);
-      box-shadow: none;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.18);
     }
     .qty-stepper {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--green-soft);
-      border: 1px solid rgba(74, 222, 128, 0.38);
-      border-radius: 13px;
-      padding: 5px 8px;
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      border-radius: 10px;
+      padding: 4px 6px;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.16);
     }
     .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       border: none;
-      background: rgba(74, 222, 128, 0.20);
+      background: rgba(74, 222, 128, 0.22);
       color: var(--green);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -473,15 +392,15 @@
       cursor: not-allowed;
     }
     .qty-val {
-      min-width: 20px;
+      min-width: 18px;
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--green);
     }
     .stock-note {
       font-size: 10.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--hint);
       white-space: nowrap;
     }
@@ -511,15 +430,15 @@
       max-width: 440px;
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.16), transparent 50%),
-        radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.12), transparent 50%);
+        radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.20), transparent 50%),
+        radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.14), transparent 50%);
       border-left: 1px solid var(--neon-border);
       z-index: 160;
       padding: 16px 16px 104px;
       overflow-y: auto;
       transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.65);
+      box-shadow: -8px 0 36px rgba(0, 0, 0, 0.7), -2px 0 18px var(--neon-glow);
     }
     .cart-drawer.open {
       transform: translateX(0);
@@ -546,11 +465,12 @@
 
     /* Сворачиваемая инструкция (в каталоге и в корзине) */
     .cart-guide {
-      background: rgba(139, 92, 246, 0.08);
+      background: rgba(139, 92, 246, 0.09);
       border: 1px solid var(--neon-border);
       border-radius: 13px;
       padding: 10px 12px;
       margin-bottom: 12px;
+      box-shadow: 0 0 14px var(--neon-glow);
     }
     .cart-guide summary {
       font-size: 13px;
@@ -585,16 +505,18 @@
       color: #fff;
       font-size: 12px;
       font-weight: 900;
+      box-shadow: 0 0 10px var(--accent-glow);
       flex-shrink: 0;
     }
     .important-text {
       color: #e9d5ff;
       font-weight: 800;
+      text-shadow: 0 0 8px rgba(139, 92, 246, 0.45);
     }
     .cart-guide-body {
       margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px solid rgba(139, 92, 246, 0.18);
+      border-top: 1px solid rgba(139, 92, 246, 0.22);
       font-size: 12px;
       color: #d4d4d8;
       line-height: 1.55;
@@ -607,6 +529,7 @@
       border-radius: 18px;
       padding: 34px 20px;
       text-align: center;
+      box-shadow: 0 0 16px var(--neon-glow);
     }
     .empty-icon { font-size: 38px; margin-bottom: 10px; }
     .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
@@ -614,12 +537,13 @@
     .go-catalog-btn {
       padding: 12px 20px;
       border-radius: 12px;
-      border: 1px solid rgba(196, 181, 253, 0.30);
+      border: 1px solid rgba(196, 181, 253, 0.4);
       background: var(--accent);
       color: #fff;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
@@ -632,6 +556,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28), 0 0 10px var(--neon-glow);
     }
     .cart-item-img {
       width: 48px;
@@ -647,7 +572,7 @@
       height: 48px;
       border-radius: 10px;
       flex-shrink: 0;
-      background: rgba(139, 92, 246, 0.12);
+      background: rgba(139, 92, 246, 0.14);
       border: 1px dashed var(--neon-border);
       display: flex;
       align-items: center;
@@ -667,9 +592,9 @@
       display: inline-block;
       font-size: 10px;
       font-weight: 800;
-      color: #fed7aa;
-      background: rgba(251, 146, 60, 0.18);
-      border: 1px solid rgba(251, 146, 60, 0.36);
+      color: #fdba74;
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.55);
       padding: 1px 5px;
       border-radius: 5px;
       margin-right: 5px;
@@ -709,8 +634,8 @@
     .remove-btn {
       width: 28px; height: 28px;
       border-radius: 8px;
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      background: rgba(248, 113, 113, 0.14);
       color: var(--danger);
       font-size: 14px;
       font-weight: 700;
@@ -723,6 +648,7 @@
       border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow);
     }
     .pay-label { font-size: 12px; color: var(--hint); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
     .pay-options { display: flex; flex-direction: column; gap: 8px; }
@@ -736,11 +662,12 @@
       transition: all 0.18s ease;
     }
     .pay-btn.active, .delivery-btn.active {
-      border-color: rgba(167, 139, 250, 0.65);
+      border-color: rgba(167, 139, 250, 0.78);
       background: var(--accent-soft);
+      box-shadow: 0 0 14px var(--accent-glow);
     }
-    .pay-btn.promo-pay { border-color: rgba(74, 222, 128, 0.34); }
-    .pay-btn.promo-pay.active { border-color: var(--green); background: var(--green-soft); }
+    .pay-btn.promo-pay { border-color: rgba(74, 222, 128, 0.4); }
+    .pay-btn.promo-pay.active { border-color: var(--green); background: var(--green-soft); box-shadow: 0 0 14px rgba(74, 222, 128, 0.22); }
     .pay-btn span, .delivery-btn .opt-sub { font-size: 12px; color: var(--hint); text-align: right; white-space: nowrap; flex-shrink: 0; }
     .pay-btn.promo-pay span { color: var(--green); font-weight: 700; }
     .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; min-width: 0; }
@@ -750,7 +677,7 @@
       font-weight: 800;
       color: var(--green);
       background: var(--green-soft);
-      border: 1px solid rgba(74, 222, 128, 0.32);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       padding: 3px 8px;
       border-radius: 8px;
       white-space: nowrap;
@@ -763,8 +690,8 @@
       margin-top: 9px;
       padding: 8px 10px;
       border-radius: 10px;
-      background: rgba(251, 146, 60, 0.10);
-      border: 1px solid rgba(251, 146, 60, 0.30);
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.34);
       font-size: 11.5px;
       color: #fed7aa;
       line-height: 1.4;
@@ -795,7 +722,7 @@
       border: 1px solid var(--card-border);
       background: var(--bg); color: var(--text);
       font-size: 14px; outline: none;
-      transition: border-color 0.18s;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
     .comment-input.promo-compact {
       padding: 8px 10px;
@@ -804,6 +731,7 @@
     }
     .comment-input:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
     }
     .comment-input.promo-valid { border-color: var(--green); }
     .comment-input.promo-error { border-color: var(--danger); }
@@ -811,7 +739,7 @@
     .apply-promo-btn {
       padding: 8px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(196, 181, 253, 0.30);
+      border: 1px solid rgba(196, 181, 253, 0.4);
       background: var(--accent);
       color: #fff;
       font-size: 12px;
@@ -819,6 +747,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 2px 10px var(--accent-glow);
     }
 
     .promo-error-text {
@@ -856,11 +785,11 @@
 
     .confirm-btn {
       width: 100%; padding: 15px; border-radius: 14px;
-      border: 1px solid rgba(196, 181, 253, 0.35);
+      border: 1px solid rgba(196, 181, 253, 0.45);
       background: linear-gradient(135deg, #8b5cf6, #7c3aed);
       color: #fff; font-size: 15px; font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 5px 16px var(--accent-glow);
+      box-shadow: 0 5px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .confirm-btn:disabled {
       opacity: 0.65;
@@ -874,11 +803,12 @@
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow);
     }
     .promo-card.featured {
       background: linear-gradient(145deg, #281b40 0%, #191426 55%, #15141f 100%);
-      border: 1px solid rgba(251, 146, 60, 0.45);
-      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      box-shadow: 0 6px 22px rgba(139, 92, 246, 0.24), 0 0 16px rgba(251, 146, 60, 0.14);
     }
     .promo-badge {
       display: inline-block;
@@ -887,23 +817,23 @@
       text-transform: uppercase;
       color: #c4b5fd;
       background: var(--accent-soft);
-      border: 1px solid rgba(139, 92, 246, 0.25);
+      border: 1px solid rgba(139, 92, 246, 0.28);
       padding: 4px 9px;
       border-radius: 8px;
       margin-bottom: 8px;
     }
     .promo-badge.fire {
       color: #fed7aa;
-      background: rgba(249, 115, 22, 0.20);
-      border: 1px solid rgba(251, 146, 60, 0.35);
+      background: rgba(249, 115, 22, 0.22);
+      border: 1px solid rgba(251, 146, 60, 0.4);
     }
     .promo-badge.green {
       color: #bbf7d0;
       background: var(--green-soft);
-      border: 1px solid rgba(74, 222, 128, 0.32);
+      border: 1px solid rgba(74, 222, 128, 0.38);
     }
     .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
-    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; }
+    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; text-shadow: 0 0 10px rgba(253, 230, 138, 0.35); }
     .promo-desc { font-size: 13px; color: #d4d4d8; line-height: 1.5; }
     .promo-desc b { color: var(--text); }
     .promo-list {
@@ -917,8 +847,8 @@
       color: #e4e4e7;
     }
     .promo-list li {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(139, 92, 246, 0.20);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(139, 92, 246, 0.26);
       border-radius: 11px;
       padding: 8px 10px;
     }
@@ -930,10 +860,11 @@
       border-radius: 16px;
       padding: 14px 15px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow);
       transition: border-color 0.2s, background 0.2s;
     }
     .accordion-card[open] {
-      border-color: rgba(167, 139, 250, 0.50);
+      border-color: rgba(167, 139, 250, 0.65);
       background: linear-gradient(145deg, #1b172b 0%, #15141f 100%);
     }
     .accordion-card summary {
@@ -959,7 +890,7 @@
       font-weight: 700;
       color: #c4b5fd;
       background: var(--accent-soft);
-      border: 1px solid rgba(139, 92, 246, 0.30);
+      border: 1px solid rgba(139, 92, 246, 0.35);
       padding: 5px 9px;
       border-radius: 9px;
       white-space: nowrap;
@@ -977,7 +908,7 @@
     .accordion-body {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid rgba(139, 92, 246, 0.18);
+      border-top: 1px solid rgba(139, 92, 246, 0.22);
       font-size: 13px;
       color: #d4d4d8;
       line-height: 1.55;
@@ -991,8 +922,8 @@
       gap: 9px;
     }
     .diff-item {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(139, 92, 246, 0.20);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(139, 92, 246, 0.26);
       border-radius: 11px;
       padding: 9px 11px;
       font-size: 12.5px;
@@ -1023,7 +954,7 @@
     .ps-note {
       margin-top: 11px;
       padding-top: 9px;
-      border-top: 1px dashed rgba(139, 92, 246, 0.22);
+      border-top: 1px dashed rgba(139, 92, 246, 0.25);
       font-size: 11.5px;
       font-style: italic;
       color: rgba(161, 161, 170, 0.85);
@@ -1035,12 +966,12 @@
       background:
         linear-gradient(180deg, rgba(11, 11, 15, 0.62) 0%, rgba(15, 18, 28, 0.9) 100%),
         url("https://i.postimg.cc/G2p726J0/IMG-9826.jpg") center / cover no-repeat;
-      border: 1px solid rgba(42, 171, 238, 0.45);
+      border: 1px solid rgba(42, 171, 238, 0.55);
       border-radius: 18px;
       padding: 22px 20px;
       text-align: center;
       margin-bottom: 12px;
-      box-shadow: 0 6px 20px rgba(42, 171, 238, 0.14);
+      box-shadow: 0 6px 22px rgba(42, 171, 238, 0.18);
     }
     .channel-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
     .channel-desc { font-size: 13px; color: #e4e4e7; margin-bottom: 16px; line-height: 1.45; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
@@ -1051,8 +982,9 @@
     }
     .tg-btn {
       width: 100%; padding: 14px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       background: #2aabee; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(42, 171, 238, 0.35);
     }
     .manager-btn {
       width: 100%; padding: 12px; border-radius: 12px;
@@ -1063,6 +995,7 @@
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(6px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px var(--neon-glow);
     }
     .info-card {
       background: var(--card);
@@ -1073,6 +1006,7 @@
       color: var(--hint);
       line-height: 1.55;
       margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow);
     }
     .info-card strong { color: var(--text); display: block; margin-bottom: 8px; font-size: 14px; }
     .benefits-list {
@@ -1090,6 +1024,7 @@
       background: rgba(12, 11, 18, 0.94);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--neon-border);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45), 0 -1px 14px var(--neon-glow);
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -1112,11 +1047,12 @@
       font-weight: 600;
       cursor: pointer;
       flex: 1;
-      transition: color 0.2s;
+      transition: color 0.2s, text-shadow 0.2s;
     }
     .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
     .nav-item.active {
       color: #c4b5fd;
+      text-shadow: 0 0 12px var(--accent-glow);
     }
     .cart-badge {
       position: absolute;
@@ -1134,6 +1070,7 @@
       justify-content: center;
       padding: 0 5px;
       border: 2px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent-glow);
     }
     .cart-badge.show { display: flex; }
   </style>
@@ -1314,8 +1251,8 @@
             Ежемесячная акция вместо обычного «В долг»: забираешь товар сейчас, а платишь в день стипендии. <b>Без доплат (0 BYN)</b> — хоть наличкой, хоть на карту. С 16-го числа снова возвращается обычный «В долг».
           </div>
           <div class="diff-item">
-            <div class="diff-item-title">⏳ Бронь</div>
-            Предзаказ на товары с пометкой <b>«В бронь»</b>, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
+            <div class="diff-item-title">⏳ Бронь (Ожидается поставка)</div>
+            Предзаказ на товары с оранжевой пометкой <b>«Ожидается поставка»</b> и кнопкой <b>«+ В бронь»</b>, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
           </div>
         </div>
       </div>
@@ -1490,7 +1427,7 @@
     const ORDERS_CHANNEL_ID = "-1004420885371";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
-    const STOCK_STORAGE_KEY = "dp_stocks_v10";
+    const STOCK_STORAGE_KEY = "dp_stocks_v11";
 
     const LIQUID_CATEGORIES = new Set(["Премиум", "Классика", "Крепкие"]);
     const NO_FEE_CATEGORIES = new Set(["Девайсы", "Услуги"]);
@@ -1516,6 +1453,7 @@
     const IMG_XROS_CARTRIDGE = "https://i.postimg.cc/Kj82m94N/IMG-9830.jpg";
     const IMG_HQD = "https://i.postimg.cc/0jWqm7Ty/IMG-0765.jpg";
     const IMG_ELFLIQ_OGGO = "https://i.postimg.cc/prGt8Kwy/IMG-0766.jpg";
+    const IMG_PODONKI_ANARCHY = "https://i.postimg.cc/7Z6SgzR2/IMG-0769.jpg";
 
     function isBronProduct(p) {
       return Boolean(p.bron);
@@ -1527,7 +1465,7 @@
       return day >= 1 && day <= 15;
     }
 
-    // ================= ТОВАРЫ (ВСЕ В СВОИХ КАТЕГОРИЯХ + НОВЫЕ В БРОНЬ) =================
+    // ================= ТОВАРЫ =================
     const PRODUCTS = [
       // === ПРЕМИУМ (В наличии) ===
       { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 1 },
@@ -1535,7 +1473,7 @@
       { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 1 },
       { id: 4, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Красная слива нектарин", price: 17, oldPrice: 20, stock: 1 },
 
-      // === ПРЕМИУМ (Новые позиции • В бронь) ===
+      // === ПРЕМИУМ (Ожидается поставка • В бронь) ===
       { id: 101, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Ice", flavor: "Мятная Вишня со льдом", price: 18, oldPrice: null, stock: 1 },
       { id: 102, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислая Малина Клюква", price: 18, oldPrice: null, stock: 1 },
       { id: 103, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислый Энергетик", price: 18, oldPrice: null, stock: 1 },
@@ -1546,7 +1484,7 @@
       { id: 108, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Cherry Lime Raspberry", price: 18, oldPrice: null, stock: 1 },
       { id: 109, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Grape Mint", price: 18, oldPrice: null, stock: 1 },
 
-      // === КЛАССИКА (В наличии — старый ассортимент не тронут) ===
+      // === КЛАССИКА (В наличии) ===
       { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 1 },
       { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
       { id: 19, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Киви лёд кислинка", price: 15, oldPrice: null, stock: 1 },
@@ -1562,7 +1500,7 @@
       { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 2 },
       { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 1 },
 
-      // === КЛАССИКА (Новые позиции • В бронь) ===
+      // === КЛАССИКА (Ожидается поставка • В бронь) ===
       { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Orange Soda", price: 16, oldPrice: 18, stock: 1 },
       { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Grapey", price: 16, oldPrice: 18, stock: 1 },
       { id: 112, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Mr Blue (Blueberry Blackberry Raspberry)", price: 16, oldPrice: 18, stock: 1 },
@@ -1580,7 +1518,7 @@
       { id: 124, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый скитлс апельсин яблоко", price: 15, oldPrice: null, stock: 1 },
       { id: 125, category: "Классика", bron: true, img: "", tag: "Классика • 50 mg", name: "Podonki & Malasian", flavor: "Double Bubble (Жвачка Клубника Киви - Двойной Лёд)", price: 15, oldPrice: null, stock: 1 },
 
-      // === КРЕПКИЕ (В наличии — Hotspot и Истерика не тронуты) ===
+      // === КРЕПКИЕ (В наличии) ===
       { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 1 },
       { id: 26, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Ананас Кокос", price: 15, oldPrice: 16, stock: 1 },
       { id: 27, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Яблоко Груша", price: 15, oldPrice: 16, stock: 1 },
@@ -1592,24 +1530,24 @@
       { id: 33, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Кислые Лесные Ягоды", price: 15, oldPrice: 16, stock: 1 },
       { id: 34, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Зелёная Мята Персик Кактус", price: 15, oldPrice: 16, stock: 1 },
 
-      // === КРЕПКИЕ (Новые позиции • В бронь) ===
-      { id: 126, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лед New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 127, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонад Черная Смородина New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 128, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонный мармелад New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 129, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Малина Гранат New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 130, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лед New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 131, category: "Крепкие", bron: true, img: "", tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Клубничный Мохито New!", price: 16, oldPrice: null, stock: 1 },
+      // === КРЕПКИЕ (Ожидается поставка • В бронь) ===
+      { id: 126, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лед New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 127, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонад Черная Смородина New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 128, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонный мармелад New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 129, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Малина Гранат New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 130, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лед New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 131, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Клубничный Мохито New!", price: 16, oldPrice: null, stock: 1 },
 
-      // === КАРТРИДЖИ (В наличии — старые не тронуты) ===
+      // === КАРТРИДЖИ (В наличии) ===
       { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 4 },
       { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 4 },
       { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 2 },
 
-      // === КАРТРИДЖИ (Новые позиции • В бронь) ===
+      // === КАРТРИДЖИ (Ожидается поставка • В бронь) ===
       { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Основная партия • Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
       { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
 
-      // === ДЕВАЙСЫ (В наличии + новый подик в бронь) ===
+      // === ДЕВАЙСЫ (В наличии + Ожидается поставка) ===
       { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 1 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
 
@@ -1711,45 +1649,21 @@
     }
 
     function getProductMediaHtml(p, isCart = false) {
+      if (p.img && p.img.trim() !== "") {
+        const cls = isCart ? "cart-item-img" : "product-img";
+        return `<img class="${cls}" src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`;
+      }
       if (isCart) {
-        if (p.img && p.img.trim() !== "") {
-          return `<img class="cart-item-img" src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`;
-        }
         return `
           <div class="cart-item-placeholder" title="Фото скоро появится">
             ${getCategoryIconSvg(p.category)}
           </div>
         `;
       }
-
-      const isBron = isBronProduct(p);
-      const stockBadgeText = p.stock !== null ? `Доступно: ${p.stock} шт.` : "Бесплатно";
-      const badgesHtml = `
-        <div class="media-badges">
-          <span class="media-badge-left ${isBron ? "bron-pill" : ""}">${escapeHtml(p.tag)}</span>
-          <span class="media-badge-right">${stockBadgeText}</span>
-        </div>
-      `;
-
-      if (p.img && p.img.trim() !== "") {
-        return `
-          <div class="card-media">
-            ${badgesHtml}
-            <img class="card-media-img" src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">
-          </div>
-        `;
-      }
-
       return `
-        <div class="card-media">
-          ${badgesHtml}
-          <div class="card-media-placeholder">
-            ${getCategoryIconSvg(p.category)}
-            <div class="placeholder-pill">
-              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-              <span>Фото скоро появится</span>
-            </div>
-          </div>
+        <div class="product-placeholder" title="Фото скоро появится">
+          ${getCategoryIconSvg(p.category)}
+          <span>Скоро фото</span>
         </div>
       `;
     }
@@ -2043,37 +1957,25 @@
           actionHtml = `<button class="add-btn added" onclick="removeItem(${p.id})">${isBron ? "✓ В брони" : "✓ В корзине"}</button>`;
         }
 
-        const statusHtml = isBron
-          ? `<div class="status-line bron-status"><span class="status-dot"></span><span>Ожидается поставка • Доступна бронь</span></div>`
-          : `<div class="status-line"><span class="status-dot"></span><span>${isFree ? "Бесплатная услуга" : "В наличии • Готово к выдаче"}</span></div>`;
-
-        const priceCaptionText = isFree ? "Стоимость" : (isBron ? "Цена брони" : "Цена");
-
         const card = document.createElement("div");
         card.className = "card" + (isBron ? " bron-card" : "") + (isAdded ? " in-cart" : "");
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
-          <div class="card-body">
-            ${statusHtml}
+          <div class="info">
+            <div class="tag-row">
+              <span class="tag">${p.tag}</span>
+              ${isBron ? `<span class="bron-badge">Ожидается поставка</span>` : ""}
+            </div>
             <div class="name">${p.name}</div>
             ${p.flavor ? `<div class="flavor">${p.flavor}</div>` : ""}
-            <div class="card-footer">
-              <div class="price-block">
-                <span class="price-caption">${priceCaptionText}</span>
-                <div class="price-row">
-                  ${isFree
-                    ? `<span class="price free">Бесплатно</span>`
-                    : `<span class="price ${hasSale ? "sale" : ""}">${formatPrice(p.price)} BYN</span>
-                       <span class="price-unit">/ шт.</span>
-                       ${hasSale ? `<span class="old-price">${formatPrice(p.oldPrice)} BYN</span>` : ""}`
-                  }
-                </div>
-              </div>
-              <div class="card-action">
-                ${actionHtml}
-                ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
-              </div>
+          </div>
+          <div class="right-side">
+            <div class="price-box">
+              ${hasSale ? `<span class="old-price">${formatPrice(p.oldPrice)} BYN</span>` : ""}
+              <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
             </div>
+            ${actionHtml}
+            ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
           </div>
         `;
         el.appendChild(card);
@@ -2285,7 +2187,7 @@
         row.innerHTML = `
           ${getProductMediaHtml(p, true)}
           <div class="cart-item-info">
-            <div class="cart-item-name">${isBron ? `<span class="bron-inline-badge">БРОНЬ</span>` : ""}${p.name}</div>
+            <div class="cart-item-name">${isBron ? `<span class="bron-inline-badge">Ожидается поставка</span>` : ""}${p.name}</div>
             ${p.flavor ? `<div class="cart-item-flavor">${p.flavor}</div>` : ""}
           </div>
           <div class="cart-item-right">
