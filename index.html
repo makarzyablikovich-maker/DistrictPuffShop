@@ -537,7 +537,7 @@
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzhs3hWP3LUKQGkjO8HYcWdTjVvnVirnuttUhR5Vuk4yK6bXPxs1yFQCWRlb3ZDBQU/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwaL4C-TcX2tdSpwMMbIOnsflkex08fkZ7VLqk-K8OqzAX-CTgwz-CG_pWCwktKax3p/exec";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
     const STOCK_STORAGE_KEY = "dp_stocks_v15_sync";
@@ -1153,7 +1153,6 @@
       const message = [
         `🛍 <b>НОВЫЙ ЗАКАЗ • DistrictPuff</b>`, ``,
         `👤 <b>Клиент:</b> ${escapeHtml(tgName)} (${escapeHtml(tgUsername)})`,
-        `🆔 <b>ID:</b> ${escapeHtml(tgId)}`,
         `💬 <b>Комментарий:</b> ${escapeHtml(order.comment)}`, ``,
         `📦 <b>Товары:</b>`, itemsText, ``,
         `🚚 <b>Получение:</b> ${escapeHtml(order.delivery)}`,
@@ -1215,6 +1214,10 @@
         renderCartSummary();
       }
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncStocksFromSheet();
+    });
 
     applyCategoryTheme();
     renderCategories();
