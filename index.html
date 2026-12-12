@@ -537,7 +537,7 @@
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwaL4C-TcX2tdSpwMMbIOnsflkex08fkZ7VLqk-K8OqzAX-CTgwz-CG_pWCwktKax3p/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwHeo1q_JrDir8DAZWbMWgVl7SotRJ-GGSMy496I1eH3C27XR8MAuI_o3rcfm5ld6fj/exec";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
     const STOCK_STORAGE_KEY = "dp_stocks_v15_sync";
@@ -680,7 +680,8 @@
     function applyStocksMap(stocksMap) {
       if (!stocksMap) return;
       PRODUCTS.forEach(p => {
-        if (p.stock !== null && Object.prototype.hasOwnProperty.call(stocksMap, String(p.id))) {
+        if (p.stock === null) return;
+        if (Object.prototype.hasOwnProperty.call(stocksMap, String(p.id))) {
           const nextStock = Number(stocksMap[String(p.id)]);
           if (!Number.isNaN(nextStock)) {
             p.stock = Math.max(0, nextStock);
@@ -1165,29 +1166,43 @@
         `<i>(✅ отдан • 🕐 в обработке / бронь • ❌ отменён)</i>`
       ].filter(line => line !== null).join("\n");
 
+      const requestPayload = JSON.stringify({
+        client: `${tgName} (${tgUsername})`,
+        tgId: tgId,
+        items: order.items,
+        order,
+        message
+      });
+
       try {
         if (!SHEET_API_URL) throw new Error("SHEET_API_URL не задан");
 
-        const res = await fetch(SHEET_API_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            client: `${tgName} (${tgUsername})`,
-            tgId: tgId,
-            items: order.items,
-            order,
-            message
-          })
-        });
-        const data = await res.json();
-        if (!data || !data.ok) {
-          throw new Error((data && data.error) || "Ошибка ответа таблицы");
-        }
-
-        if (data.stocks) {
-          applyStocksMap(data.stocks);
-        } else {
+        try {
+          const res = await fetch(SHEET_API_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: requestPayload
+          });
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || "Ошибка ответа таблицы");
+          }
+          if (data.stocks) {
+            applyStocksMap(data.stocks);
+          } else {
+            order.items.forEach(item => {
+              const p = PRODUCTS.find(x => x.id === item.id);
+              if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
+            });
+          }
+        } catch (fetchErr) {
+          await fetch(SHEET_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: requestPayload
+          });
           order.items.forEach(item => {
             const p = PRODUCTS.find(x => x.id === item.id);
             if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
