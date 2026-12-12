@@ -537,14 +537,13 @@
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxmsuiBrwt63V3e-gu_DD9CWr9OfkxGCaIANzWxHE30kYHwp-7GNmxD_Eq6EkLYs0vH/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwCFTlLFRaS5_sUbD5g7_bKzmtHu8y2UUCG2qA1xjspCRPG5U-mKrzzNRi6eZuQKk-b/exec";
     const BOT_TOKEN = "9051670683:AAEgc3aap1jii7BrlYyXOa5ZRePFfhszMUw";
     const ORDERS_CHANNEL_ID = "-1004420885371";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
     const STOCK_STORAGE_KEY = "dp_stocks_v13_stocks_sheet";
 
-    // Актуальные остатки по листу Stocks: старые ID 1–11, 15–35 = 0; новые ID 101–134 по 1 шт. (132 = 6 шт.)
     const INITIAL_STOCKS = {
       1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
       15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0,
@@ -695,7 +694,6 @@
     }
 
     function loadSavedStocks() {
-      // Сначала применяем базовые остатки из листа Stocks, затем при наличии — сохранённые после заказов
       applyStocksMap(INITIAL_STOCKS);
       try {
         const saved = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "{}");
@@ -1147,17 +1145,18 @@
       const tgId = user ? user.id : "—";
 
       const itemsText = order.items.map((item, i) => {
+        const cleanName = String(item.name || "").replace(/^\[БРОНЬ\]\s*/i, "");
         const flavor = item.flavor ? ` (${escapeHtml(item.flavor)})` : "";
-        const qtyLabel = item.qty > 1 ? ` × ${item.qty} шт.` : "";
+        const qtyLabel = item.qty > 1 ? ` × ${item.qty}` : "";
         const price = item.price === 0 ? "Бесплатно" : `${formatPrice(item.price * item.qty)} BYN`;
-        return `${i + 1}. ${escapeHtml(item.name)}${flavor}${qtyLabel} — <b>${price}</b>`;
+        return `${i + 1}. ${escapeHtml(cleanName)}${flavor}${qtyLabel} — ${price}`;
       }).join("\n");
 
       const discounts = [];
       if (order.comboDiscount > 0) discounts.push(`🎁 Комплект: −${formatPrice(order.comboDiscount)} BYN`);
       if (order.neighborDiscount > 0) discounts.push(`👥 Соседи: −${formatPrice(order.neighborDiscount)} BYN`);
       if (order.promoDiscount > 0) discounts.push(`🏷️ Промокод (${escapeHtml(order.promoCode)}): −${formatPrice(order.promoDiscount)} BYN`);
-      const discountsText = discounts.length > 0 ? discounts.join("\n") : "Нет";
+      const discountsText = discounts.length > 0 ? discounts.join("\n") : null;
 
       const { hasBron } = getCartFlags();
       const statusText = hasBron ? "🕐 Бронь" : "🕐 В обработке";
@@ -1165,13 +1164,13 @@
       const message = [
         `🛍 <b>НОВЫЙ ЗАКАЗ • DistrictPuff</b>`, ``,
         `👤 <b>Клиент:</b> ${escapeHtml(tgName)} (${escapeHtml(tgUsername)})`,
-        `🆔 <b>ID:</b> <code>${escapeHtml(tgId)}</code>`,
+        `🆔 <b>ID:</b> ${escapeHtml(tgId)}`,
         `💬 <b>Комментарий:</b> ${escapeHtml(order.comment)}`, ``,
         `📦 <b>Товары:</b>`, itemsText, ``,
         `🚚 <b>Получение:</b> ${escapeHtml(order.delivery)}`,
         `💳 <b>Оплата:</b> ${escapeHtml(order.payment)}`,
         `💰 <b>Сумма товаров:</b> ${formatPrice(order.baseTotal)} BYN`,
-        `📉 <b>Скидки:</b>\n${discountsText}`,
+        discountsText ? `📉 <b>Скидки:</b>\n${discountsText}` : null,
         order.fee > 0 ? `➕ <b>Комиссия:</b> +${formatPrice(order.fee)} BYN` : null, ``,
         `🔥 <b>ИТОГО К ОПЛАТЕ: ${formatPrice(order.total)} BYN</b>`, ``,
         `📌 <b>Статус:</b> ${statusText}`,
@@ -1180,17 +1179,25 @@
 
       try {
         let sentViaSheet = false;
+        let tgSentFromSheet = false;
         if (SHEET_API_URL) {
           try {
             const res = await fetch(SHEET_API_URL, {
               method: "POST",
               redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ client: `${tgName} (${tgUsername})`, items: order.items, order, message })
+              body: JSON.stringify({
+                client: `${tgName} (${tgUsername})`,
+                tgId: tgId,
+                items: order.items,
+                order,
+                message
+              })
             });
             const data = await res.json();
             if (data && data.ok) {
               sentViaSheet = true;
+              tgSentFromSheet = Boolean(data.tgSent);
               if (data.stocks) {
                 applyStocksMap(data.stocks);
               } else {
@@ -1203,12 +1210,14 @@
           } catch (sheetErr) { sentViaSheet = false; }
         }
 
-        if (!sentViaSheet) {
+        if (!sentViaSheet || !tgSentFromSheet) {
           await sendDirectTelegram(message);
-          order.items.forEach(item => {
-            const p = PRODUCTS.find(x => x.id === item.id);
-            if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
-          });
+          if (!sentViaSheet) {
+            order.items.forEach(item => {
+              const p = PRODUCTS.find(x => x.id === item.id);
+              if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
+            });
+          }
         }
 
         saveStocks();
