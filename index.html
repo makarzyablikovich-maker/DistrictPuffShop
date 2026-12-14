@@ -420,7 +420,7 @@
         2. Перейди во вкладку <b>«Корзина»</b> внизу экрана и проверь выбранные позиции.<br>
         3. Выбери <b>способ получения</b> (бесплатная доставка или самовывоз) и <b>способ оплаты</b>.<br>
         4. В комментарии укажи, <b>куда и во сколько доставить</b> (или когда удобно забрать).<br>
-        5. Если есть промокод — введи его в поле промокода и нажми <b>«Применить»</b> — скидка <b>−1 BYN</b> сразу вычтется из итога.<br>
+        5. Если есть промокод — введи его в поле промокода и нажми <b>«Применить»</b>.<br>
         6. Нажми <b>«Оформить заказ»</b> и <b>подожди пару секунд</b>, пока не появится надпись, что заказ оформлен — заявка улетит менеджеру, и он напишет тебе в ЛС.
         <div class="ps-note">Менеджер проверяет право на промокод — при необходимости он может быть аннулирован.</div>
       </div>
@@ -537,11 +537,10 @@
     const tg = window.Telegram ? window.Telegram.WebApp : null;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxJFGZ1wgvm4C685rerF4Ufx2yXsKIyOQbqjdtFQB4w1j3RJ1YYjua_56mQVir3PdoU/exec";
-    const BOT_ID = "9051670683";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzhs3hWP3LUKQGkjO8HYcWdTjVvnVirnuttUhR5Vuk4yK6bXPxs1yFQCWRlb3ZDBQU/exec";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
-    const STOCK_STORAGE_KEY = "dp_stocks_v15_sync";
+    const STOCK_STORAGE_KEY = "dp_stocks_v16_ru";
 
     const INITIAL_STOCKS = {
       1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
@@ -590,12 +589,13 @@
       { id: 101, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Ice", flavor: "Мятная Вишня со льдом", price: 18, oldPrice: null, stock: 1 },
       { id: 102, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислая Малина Клюква", price: 18, oldPrice: null, stock: 1 },
       { id: 103, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислый Энергетик", price: 18, oldPrice: null, stock: 1 },
-      { id: 104, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Banana Ice", price: 18, oldPrice: null, stock: 1 },
-      { id: 105, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Gummy Bear", price: 18, oldPrice: null, stock: 1 },
-      { id: 106, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Strawberry Ice", price: 18, oldPrice: null, stock: 1 },
-      { id: 107, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Watermelon Ice", price: 18, oldPrice: null, stock: 1 },
-      { id: 108, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Cherry Lime Raspberry", price: 18, oldPrice: null, stock: 1 },
-      { id: 109, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Grape Mint", price: 18, oldPrice: null, stock: 1 },
+      { id: 104, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Банан лёд", price: 18, oldPrice: null, stock: 1 },
+      { id: 105, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Мармеладные мишки", price: 18, oldPrice: null, stock: 1 },
+      { id: 106, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Клубника лёд", price: 18, oldPrice: null, stock: 1 },
+      { id: 107, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Арбуз лёд", price: 18, oldPrice: null, stock: 1 },
+      { id: 108, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Вишня лайм малина", price: 16, oldPrice: null, stock: 1 },
+      { id: 109, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Виноград мята", price: 18, oldPrice: null, stock: 1 },
+      { id: 112, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Мистер Блю (Черника ежевика малина)", price: 18, oldPrice: null, stock: 1 },
 
       { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 0 },
       { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 0 },
@@ -611,9 +611,8 @@
       { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 0 },
       { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 0 },
       { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 0 },
-      { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Orange Soda", price: 16, oldPrice: 18, stock: 1 },
-      { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Grapey", price: 16, oldPrice: 18, stock: 1 },
-      { id: 112, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Mr Blue (Blueberry Blackberry Raspberry)", price: 16, oldPrice: 18, stock: 1 },
+      { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Апельсиновая содовая", price: 16, oldPrice: 18, stock: 1 },
+      { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Виноград", price: 16, oldPrice: 18, stock: 1 },
       { id: 113, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишневый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
       { id: 114, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Чупа-чупс киви апельсин", price: 15, oldPrice: null, stock: 1 },
       { id: 115, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислая фруктовая жвачка", price: 15, oldPrice: null, stock: 1 },
@@ -624,9 +623,9 @@
       { id: 120, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый лимонад из арбуза, лайма и малины", price: 15, oldPrice: null, stock: 1 },
       { id: 121, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 1 },
       { id: 122, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Клубнично-арбузная хубба-бубба", price: 15, oldPrice: null, stock: 1 },
-      { id: 123, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Морозный черный виноград", price: 15, oldPrice: null, stock: 1 },
+      { id: 123, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Морозный чёрный виноград", price: 15, oldPrice: null, stock: 1 },
       { id: 124, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый скитлс апельсин яблоко", price: 15, oldPrice: null, stock: 1 },
-      { id: 125, category: "Классика", bron: true, img: "", tag: "Классика • 50 mg", name: "Podonki & Malasian", flavor: "Double Bubble (Жвачка Клубника Киви - Двойной Лёд)", price: 15, oldPrice: null, stock: 1 },
+      { id: 125, category: "Классика", bron: true, img: "", tag: "Классика • 50 mg", name: "Podonki & Malasian", flavor: "Двойная жвачка (Клубника киви — двойной лёд)", price: 15, oldPrice: null, stock: 1 },
 
       { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 0 },
       { id: 26, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Ананас Кокос", price: 15, oldPrice: 16, stock: 0 },
@@ -638,11 +637,11 @@
       { id: 32, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Дыня Черника", price: 15, oldPrice: 16, stock: 0 },
       { id: 33, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Кислые Лесные Ягоды", price: 15, oldPrice: 16, stock: 0 },
       { id: 34, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Зелёная Мята Персик Кактус", price: 15, oldPrice: 16, stock: 0 },
-      { id: 126, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лед New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 126, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лёд New!", price: 16, oldPrice: null, stock: 1 },
       { id: 127, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонад Черная Смородина New!", price: 16, oldPrice: null, stock: 1 },
       { id: 128, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонный мармелад New!", price: 16, oldPrice: null, stock: 1 },
       { id: 129, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Малина Гранат New!", price: 16, oldPrice: null, stock: 1 },
-      { id: 130, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лед New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 130, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лёд New!", price: 16, oldPrice: null, stock: 1 },
       { id: 131, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Клубничный Мохито New!", price: 16, oldPrice: null, stock: 1 },
 
       { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
@@ -681,8 +680,7 @@
     function applyStocksMap(stocksMap) {
       if (!stocksMap) return;
       PRODUCTS.forEach(p => {
-        if (p.stock === null) return;
-        if (Object.prototype.hasOwnProperty.call(stocksMap, String(p.id))) {
+        if (p.stock !== null && Object.prototype.hasOwnProperty.call(stocksMap, String(p.id))) {
           const nextStock = Number(stocksMap[String(p.id)]);
           if (!Number.isNaN(nextStock)) {
             p.stock = Math.max(0, nextStock);
@@ -1155,6 +1153,7 @@
       const message = [
         `🛍 <b>НОВЫЙ ЗАКАЗ • DistrictPuff</b>`, ``,
         `👤 <b>Клиент:</b> ${escapeHtml(tgName)} (${escapeHtml(tgUsername)})`,
+        `🆔 <b>ID:</b> ${escapeHtml(tgId)}`,
         `💬 <b>Комментарий:</b> ${escapeHtml(order.comment)}`, ``,
         `📦 <b>Товары:</b>`, itemsText, ``,
         `🚚 <b>Получение:</b> ${escapeHtml(order.delivery)}`,
@@ -1167,44 +1166,29 @@
         `<i>(✅ отдан • 🕐 в обработке / бронь • ❌ отменён)</i>`
       ].filter(line => line !== null).join("\n");
 
-      const requestPayload = JSON.stringify({
-        botId: BOT_ID,
-        client: `${tgName} (${tgUsername})`,
-        tgId: tgId,
-        items: order.items,
-        order,
-        message
-      });
-
       try {
         if (!SHEET_API_URL) throw new Error("SHEET_API_URL не задан");
 
-        try {
-          const res = await fetch(SHEET_API_URL, {
-            method: "POST",
-            redirect: "follow",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: requestPayload
-          });
-          const data = await res.json();
-          if (!data || !data.ok) {
-            throw new Error((data && data.error) || "Ошибка ответа таблицы");
-          }
-          if (data.stocks) {
-            applyStocksMap(data.stocks);
-          } else {
-            order.items.forEach(item => {
-              const p = PRODUCTS.find(x => x.id === item.id);
-              if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
-            });
-          }
-        } catch (fetchErr) {
-          await fetch(SHEET_API_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: requestPayload
-          });
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            client: `${tgName} (${tgUsername})`,
+            tgId: tgId,
+            items: order.items,
+            order,
+            message
+          })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "Ошибка ответа таблицы");
+        }
+
+        if (data.stocks) {
+          applyStocksMap(data.stocks);
+        } else {
           order.items.forEach(item => {
             const p = PRODUCTS.find(x => x.id === item.id);
             if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
@@ -1224,18 +1208,13 @@
         if (tg && tg.showAlert) tg.showAlert("Заказ оформлен! Менеджер скоро напишет тебе в ЛС.");
         else alert("Заказ оформлен! Менеджер скоро напишет тебе в ЛС.");
       } catch (err) {
-        const msg = err && err.message ? err.message : String(err);
-        if (tg && tg.showAlert) tg.showAlert("Ошибка отправки заказа: " + msg);
-        else alert("Ошибка отправки заказа: " + msg);
+        if (tg && tg.showAlert) tg.showAlert("Ошибка отправки заказа. Попробуй ещё раз.");
+        else alert("Ошибка отправки заказа. Попробуй ещё раз.");
       } finally {
         btn.disabled = false;
         renderCartSummary();
       }
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncStocksFromSheet();
-    });
 
     applyCategoryTheme();
     renderCategories();
