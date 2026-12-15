@@ -384,7 +384,7 @@
           </div>
           <div class="diff-item">
             <div class="diff-item-title">⏳ Бронь (Ожидается поставка)</div>
-            Предзаказ на товары с оранжевой пометкой <b>«Ожидается поставка»</b> и кнопкой <b>«+ В бронь»</b>, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
+            Предзаказ на товары с кнопкой <b>«+ В бронь»</b>, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
           </div>
         </div>
       </div>
@@ -965,7 +965,7 @@
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${p.tag}</span>${isBron ? `<span class="bron-badge">Ожидается поставка</span>` : ""}</div>
+            <div class="tag-row"><span class="tag">${p.tag}</span></div>
             <div class="name">${p.name}</div>
             ${p.flavor ? `<div class="flavor">${p.flavor}</div>` : ""}
           </div>
@@ -1099,13 +1099,13 @@
       cart.forEach((qty, id) => {
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return;
-        const isFree = p.price === 0, isBron = isBronProduct(p), isMultiStock = p.stock !== null && p.stock > 1;
+        const isFree = p.price === 0, isMultiStock = p.stock !== null && p.stock > 1;
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = `
           ${getProductMediaHtml(p, true)}
           <div class="cart-item-info">
-            <div class="cart-item-name">${isBron ? `<span class="bron-inline-badge">Ожидается поставка</span>` : ""}${p.name}</div>
+            <div class="cart-item-name">${p.name}</div>
             ${p.flavor ? `<div class="cart-item-flavor">${p.flavor}</div>` : ""}
           </div>
           <div class="cart-item-right">
