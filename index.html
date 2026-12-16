@@ -540,7 +540,7 @@
     const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbzhs3hWP3LUKQGkjO8HYcWdTjVvnVirnuttUhR5Vuk4yK6bXPxs1yFQCWRlb3ZDBQU/exec";
     const CHANNEL_URL = "https://t.me/+I_mYvWqEYB9lYzli";
     const MANAGER_URL = "https://t.me/makario08";
-    const STOCK_STORAGE_KEY = "dp_stocks_v16_ru";
+    const STOCK_STORAGE_KEY = "dp_stocks_v17_ru";
 
     const INITIAL_STOCKS = {
       1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
@@ -577,6 +577,8 @@
     const IMG_HQD = "https://i.postimg.cc/0jWqm7Ty/IMG-0765.jpg";
     const IMG_ELFLIQ_OGGO = "https://i.postimg.cc/prGt8Kwy/IMG-0766.jpg";
     const IMG_PODONKI_ANARCHY = "https://i.postimg.cc/7Z6SgzR2/IMG-0769.jpg";
+    const IMG_THE_CHILLERS = "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg";
+    const IMG_SERVICE_REFILL = "https://i.postimg.cc/brVjrQ2n/IMG-9835.jpg";
 
     const isBronProduct = p => Boolean(p.bron);
     const isStipendPromoPeriod = () => { const d = new Date().getDate(); return d >= 1 && d <= 15; };
@@ -609,16 +611,16 @@
       { id: 35, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 0 },
       { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 0 },
       { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 0 },
-      { id: 8, category: "Классика", img: "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg", tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 0 },
-      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 0 },
       { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Апельсиновая содовая", price: 16, oldPrice: 18, stock: 1 },
       { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Виноград", price: 16, oldPrice: 18, stock: 1 },
       { id: 113, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишневый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
       { id: 114, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Чупа-чупс киви апельсин", price: 15, oldPrice: null, stock: 1 },
       { id: 115, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислая фруктовая жвачка", price: 15, oldPrice: null, stock: 1 },
+      { id: 8, category: "Классика", img: IMG_THE_CHILLERS, tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 0 },
       { id: 116, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Мандарин сладкое яблоко", price: 15, oldPrice: null, stock: 1 },
       { id: 117, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Розовый лимонад малина", price: 15, oldPrice: null, stock: 1 },
       { id: 118, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислая фанта с черникой", price: 15, oldPrice: null, stock: 1 },
+      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 0 },
       { id: 119, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислое харибо с колой и черешней", price: 15, oldPrice: null, stock: 1 },
       { id: 120, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый лимонад из арбуза, лайма и малины", price: 15, oldPrice: null, stock: 1 },
       { id: 121, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 1 },
@@ -653,8 +655,9 @@
       { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
 
-      { id: 12, category: "Услуги", img: "https://i.postimg.cc/brVjrQ2n/IMG-9835.jpg", tag: "Услуги", name: "Залить жидкость R&M", flavor: "Гранатовый мармелад", price: 0, oldPrice: null, stock: null },
-      { id: 13, category: "Услуги", img: "https://i.postimg.cc/brVjrQ2n/IMG-9835.jpg", tag: "Услуги", name: "Залить жидкость R&M", flavor: "Ежевика малина", price: 0, oldPrice: null, stock: null },
+      { id: 36, category: "Услуги", img: IMG_SERVICE_REFILL, tag: "Услуги", name: "Залить жидкость The Chillers", flavor: "Клюква ежевика кулер", price: 0, oldPrice: null, stock: null },
+      { id: 12, category: "Услуги", img: IMG_SERVICE_REFILL, tag: "Услуги", name: "Залить жидкость R&M", flavor: "Гранатовый мармелад", price: 0, oldPrice: null, stock: null },
+      { id: 13, category: "Услуги", img: IMG_SERVICE_REFILL, tag: "Услуги", name: "Залить жидкость R&M", flavor: "Ежевика малина", price: 0, oldPrice: null, stock: null },
       { id: 14, category: "Услуги", img: "https://i.postimg.cc/3NfHNgDv/IMG-9833.jpg", tag: "Услуги", name: "Взять сигаретку", flavor: "Наличие уточнять в ЛС", price: 0, oldPrice: null, stock: null }
     ];
 
