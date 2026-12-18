@@ -48,7 +48,7 @@
       position: relative;
       background-color: var(--bg);
       color: var(--text);
-      padding: 16px 14px calc(98px + var(--safe-bottom));
+      padding: 16px 12px calc(98px + var(--safe-bottom));
       min-height: 100vh;
       overflow-x: hidden;
       transition: background-color 0.35s ease;
@@ -170,7 +170,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: -16px -14px 14px;
+      margin: -16px -12px 14px;
       padding: 18px 16px 15px;
       background:
         linear-gradient(180deg, rgba(7, 5, 15, 0.50) 0%, rgba(7, 5, 15, 0.88) 100%),
@@ -403,7 +403,7 @@
     .grid.grid--double {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
     .empty-category {
       background: var(--surface);
@@ -423,11 +423,11 @@
       backdrop-filter: blur(34px) saturate(215%);
       -webkit-backdrop-filter: blur(34px) saturate(215%);
       border-radius: 18px;
-      padding: 12px;
+      padding: 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease;
       animation: cardIn 0.28s ease both;
@@ -438,7 +438,7 @@
       align-items: stretch;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px;
+      padding: 10px;
     }
     .grid.grid--double .service-limit-note {
       grid-column: 1 / -1;
@@ -464,8 +464,8 @@
     /* Чистый контейнер фото с динамическим свечением под вкус */
     .media-box {
       position: relative;
-      width: 68px;
-      height: 68px;
+      width: 78px;
+      height: 78px;
       border-radius: 14px;
       flex-shrink: 0;
       display: flex;
@@ -555,21 +555,33 @@
       border-radius: 6px;
       box-shadow: 0 0 10px rgba(236, 72, 153, 0.48);
     }
+
+    /* Вкус — главный акцент с живым бело-фиолетовым градиентным переливом */
     .flavor {
-      font-size: 12.2px;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 2px;
-      background: linear-gradient(95deg, #f8fafc 0%, #e9d5ff 52%, #c084fc 100%);
+      font-size: 13.8px;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 3px;
+      background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
+      background-size: 180% 180%;
+      animation: flavorShift 7s ease-in-out infinite alternate;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.25));
     }
+    @keyframes flavorShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Фирма / название — жирный, но заметно меньше и спокойнее вкуса, курсивом */
     .name {
-      font-weight: 500;
-      font-size: 12.6px;
-      line-height: 1.24;
-      color: rgba(245, 243, 255, 0.78);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 11.4px;
+      line-height: 1.22;
+      color: rgba(216, 180, 254, 0.72);
     }
 
     .right-side {
@@ -1212,7 +1224,16 @@
       box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
     }
     .info-card strong { color: var(--text); display: block; margin-bottom: 8px; font-size: 14px; }
-    .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .benefits-list li.g-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(168, 85, 247, 0.26);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
     .benefits-list b { color: var(--text); }
 
     /* Нижняя навигация (спокойное матовое стекло как на iPhone) */
@@ -1461,19 +1482,33 @@
     </div>
 
     <div class="info-card grad-border">
+      <div class="promo-badge badge-with-mark" style="margin-bottom: 8px;"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Преимущества</div>
       <strong>Почему DistrictPuff</strong>
       <ul class="benefits-list">
-        <li class="list-with-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span><span><b>Бесплатная доставка</b> — договоримся о времени и привезём без доплат.</span></li>
-        <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #e879f9;"></span><span><b>Бесплатные услуги</b> — залить жидкость или взять сигаретку за 0 BYN.</span></li>
-        <li class="list-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span><span><b>Скидки и широкий выбор</b> — регулярные акции, промокоды и топовые вкусы под любой запрос.</span></li>
-        <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span><span><b>Удобный заказ в пару кликов</b> — всё оформляется прямо в мини-приложении без лишних переписок.</span></li>
+        <li class="g-row">
+          <span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-4H7l-2 4v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span>
+          <span><b>Бесплатная доставка</b> — договоримся о времени и привезём без доплат.</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></span>
+          <span><b>Бесплатные услуги</b> — залить жидкость или взять сигаретку за 0 BYN.</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon sm"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg></span>
+          <span><b>Скидки и широкий выбор</b> — регулярные акции, промокоды и топовые вкусы под любой запрос.</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon sm"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span><b>Удобный заказ в пару кликов</b> — всё оформляется прямо в мини-приложении без лишних переписок.</span>
+        </li>
       </ul>
     </div>
 
     <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">В чём разница: В долг / До стипендии</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs circle" style="--mark-color: #c084fc;"></span>Справка</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="promo-title" style="margin-bottom:0;">В чём разница: В долг / До стипендии</div></div>
           <div class="acc-sub">Чтобы не запутаться при оплате</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -1495,7 +1530,8 @@
     <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Способы оплаты</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Оплата</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><div class="promo-title" style="margin-bottom:0;">Способы оплаты</div></div>
           <div class="acc-sub">Наличка, карта, до стипендии, в долг</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -1512,7 +1548,8 @@
     <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Как оформить заказ</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span>Гайд</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div class="promo-title" style="margin-bottom:0;">Как оформить заказ</div></div>
           <div class="acc-sub">Пошаговая инструкция</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -2134,7 +2171,6 @@
           stockNoteText = remaining === 1 ? "Осталась 1 шт." : (remaining <= 0 ? `Выбрано макс. (${p.stock} шт.)` : `Осталось ${remaining} шт.`);
         }
 
-        // На всех товарах единая кнопка "+ Купить" / "✓ В корзине"
         const actionHtml = !isAdded
           ? `<button class="add-btn" onclick="changeQty(${p.id}, 1)">+ Купить</button>`
           : (isMultiStock
