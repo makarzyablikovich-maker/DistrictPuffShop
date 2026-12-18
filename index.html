@@ -613,6 +613,7 @@
     .grid.grid--double .right-side-row {
       flex-direction: column;
       align-items: stretch;
+      flex-wrap: nowrap;
       gap: 6px;
     }
     .grid.grid--double .price-box {
@@ -1128,7 +1129,6 @@
     .promo-desc { font-size: 13px; color: #d4d4d8; line-height: 1.5; }
     .promo-desc b { color: var(--text); }
 
-    /* Графические иконки-указатели */
     .g-icon {
       display: inline-flex;
       align-items: center;
@@ -1880,7 +1880,6 @@
     const formatPrice = val => Number.isInteger(val) ? String(val) : val.toFixed(2);
     const haptic = () => { try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light"); } catch (e) {} };
 
-    /* Подбор неонового цвета свечения под вкус */
     function getFlavorGlow(p) {
       const s = `${p.name} ${p.flavor}`.toLowerCase();
       if (/банан|лимон|ананас|манго|персик|апельсин|мандарин|цитрус|груш|дыня/.test(s)) {
@@ -1898,7 +1897,6 @@
       return { main: "rgba(139, 92, 246, 0.36)", soft: "rgba(34, 211, 238, 0.16)" };
     }
 
-    /* Определение крепости из tag */
     function getStrengthMg(p) {
       const m = String(p.tag || "").match(/(\d+)\s*mg/i);
       return m ? Number(m[1]) : null;
@@ -1910,7 +1908,6 @@
       return "dot-mid";
     }
 
-    /* Вынос "New!" / "NEW" / "ХИТ" из описания вкуса в отдельный бейдж */
     function parseFlavorAndBadge(flavor) {
       const raw = String(flavor || "");
       let badge = null;
