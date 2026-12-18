@@ -556,12 +556,21 @@
       box-shadow: 0 0 10px rgba(236, 72, 153, 0.48);
     }
 
-    /* Вкус — главный акцент с живым бело-фиолетовым градиентным переливом */
+    /* Фирма — сверху, жирный курсив */
+    .name {
+      font-weight: 700;
+      font-style: italic;
+      font-size: 11.2px;
+      line-height: 1.22;
+      color: rgba(216, 180, 254, 0.72);
+      margin-bottom: 2px;
+    }
+
+    /* Вкус — снизу, главный акцент с живым бело-фиолетовым градиентным переливом */
     .flavor {
-      font-size: 14.4px;
+      font-size: 14.2px;
       font-weight: 800;
-      line-height: 1.28;
-      margin-bottom: 3px;
+      line-height: 1.24;
       background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
       background-size: 180% 180%;
       animation: flavorShift 7s ease-in-out infinite alternate;
@@ -569,37 +578,53 @@
       background-clip: text;
       color: transparent;
       filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.25));
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .grid.grid--double .flavor {
+      font-size: 12.6px;
+      line-height: 1.22;
     }
     @keyframes flavorShift {
       0% { background-position: 0% 50%; }
       100% { background-position: 100% 50%; }
     }
 
-    /* Фирма / название — жирный, но заметно меньше и спокойнее вкуса, курсивом */
-    .name {
-      font-weight: 700;
-      font-style: italic;
-      font-size: 11.2px;
-      line-height: 1.22;
-      color: rgba(216, 180, 254, 0.72);
-    }
-
     .right-side {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
-    .grid.grid--double .right-side {
-      flex-direction: row;
+    .right-side-row {
+      display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
+      gap: 7px;
+      width: 100%;
+    }
+    .grid.grid--double .right-side {
+      align-items: stretch;
+      gap: 5px;
+    }
+    .grid.grid--double .right-side-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+    }
+    .grid.grid--double .price-box {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: flex-start;
       gap: 6px;
       flex-wrap: wrap;
     }
-    .grid.grid--double .price-box {
-      align-items: flex-start;
+    .grid.grid--double .price {
+      font-size: 15px;
     }
     .price-box {
       display: flex;
@@ -646,23 +671,33 @@
       text-shadow: 0 0 12px rgba(74, 222, 128, 0.34);
     }
 
-    /* Единая кнопка "+ Купить" с частым фиолетовым переливом и shimmer */
+    /* Единая кнопка "+ Купить" фиксированной высоты без переноса текста */
     .add-btn {
       position: relative;
       overflow: hidden;
-      padding: 8px 13px;
+      padding: 8px 11px;
+      min-width: 96px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 11px;
       border: 1px solid rgba(216, 180, 254, 0.26);
       background: linear-gradient(125deg, #6d28d9, #7c3aed, #9333ea, #7c3aed, #6d28d9);
       background-size: 220% 220%;
       animation: buyGradient 6.5s ease infinite;
       color: #f5f3ff;
-      font-size: 12.8px;
+      font-size: 12.2px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: transform 0.15s ease, box-shadow 0.2s ease;
       box-shadow: 0 3px 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .grid.grid--double .add-btn {
+      width: 100%;
+      min-width: 0;
     }
     @keyframes buyGradient {
       0% { background-position: 0% 50%; }
@@ -692,18 +727,24 @@
       border-color: rgba(74, 222, 128, 0.48);
       color: var(--green);
       box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
+      font-size: 11.8px;
     }
     .add-btn.added::after { display: none; }
 
     .qty-stepper {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
+      height: 34px;
       background: var(--green-soft);
       border: 1px solid rgba(74, 222, 128, 0.45);
       border-radius: 10px;
       padding: 4px 6px;
       box-shadow: 0 0 12px rgba(74, 222, 128, 0.16);
+    }
+    .grid.grid--double .qty-stepper {
+      width: 100%;
     }
     .qty-btn {
       width: 24px;
@@ -723,8 +764,19 @@
     .qty-btn:active { transform: scale(0.92); }
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .qty-val { min-width: 18px; text-align: center; font-size: 13px; font-weight: 800; color: var(--green); }
-    .stock-note { font-size: 10.5px; font-weight: 600; color: var(--hint); white-space: nowrap; }
-    .grid.grid--double .stock-note { width: 100%; }
+    .stock-note {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--hint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 14px;
+      text-align: right;
+    }
+    .grid.grid--double .stock-note {
+      text-align: left;
+    }
 
     /* Корзина (drawer) */
     .cart-backdrop {
@@ -1802,7 +1854,7 @@
       { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
-      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Основная партия • Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
+      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
       { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
 
       { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
@@ -2184,15 +2236,17 @@
               <span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(p.tag)}</span>
               ${badge ? `<span class="new-badge">${badge}</span>` : ""}
             </div>
-            ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
             <div class="name">${escapeHtml(p.name)}</div>
+            ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
           <div class="right-side">
-            <div class="price-box">
-              ${hasSale ? `<div class="price-top"><span class="old-price">${formatPrice(p.oldPrice)} BYN</span>${discountPct > 0 ? `<span class="discount-pill">−${discountPct}%</span>` : ""}</div>` : ""}
-              <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
+            <div class="right-side-row">
+              <div class="price-box">
+                ${hasSale ? `<div class="price-top"><span class="old-price">${formatPrice(p.oldPrice)} BYN</span>${discountPct > 0 ? `<span class="discount-pill">−${discountPct}%</span>` : ""}</div>` : ""}
+                <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
+              </div>
+              ${actionHtml}
             </div>
-            ${actionHtml}
             ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
           </div>
         `;
