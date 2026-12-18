@@ -9,6 +9,7 @@
     :root {
       --bg: #07050f;
       --surface: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(18, 14, 30, 0.42) 55%, rgba(168, 85, 247, 0.07) 100%);
+      --surface-strong: linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(16, 12, 28, 0.54) 55%, rgba(168, 85, 247, 0.09) 100%);
       --surface-elevated: rgba(139, 92, 246, 0.12);
       --card-border: rgba(196, 181, 253, 0.16);
       --neon-border-a: rgba(196, 181, 253, 0.34);
@@ -22,6 +23,11 @@
       --hint: #a1a1b5;
       --accent: #8b5cf6;
       --accent-2: #a855f7;
+      --accent-3: #c026d3;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --crimson: #f43f5e;
       --accent-glow: rgba(139, 92, 246, 0.42);
       --accent-soft: rgba(139, 92, 246, 0.16);
       --green: #4ade80;
@@ -48,13 +54,45 @@
       transition: background-color 0.35s ease;
     }
 
-    body.theme-premium { --blob-1: rgba(139, 92, 246, 0.20); --blob-2: rgba(168, 85, 247, 0.14); --blob-3: rgba(91, 33, 182, 0.18); }
-    body.theme-classic { --blob-1: rgba(124, 58, 237, 0.19); --blob-2: rgba(167, 139, 250, 0.13); --blob-3: rgba(76, 29, 149, 0.18); }
-    body.theme-strong { --blob-1: rgba(162, 28, 175, 0.20); --blob-2: rgba(192, 132, 252, 0.13); --blob-3: rgba(88, 28, 135, 0.18); }
-    body.theme-cartridges { --blob-1: rgba(99, 102, 241, 0.19); --blob-2: rgba(124, 58, 237, 0.13); --blob-3: rgba(67, 56, 202, 0.16); }
-    body.theme-devices { --blob-1: rgba(109, 40, 217, 0.20); --blob-2: rgba(139, 92, 246, 0.13); --blob-3: rgba(88, 28, 135, 0.16); }
-    body.theme-services { --blob-1: rgba(168, 85, 247, 0.17); --blob-2: rgba(139, 92, 246, 0.12); --blob-3: rgba(91, 33, 182, 0.16); }
+    /* Темы категорий */
+    body.theme-premium {
+      --blob-1: rgba(139, 92, 246, 0.20);
+      --blob-2: rgba(168, 85, 247, 0.14);
+      --blob-3: rgba(91, 33, 182, 0.18);
+      --neon-glow: rgba(139, 92, 246, 0.12);
+    }
+    body.theme-classic {
+      --blob-1: rgba(124, 58, 237, 0.19);
+      --blob-2: rgba(167, 139, 250, 0.13);
+      --blob-3: rgba(76, 29, 149, 0.18);
+      --neon-glow: rgba(124, 58, 237, 0.11);
+    }
+    body.theme-strong {
+      --blob-1: rgba(162, 28, 175, 0.20);
+      --blob-2: rgba(192, 132, 252, 0.13);
+      --blob-3: rgba(88, 28, 135, 0.18);
+      --neon-glow: rgba(168, 85, 247, 0.12);
+    }
+    body.theme-cartridges {
+      --blob-1: rgba(99, 102, 241, 0.19);
+      --blob-2: rgba(124, 58, 237, 0.13);
+      --blob-3: rgba(67, 56, 202, 0.16);
+      --neon-glow: rgba(99, 102, 241, 0.12);
+    }
+    body.theme-devices {
+      --blob-1: rgba(109, 40, 217, 0.20);
+      --blob-2: rgba(139, 92, 246, 0.13);
+      --blob-3: rgba(88, 28, 135, 0.16);
+      --neon-glow: rgba(109, 40, 217, 0.12);
+    }
+    body.theme-services {
+      --blob-1: rgba(168, 85, 247, 0.17);
+      --blob-2: rgba(139, 92, 246, 0.12);
+      --blob-3: rgba(91, 33, 182, 0.16);
+      --neon-glow: rgba(168, 85, 247, 0.11);
+    }
 
+    /* Фоновый слой ambient glow */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -76,7 +114,7 @@
     @keyframes floatBlob2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-28px, 40px) scale(1.08); } }
     @keyframes floatBlob3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(24px, -30px) scale(1.1); } }
 
-    /* Тонкая градиентная рамка без конфликтов с mask */
+    /* Тонкая градиентная рамка */
     .grad-border {
       position: relative;
       border: 1px solid rgba(196, 181, 253, 0.24);
@@ -93,8 +131,10 @@
       mask-composite: exclude;
       pointer-events: none;
       opacity: 0.65;
+      transition: opacity 0.25s ease;
     }
 
+    /* Шапка */
     .header {
       display: flex;
       flex-direction: column;
@@ -128,22 +168,25 @@
       animation: dotPulse 2.4s ease-in-out infinite;
     }
     @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.25); opacity: 0.82; }
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 4px #fff; }
+      50% { transform: scale(1.25); opacity: 0.82; box-shadow: 0 0 18px rgba(236, 72, 153, 0.95), 0 0 6px #fff; }
     }
-    .brand { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; }
+    .brand { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
     .brand span {
       background: linear-gradient(90deg, #a855f7 0%, #ec4899 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.48));
     }
-    .brand-tagline { font-size: 11.5px; font-weight: 500; color: #ddd6fe; letter-spacing: 0.35px; }
+    .brand-tagline { font-size: 11.5px; font-weight: 500; color: #ddd6fe; letter-spacing: 0.35px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
 
+    /* Вкладки */
     .tab-content { display: none; animation: tabFade 0.24s ease; }
     .tab-content.active { display: block; }
     @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Баннер "Как оформить заказ" */
     .cart-guide {
       background: var(--surface);
       backdrop-filter: blur(28px) saturate(200%);
@@ -151,6 +194,7 @@
       border-radius: 14px;
       padding: 10px 12px;
       margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 16px var(--neon-glow);
     }
     .cart-guide summary {
       font-size: 13px;
@@ -178,6 +222,8 @@
       color: #fff;
       font-size: 12px;
       font-weight: 900;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+      flex-shrink: 0;
     }
     .important-text {
       background: linear-gradient(90deg, #e9d5ff, #f9a8d4);
@@ -221,11 +267,12 @@
       border-radius: 11px;
       border: 1px solid rgba(139, 92, 246, 0.24);
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(30, 16, 56, 0.20));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: #b4b2c9;
       font-size: 11.8px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
     .cat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--dot-color, #a855f7); box-shadow: 0 0 8px var(--dot-color, #a855f7); }
     .cat-btn.active .cat-dot { box-shadow: 0 0 8px #fff, 0 0 3px #fff; border: 1px solid rgba(255, 255, 255, 0.85); }
@@ -234,14 +281,16 @@
       background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
       border-color: rgba(216, 180, 254, 0.36);
       color: #f5f3ff;
-      box-shadow: 0 0 12px rgba(124, 58, 237, 0.34);
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
+    /* Кругляшки крепости */
     .strength-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
-    .dot-light { background: #e9d5ff; }
-    .dot-mid { background: #a855f7; }
-    .dot-hard { background: #c026d3; }
+    .dot-light { background: #e9d5ff; box-shadow: 0 0 7px rgba(233, 213, 255, 0.78); }
+    .dot-mid { background: #a855f7; box-shadow: 0 0 7px rgba(168, 85, 247, 0.85); }
+    .dot-hard { background: #c026d3; box-shadow: 0 0 8px rgba(192, 38, 211, 0.90); }
 
+    /* Примечание для услуг */
     .service-limit-note {
       grid-column: 1 / -1;
       background: var(--green-soft);
@@ -252,24 +301,24 @@
       font-size: 12px;
       font-weight: 600;
       text-align: center;
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.14);
     }
     .service-limit-note b { color: var(--green); }
 
-    /* Адаптивный каталог: >4 товаров -> 2 в ряд, <=4 товаров -> 1 длинная строка */
+    /* Адаптивный каталог: >4 товаров -> 2 в ряд; <=4 товаров -> 1 длинная строка */
     .grid {
       display: grid;
       gap: 10px;
       align-items: stretch;
     }
-    .grid.grid--double {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .grid.grid--single {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    .grid.grid--double { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.grid--single { grid-template-columns: minmax(0, 1fr); }
+
     .empty-category {
       grid-column: 1 / -1;
       background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px dashed rgba(168, 85, 247, 0.42);
       border-radius: 16px;
       padding: 28px 16px;
@@ -287,19 +336,21 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), 0 0 14px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease;
       animation: cardIn 0.24s ease both;
-      overflow: hidden;
       min-width: 0;
     }
     @keyframes cardIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card:active { transform: scale(0.985); }
     .card.on-sale { border-color: rgba(244, 63, 94, 0.55); }
     .card.in-cart {
       border-color: rgba(74, 222, 128, 0.62);
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(40, 20, 74, 0.24), rgba(217, 70, 239, 0.16));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(74, 222, 128, 0.16);
     }
 
-    /* Горизонтальная карточка, когда товаров <= 4 */
+    /* Горизонтальный вид карточки при <= 4 товарах */
     .grid.grid--single .card {
       flex-direction: row;
       align-items: center;
@@ -312,29 +363,12 @@
       aspect-ratio: auto;
       flex-shrink: 0;
     }
-    .grid.grid--single .photo-badges {
-      top: 4px;
-      left: 4px;
-      right: 4px;
-    }
-    .grid.grid--single .tag {
-      font-size: 9px;
-      padding: 2px 5px;
-    }
+    .grid.grid--single .photo-badges { top: 4px; left: 4px; right: 4px; }
+    .grid.grid--single .tag { font-size: 9px; padding: 2px 5px; }
     .grid.grid--single .new-badge { display: none; }
-    .grid.grid--single .info {
-      flex: 1;
-      padding: 0;
-      gap: 3px;
-    }
-    .grid.grid--single .name {
-      font-size: 14.5px;
-      -webkit-line-clamp: 1;
-    }
-    .grid.grid--single .flavor {
-      font-size: 12px;
-      -webkit-line-clamp: 2;
-    }
+    .grid.grid--single .info { flex: 1; padding: 0; gap: 3px; }
+    .grid.grid--single .name { font-size: 14.5px; -webkit-line-clamp: 1; }
+    .grid.grid--single .flavor { font-size: 12px; -webkit-line-clamp: 2; }
     .grid.grid--single .card-bottom {
       margin-top: 0;
       padding: 0;
@@ -343,14 +377,9 @@
       flex-shrink: 0;
       min-width: 98px;
     }
-    .grid.grid--single .price-row {
-      justify-content: flex-end;
-    }
+    .grid.grid--single .price-row { justify-content: flex-end; }
     .grid.grid--single .add-btn,
-    .grid.grid--single .qty-stepper {
-      width: auto;
-      min-width: 94px;
-    }
+    .grid.grid--single .qty-stepper { width: auto; min-width: 94px; }
 
     .media-box {
       position: relative;
@@ -363,14 +392,15 @@
       justify-content: center;
       background: radial-gradient(circle at 50% 55%, var(--flavor-glow, rgba(139, 92, 246, 0.38)) 0%, rgba(13, 10, 24, 0.96) 76%);
       border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35), 0 0 14px var(--flavor-glow-soft, rgba(139, 92, 246, 0.16));
       overflow: hidden;
     }
     .media-box.cart { width: 48px; height: 48px; aspect-ratio: auto; border-radius: 11px; }
-    .product-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-img { width: 100%; height: 100%; object-fit: cover; display: block; filter: contrast(1.04) saturate(1.08); }
     .media-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #ddd6fe; text-align: center; padding: 6px; }
-    .placeholder-dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5d0fe, var(--dot-color, #a855f7) 60%, #581c87); }
+    .placeholder-dot { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f5d0fe, var(--dot-color, #a855f7) 60%, #581c87); box-shadow: 0 0 12px var(--dot-color, #a855f7); }
     .media-box.cart .placeholder-dot { width: 12px; height: 12px; }
-    .media-placeholder span { font-size: 10px; font-weight: 700; color: #c4b5fd; }
+    .media-placeholder span { font-size: 10px; font-weight: 700; color: #c4b5fd; letter-spacing: 0.2px; }
 
     .photo-badges {
       position: absolute;
@@ -407,11 +437,13 @@
       align-items: center;
       font-size: 9px;
       font-weight: 900;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: #fff;
       background: linear-gradient(135deg, #ec4899, #8b5cf6);
       padding: 2.5px 5.5px;
       border-radius: 6px;
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.55);
       flex-shrink: 0;
     }
 
@@ -446,7 +478,7 @@
     }
     .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
     .price-top { display: inline-flex; align-items: center; gap: 4px; }
-    .old-price { font-size: 10px; font-weight: 600; color: #7c7a90; text-decoration: line-through; }
+    .old-price { font-size: 10px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.4px; }
     .discount-pill {
       font-size: 8.8px;
       font-weight: 900;
@@ -457,28 +489,49 @@
       border-radius: 5px;
     }
     .price { font-weight: 800; font-size: 14.5px; white-space: nowrap; color: var(--text); }
-    .price.sale { color: #fb7185; }
-    .price.free { color: var(--green); font-size: 12.5px; }
+    .price.sale { color: #fb7185; text-shadow: 0 0 12px rgba(244, 63, 94, 0.36); }
+    .price.free { color: var(--green); font-size: 12.5px; text-shadow: 0 0 12px rgba(74, 222, 128, 0.34); }
 
     .add-btn {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       padding: 7.5px 10px;
       border-radius: 10px;
       border: 1px solid rgba(216, 180, 254, 0.26);
-      background: linear-gradient(125deg, #6d28d9, #7c3aed, #9333ea);
+      background: linear-gradient(125deg, #6d28d9, #7c3aed, #9333ea, #7c3aed, #6d28d9);
+      background-size: 220% 220%;
+      animation: buyGradient 6.5s ease infinite;
       color: #f5f3ff;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
+    @keyframes buyGradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .add-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+      transform: rotate(22deg);
+      animation: shimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer { 0%, 76% { left: -65%; opacity: 0; } 84% { opacity: 1; } 100% { left: 140%; opacity: 0; } }
     .add-btn:active { transform: scale(0.95); }
     .add-btn.added {
       background: var(--green-soft);
       border-color: rgba(74, 222, 128, 0.48);
       color: var(--green);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
     }
+    .add-btn.added::after { display: none; }
 
     .qty-stepper {
       width: 100%;
@@ -490,6 +543,7 @@
       border: 1px solid rgba(74, 222, 128, 0.45);
       border-radius: 10px;
       padding: 3.5px 5px;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.16);
     }
     .qty-btn {
       width: 26px;
@@ -501,17 +555,23 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
     }
+    .qty-btn:active { transform: scale(0.92); }
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .qty-val { min-width: 18px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--green); }
     .stock-note { font-size: 10px; font-weight: 600; color: var(--hint); text-align: center; }
 
-    /* Корзина */
+    /* Корзина (drawer) */
     .cart-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 4, 14, 0.62);
-      backdrop-filter: blur(12px);
+      background: rgba(6, 4, 14, 0.56);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -525,29 +585,36 @@
       bottom: 0;
       width: 100%;
       max-width: 440px;
-      background-color: rgba(13, 10, 22, 0.92);
-      backdrop-filter: blur(28px);
+      background-color: rgba(13, 10, 22, 0.78);
+      backdrop-filter: blur(34px) saturate(170%);
+      -webkit-backdrop-filter: blur(34px) saturate(170%);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.16), transparent 52%),
+        radial-gradient(circle at 88% 92%, rgba(168, 85, 247, 0.11), transparent 52%);
       border-left: 1px solid rgba(255, 255, 255, 0.12);
       z-index: 160;
       padding: 16px 14px calc(104px + var(--safe-bottom));
       overflow-y: auto;
       transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -8px 0 36px rgba(0, 0, 0, 0.72), -2px 0 22px var(--neon-glow);
     }
     .cart-drawer.open { transform: translateX(0); }
     .cart-drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .section-title { font-size: 18px; font-weight: 800; }
-    .close-drawer-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.36); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
+    .close-drawer-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.36); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; transition: transform 0.15s; }
+    .close-drawer-btn:active { transform: scale(0.94); }
 
-    .empty-cart { background: var(--surface); border: 1px dashed rgba(168, 85, 247, 0.45); border-radius: 18px; padding: 36px 20px; text-align: center; }
+    .empty-cart { background: var(--surface); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px dashed rgba(168, 85, 247, 0.45); border-radius: 18px; padding: 36px 20px; text-align: center; box-shadow: 0 0 18px var(--neon-glow); }
     .empty-icon { width: 48px; height: 48px; margin: 0 auto 12px; border-radius: 14px; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.35); display: flex; align-items: center; justify-content: center; color: #c4b5fd; }
     .empty-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.75; }
     .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .empty-desc { font-size: 13px; color: var(--hint); margin-bottom: 16px; }
-    .go-catalog-btn { padding: 12px 22px; border-radius: 12px; border: none; background: linear-gradient(135deg, #8b5cf6, #a855f7, #c026d3); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .go-catalog-btn { padding: 12px 22px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.22); background: linear-gradient(135deg, #8b5cf6, #a855f7, #c026d3); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px var(--accent-glow); transition: transform 0.15s; }
+    .go-catalog-btn:active { transform: scale(0.96); }
 
     .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .cart-item { background: var(--surface); border-radius: 15px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .cart-item { background: var(--surface); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border-radius: 15px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3); }
     .cart-item-info { flex: 1; min-width: 0; }
     .cart-item-name { font-size: 13.8px; font-weight: 700; margin-bottom: 2px; }
     .cart-item-flavor { font-size: 11.8px; color: var(--hint); }
@@ -558,9 +625,10 @@
     .cart-mini-btn { width: 22px; height: 22px; border: none; border-radius: 6px; background: var(--surface-elevated); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
     .cart-mini-btn:disabled { opacity: 0.35; }
     .cart-mini-qty { min-width: 16px; text-align: center; font-size: 12px; font-weight: 700; }
-    .remove-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(248, 113, 113, 0.32); background: rgba(248, 113, 113, 0.14); color: var(--danger); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .remove-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(248, 113, 113, 0.32); background: rgba(248, 113, 113, 0.14); color: var(--danger); font-size: 13px; font-weight: 700; cursor: pointer; transition: transform 0.12s; }
+    .remove-btn:active { transform: scale(0.92); }
 
-    .box-card { background: var(--surface); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .box-card { background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08); }
     .pay-label { font-size: 11.5px; color: var(--hint); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .pay-options { display: flex; flex-direction: column; gap: 8px; }
     .pay-btn, .delivery-btn {
@@ -570,6 +638,9 @@
       border-radius: 12px;
       border: 1px solid var(--card-border);
       background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(20, 10, 42, 0.18));
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: var(--text);
       font-size: 13px;
       font-weight: 600;
@@ -578,37 +649,46 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
     }
-    .pay-btn.active, .delivery-btn.active { border-color: rgba(168, 85, 247, 0.8); background: rgba(139, 92, 246, 0.18); }
+    .pay-btn:active, .delivery-btn:active { transform: scale(0.98); }
+    .pay-btn.active, .delivery-btn.active { border-color: rgba(168, 85, 247, 0.8); background: rgba(139, 92, 246, 0.18); box-shadow: 0 0 16px rgba(139, 92, 246, 0.30); }
     .pay-btn.promo-pay { border-color: rgba(232, 121, 249, 0.48); }
-    .pay-btn.promo-pay.active { border-color: #e879f9; background: rgba(192, 38, 211, 0.22); }
-    .pay-btn span, .delivery-btn .opt-sub { font-size: 11.8px; color: var(--hint); text-align: right; white-space: nowrap; }
+    .pay-btn.promo-pay.active { border-color: #e879f9; background: rgba(192, 38, 211, 0.22); box-shadow: 0 0 16px rgba(232, 121, 249, 0.30); }
+    .pay-btn span, .delivery-btn .opt-sub { font-size: 11.8px; color: var(--hint); text-align: right; white-space: nowrap; flex-shrink: 0; }
+    .pay-btn.promo-pay span { color: #f5d0fe; font-weight: 700; }
     .opt-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .opt-mark { flex-shrink: 0; width: 11px; height: 11px; background: var(--mark-color, #a855f7); border: 1px solid rgba(255, 255, 255, 0.28); }
+    .opt-mark { flex-shrink: 0; width: 11px; height: 11px; background: var(--mark-color, #a855f7); box-shadow: 0 0 6px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28); border: 1px solid rgba(255, 255, 255, 0.28); }
     .opt-mark.circle { border-radius: 50%; }
     .opt-mark.square { border-radius: 3.5px; }
     .opt-mark.diamond { border-radius: 3px; transform: rotate(45deg); width: 9.5px; height: 9.5px; margin: 0 1px; }
     .opt-mark.xs { width: 7px; height: 7px; }
     .opt-mark.xs.diamond { width: 6.5px; height: 6.5px; }
-    .label-with-mark, .list-with-mark, .badge-with-mark, .summary-label-mark { display: inline-flex; align-items: center; gap: 7px; }
+    .label-with-mark { display: flex; align-items: center; gap: 7px; }
+    .list-with-mark { display: flex; align-items: flex-start; gap: 9px; }
+    .list-with-mark .opt-mark { margin-top: 5px; }
+    .badge-with-mark { display: inline-flex; align-items: center; gap: 6px; }
+    .summary-label-mark { display: inline-flex; align-items: center; gap: 7px; }
 
-    .delivery-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; min-width: 0; }
     .delivery-sub { font-size: 11px; color: var(--hint); font-weight: 500; }
-    .free-badge { font-size: 10.5px; font-weight: 800; color: var(--green); background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.38); padding: 3px 8px; border-radius: 8px; white-space: nowrap; }
+    .free-badge { font-size: 10.5px; font-weight: 800; color: var(--green); background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.38); padding: 3px 8px; border-radius: 8px; white-space: nowrap; letter-spacing: 0.3px; }
     .delivery-btn .free-badge { display: none; }
     .delivery-btn.active .free-badge { display: inline-block; }
 
-    .bron-mixed-note { margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.34); font-size: 11.5px; color: #fed7aa; display: none; }
+    .bron-mixed-note { margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.34); font-size: 11.5px; color: #fed7aa; line-height: 1.4; display: none; }
     .bron-mixed-note.show { display: block; }
-    .comment-helper { margin-top: 7px; font-size: 11.5px; color: rgba(255, 255, 255, 0.45); }
+    .comment-helper { margin-top: 7px; font-size: 11.5px; color: rgba(255, 255, 255, 0.45); padding-left: 2px; }
 
     .summary-promo { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--card-border); }
     .promo-row { display: flex; gap: 6px; align-items: center; }
-    .comment-input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(7, 5, 15, 0.62); color: var(--text); font-size: 13.5px; outline: none; }
+    .comment-input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(7, 5, 15, 0.62); color: var(--text); font-size: 13.5px; outline: none; transition: border-color 0.18s, box-shadow 0.18s; }
     .comment-input.promo-compact { padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+    .comment-input:focus { border-color: var(--accent-2); box-shadow: 0 0 12px var(--accent-glow); }
     .comment-input.promo-valid { border-color: var(--green); }
     .comment-input.promo-error { border-color: var(--danger); }
-    .apply-promo-btn { padding: 8px 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, #8b5cf6, #a855f7); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .apply-promo-btn { padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: linear-gradient(135deg, #8b5cf6, #a855f7); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 10px var(--accent-glow); }
     .promo-error-text { margin-top: 6px; font-size: 11px; color: var(--danger); font-weight: 600; display: none; }
     .promo-error-text.show { display: block; }
     .promo-applied-badge { margin-top: 6px; font-size: 11px; color: var(--green); font-weight: 600; display: none; }
@@ -617,44 +697,54 @@
     .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--hint); margin-bottom: 6px; }
     .summary-row.discount { color: var(--green); font-weight: 700; }
     .summary-row.total { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--card-border); margin-bottom: 0; }
-    .confirm-btn { width: 100%; padding: 15px; border-radius: 14px; border: none; background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #c026d3 100%); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .confirm-btn { position: relative; overflow: hidden; width: 100%; padding: 15px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.24); background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #c026d3 100%); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 22px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.15s ease; }
+    .confirm-btn:active { transform: scale(0.97); }
     .confirm-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
     /* Акции и Инфо */
-    .promo-card { background: var(--surface); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+    .promo-card { background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32); }
+    .promo-card.featured { background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(20, 14, 34, 0.48) 55%, rgba(168, 85, 247, 0.12) 100%); box-shadow: 0 6px 24px rgba(168, 85, 247, 0.28), 0 0 18px rgba(251, 146, 60, 0.16); }
     .promo-badge { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #ddd6fe; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.34); padding: 4px 9px; border-radius: 8px; margin-bottom: 8px; }
     .promo-badge.fire { color: #fed7aa; background: rgba(249, 115, 22, 0.22); border-color: rgba(251, 146, 60, 0.48); }
-    .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; }
+    .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; text-shadow: 0 0 12px rgba(253, 230, 138, 0.35); }
     .promo-desc { font-size: 13px; color: #d4d4d8; line-height: 1.5; }
+    .promo-desc b { color: var(--text); }
+
     .g-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(196, 181, 253, 0.22); color: #c4b5fd; flex-shrink: 0; }
     .g-icon.sm { width: 22px; height: 22px; border-radius: 7px; }
-    .g-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .g-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .g-icon.sm svg { width: 13px; height: 13px; }
-    .g-icon.gold { color: #fde68a; }
-    .g-icon.silver { color: #e2e8f0; }
-    .g-icon.bronze { color: #d8b4fe; }
-    .promo-list { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-    .promo-list li.g-row { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 11px; padding: 8px 10px; }
+    .promo-list li.g-row { display: flex; align-items: center; gap: 10px; }
     .acc-head-row { display: flex; align-items: center; gap: 10px; }
+    .g-icon.gold { color: #fde68a; background: rgba(253, 230, 138, 0.10); border-color: rgba(253, 230, 138, 0.26); }
+    .g-icon.silver { color: #e2e8f0; background: rgba(226, 232, 240, 0.10); border-color: rgba(226, 232, 240, 0.24); }
+    .g-icon.bronze { color: #d8b4fe; background: rgba(192, 132, 252, 0.12); border-color: rgba(192, 132, 252, 0.26); }
 
-    .accordion-card { background: var(--surface); border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; }
+    .promo-list { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #e4e4e7; }
+    .promo-list li { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 11px; padding: 8px 10px; }
+
+    .accordion-card { background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3); transition: background 0.2s ease; }
+    .accordion-card[open] { background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(28, 16, 56, 0.22)); }
     .accordion-card summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .accordion-card summary::-webkit-details-marker { display: none; }
     .acc-left { flex: 1; min-width: 0; }
     .acc-sub { font-size: 12px; color: var(--hint); margin-top: 2px; }
-    .acc-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #ddd6fe; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.36); padding: 5px 9px; border-radius: 9px; }
-    .acc-arrow { transition: transform 0.22s ease; }
+    .acc-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #ddd6fe; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.36); padding: 5px 9px; border-radius: 9px; white-space: nowrap; flex-shrink: 0; }
+    .acc-arrow { display: inline-block; transition: transform 0.22s ease; }
     .accordion-card[open] .acc-arrow { transform: rotate(180deg); }
     .accordion-card .acc-label-open { display: none; }
     .accordion-card[open] .acc-label-closed { display: none; }
     .accordion-card[open] .acc-label-open { display: inline; }
     .accordion-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(168, 85, 247, 0.24); font-size: 13px; color: #d4d4d8; line-height: 1.55; }
+    .accordion-body b { color: var(--text); }
+
     .diff-list { display: flex; flex-direction: column; gap: 9px; }
-    .diff-item { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(168, 85, 247, 0.26); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; }
+    .diff-item { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(168, 85, 247, 0.26); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; line-height: 1.48; }
     .diff-item-title { font-weight: 800; color: var(--text); margin-bottom: 3px; font-size: 13px; }
     .combo-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
-    .ps-note { margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(168, 85, 247, 0.26); font-size: 11.5px; font-style: italic; color: rgba(180, 178, 201, 0.85); }
+    .combo-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ps-note { margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(168, 85, 247, 0.26); font-size: 11.5px; font-style: italic; color: rgba(180, 178, 201, 0.85); line-height: 1.45; }
 
     .channel-box {
       background: linear-gradient(180deg, rgba(10, 8, 22, 0.56) 0%, rgba(12, 16, 30, 0.90) 100%), url("https://i.postimg.cc/G2p726J0/IMG-9826.jpg") center / cover no-repeat;
@@ -663,25 +753,31 @@
       padding: 22px 20px;
       text-align: center;
       margin-bottom: 12px;
+      box-shadow: 0 6px 24px rgba(34, 211, 238, 0.18);
     }
-    .channel-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    .channel-desc { font-size: 13px; color: #e4e4e7; margin-bottom: 16px; }
+    .channel-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
+    .channel-desc { font-size: 13px; color: #e4e4e7; margin-bottom: 16px; line-height: 1.45; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
     .channel-actions { display: flex; flex-direction: column; gap: 9px; }
-    .tg-btn { width: 100%; padding: 14px; border-radius: 12px; border: none; background: linear-gradient(135deg, #0ea5e9, #2aabee); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .manager-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.45); background: rgba(20, 16, 36, 0.78); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; }
-    .info-card { background: var(--surface); border-radius: 16px; padding: 16px; font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 12px; }
+    .tg-btn { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #2aabee); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 18px rgba(42, 171, 238, 0.38); transition: transform 0.15s; }
+    .tg-btn:active { transform: scale(0.97); }
+    .manager-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.45); background: rgba(20, 16, 36, 0.78); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.15s; }
+    .manager-btn:active { transform: scale(0.97); }
+    .info-card { background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 16px; padding: 16px; font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 12px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3); }
     .info-card strong { color: var(--text); display: block; margin-bottom: 8px; font-size: 14px; }
     .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
     .benefits-list b { color: var(--text); }
 
+    /* Нижняя навигация */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(14, 11, 24, 0.72);
-      backdrop-filter: blur(24px);
+      background: rgba(14, 11, 24, 0.62);
+      backdrop-filter: blur(30px) saturate(165%);
+      -webkit-backdrop-filter: blur(30px) saturate(165%);
       border-top: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       display: flex;
       justify-content: space-around;
       align-items: center;
@@ -689,43 +785,31 @@
       padding: 8px 8px calc(12px + var(--safe-bottom));
       z-index: 200;
     }
-    .nav-item {
-      position: relative;
-      background: none;
-      border: none;
-      color: #8f8da6;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      flex: 1;
-    }
-    .nav-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; }
-    .nav-item.active { color: #e9d5ff; }
-    .cart-badge {
+    .bottom-nav::before {
+      content: "";
       position: absolute;
       top: 0;
-      right: calc(50% - 22px);
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      min-width: 18px;
-      height: 18px;
-      border-radius: 10px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.28), rgba(196, 181, 253, 0.36), rgba(167, 139, 250, 0.28), transparent);
     }
+    .nav-item { position: relative; background: none; border: 1px solid transparent; border-radius: 12px; color: #8f8da6; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; font-size: 11px; font-weight: 600; cursor: pointer; flex: 1; transition: color 0.2s, transform 0.15s; }
+    .nav-item:active { transform: scale(0.94); }
+    .nav-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-item.active { color: #e9d5ff; text-shadow: 0 0 12px rgba(168, 85, 247, 0.65); }
+    .nav-item.active::before { content: ""; position: absolute; top: -8px; left: 50%; transform: translateX(-50%); width: 34px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, #a78bfa, #c084fc); box-shadow: 0 0 8px rgba(167, 139, 250, 0.45); }
+    .cart-badge { position: absolute; top: 0; right: calc(50% - 22px); background: linear-gradient(135deg, #ec4899, #8b5cf6); color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 10px; display: none; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid #0b0816; box-shadow: 0 0 10px rgba(236, 72, 153, 0.65); }
     .cart-badge.show { display: flex; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="theme-premium">
+
+  <!-- Фоновые неоновые пятна -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-blob blob-1"></div>
     <div class="ambient-blob blob-2"></div>
@@ -748,7 +832,7 @@
           <span class="important-mark">!</span>
           <span>Как оформить заказ <span class="important-text">(Важно)</span></span>
         </span>
-        <svg class="guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg class="guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="cart-guide-body">
         1. Выбери товары и нажми <b>«+ Купить»</b> (для товаров от 2 шт. можно выбрать нужное количество).<br>
@@ -766,47 +850,94 @@
 
   <!-- АКЦИИ -->
   <div id="tab-promos" class="tab-content">
-    <div class="promo-card grad-border">
+    <div class="promo-card featured grad-border">
       <div class="promo-badge fire badge-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Розыгрыш на 70 подписчиков</div>
       <div class="promo-slogan">Покупай — Выигрывай</div>
       <div class="promo-desc">
         Как только добьём <b>70 подписчиков</b> в Telegram-канале, за каждую купленную позицию выдаём номерок участника. Выберем <b>3 победителей</b>:
       </div>
       <ul class="promo-list">
-        <li class="g-row"><span class="g-icon gold"><svg viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/></svg></span><span><b>1 место</b> — любая жидкость на выбор</span></li>
-        <li class="g-row"><span class="g-icon silver"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/></svg></span><span><b>2 место</b> — картридж на выбор</span></li>
-        <li class="g-row"><span class="g-icon bronze"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg></span><span><b>3 место</b> — жидкость The Chillers или My yummy на выбор</span></li>
+        <li class="g-row">
+          <span class="g-icon gold"><svg viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v4"/><path d="M8 21h8"/></svg></span>
+          <span><b>1 место</b> — любая жидкость на выбор</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon silver"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5L6 3h4l2 4 2-4h4l-2.5 5.5"/></svg></span>
+          <span><b>2 место</b> — картридж на выбор</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon bronze"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg></span>
+          <span><b>3 место</b> — жидкость The Chillers или My yummy на выбор</span>
+        </li>
       </ul>
     </div>
 
     <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge" style="margin-bottom: 5px;">Ежемесячная акция</div>
-          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/></svg></span><div class="promo-title" style="margin-bottom:0;">Оплата «До стипендии»</div></div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs circle" style="--mark-color: #c084fc;"></span>Ежемесячная акция</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="promo-title" style="margin-bottom:0;">Оплата «До стипендии»</div></div>
           <div class="acc-sub">С 1-го по 15-е число • 0 BYN доплат</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
       </summary>
       <div class="accordion-body">
-        Каждый месяц <b>с 1-го по 15-е число</b> вместо обычного «В долг» в корзине появляется оплата <b>«До стипендии»</b> без доплат (0 BYN).
+        Каждый месяц <b>с 1-го по 15-е число</b> вместо обычного «В долг» в корзине появляется оплата <b>«До стипендии»</b>:<br><br>
+        • Забираешь товар прямо сейчас, а платишь в день стипендии.<br>
+        • <b>Без доплат (0 BYN сверху)</b> — и наличкой, и переводом на карту.<br>
+        • С 16-го числа в корзине снова возвращается обычный «В долг» (+1 BYN за позицию).
       </div>
     </details>
 
     <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge" style="margin-bottom: 5px;">Акция 1</div>
-          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/></svg></span><div class="promo-title" style="margin-bottom:0;">Комплект: Жижа + картридж</div></div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Акция 1</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><div class="promo-title" style="margin-bottom:0;">Комплект: Жижа + картридж</div></div>
           <div class="acc-sub">Скидка до −2 BYN</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
       </summary>
       <div class="accordion-body">
+        Добавляй в корзину <b>жидкость + картридж</b> — скидка посчитается автоматически:
         <div class="combo-lines">
-          <div>• <b>Премиум + картридж</b> — скидка <b>−2 BYN</b></div>
-          <div>• <b>Классика / Крепкие + картридж</b> — <b>−1 BYN</b></div>
+          <div class="combo-line">• <b>Премиум + картридж</b> — скидка <b>−2 BYN</b></div>
+          <div class="combo-line">• <b>Классика / Крепкие + картридж</b> — <b>−1 BYN</b></div>
         </div>
+        <div class="ps-note">Никаких промокодов вводить не нужно — сумма пересчитается сама.</div>
+      </div>
+    </details>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs circle" style="--mark-color: #a78bfa;"></span>Акция 2</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.2.3 3.5 1.8 3.5 4"/></svg></span><div class="promo-title" style="margin-bottom:0;">Приведи соседа</div></div>
+          <div class="acc-sub">Скидка −2 BYN за каждого друга</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        Зови друзей и соседей в DistrictPuff — получай скидку за каждого друга:<br><br>
+        1. Друг подписывается на наш Telegram-канал.<br>
+        2. Делает свой первый заказ и указывает тебя в комментарии.<br>
+        3. Ты получаешь <b>−2 BYN</b> за каждого приглашённого.
+        <div class="ps-note">Скидка действует только на жидкости; итоговая цена жидкости не может быть ниже 2 BYN.</div>
+      </div>
+    </details>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span>Акция 3</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 1 0 0 4v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1a2 2 0 1 0 0-4V9z"/><line x1="9" y1="7" x2="9" y2="17" stroke-dasharray="2 2"/></svg></span><div class="promo-title" style="margin-bottom:0;">Скидка по промокоду</div></div>
+          <div class="acc-sub">−1 BYN на заказ в корзине</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        Есть промокод от наших партнёров или менеджера? Вводи его в поле промокода в корзине и жми <b>«Применить»</b> — скидка <b>−1 BYN</b> сразу вычтется из итога.
+        <div class="ps-note">Менеджер проверяет право на промокод при подтверждении заказа.</div>
       </div>
     </details>
   </div>
@@ -827,8 +958,68 @@
       <ul class="benefits-list">
         <li class="list-with-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span><span><b>Бесплатная доставка</b> — договоримся о времени и привезём без доплат.</span></li>
         <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #e879f9;"></span><span><b>Бесплатные услуги</b> — залить жидкость или взять сигаретку за 0 BYN.</span></li>
+        <li class="list-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span><span><b>Скидки и широкий выбор</b> — регулярные акции, промокоды и топовые вкусы под любой запрос.</span></li>
+        <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span><span><b>Удобный заказ в пару кликов</b> — всё оформляется прямо в мини-приложении без лишних переписок.</span></li>
       </ul>
     </div>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">В чём разница: В долг / До стипендии</div>
+          <div class="acc-sub">Чтобы не запутаться при оплате</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        <div class="diff-list">
+          <div class="diff-item">
+            <div class="diff-item-title label-with-mark"><span class="opt-mark xs square" style="--mark-color: #8b5cf6;"></span>В долг (с 16-го числа до конца месяца)</div>
+            Забираешь сейчас, а отдаёшь деньги в течение недели. Доплата <b>+1 BYN за каждую позицию</b> (наличкой или на карту).
+          </div>
+          <div class="diff-item">
+            <div class="diff-item-title label-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>До стипендии (с 1-го по 15-е число)</div>
+            Ежемесячная акция вместо обычного «В долг»: забираешь товар сейчас, а платишь в день стипендии. <b>Без доплат (0 BYN)</b> — хоть наличкой, хоть на карту. С 16-го числа снова возвращается обычный «В долг».
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Способы оплаты</div>
+          <div class="acc-sub">Наличка, карта, до стипендии, в долг</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        1. <b>Наличкой</b> — без доплат.<br>
+        2. <b>На карту</b> — +1 BYN к заказу.<br>
+        3. <b>До стипендии (1–15 числа)</b> — <b>без доплат (0 BYN)</b>, наличкой или на карту.<br>
+        4. <b>В долг (16–31 числа, до недели)</b> — +1 BYN за позиц. (наличкой или на карту).
+        <div class="ps-note">Комиссии не распространяются на под-системы и услуги.</div>
+      </div>
+    </details>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Как оформить заказ</div>
+          <div class="acc-sub">Пошаговая инструкция</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        1. Выбери товары в каталоге и нажми <b>«+ Купить»</b> (для товаров от 2 шт. можно выбрать количество).<br>
+        2. Перейди во вкладку <b>«Корзина»</b> внизу экрана и проверь выбранные позиции.<br>
+        3. Выбери <b>способ получения</b> (бесплатная доставка или самовывоз) и <b>способ оплаты</b>.<br>
+        4. В комментарии укажи, <b>куда и во сколько доставить</b> (или когда удобно забрать).<br>
+        5. Если есть промокод — введи его в поле промокода и нажми <b>«Применить»</b>.<br>
+        6. Нажми <b>«Оформить заказ»</b> и <b>подожди пару секунд</b>, пока не появится надпись, что заказ оформлен — заявка улетит менеджеру, и он напишет тебе в ЛС.
+        <div class="ps-note">Менеджер проверяет право на промокод — при необходимости он может быть аннулирован.</div>
+      </div>
+    </details>
   </div>
 
   <!-- КОРЗИНА -->
@@ -839,8 +1030,28 @@
       <button class="close-drawer-btn" onclick="closeCart()">✕</button>
     </div>
 
+    <details class="cart-guide grad-border">
+      <summary>
+        <span class="guide-title-wrap">
+          <span class="important-mark">!</span>
+          <span>Как оформить заказ <span class="important-text">(Важно)</span></span>
+        </span>
+        <svg class="guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="cart-guide-body">
+        1. Проверь выбранные позиции и количество в корзине.<br>
+        2. Выбери <b>способ получения</b> (доставка или самовывоз) и <b>способ оплаты</b>.<br>
+        3. В комментарии укажи, <b>куда и во сколько доставить</b> (или когда удобно забрать).<br>
+        4. Если есть промокод — введи его в поле промокода и нажми <b>«Применить»</b>.<br>
+        5. Нажми <b>«Оформить заказ»</b> и <b>подожди пару секунд</b>, пока не появится надпись, что заказ оформлен — заявка улетит менеджеру, и он напишет тебе в ЛС.
+        <div class="ps-note">Менеджер проверяет право на промокод — при необходимости он может быть аннулирован.</div>
+      </div>
+    </details>
+
     <div id="cart-empty" class="empty-cart">
-      <div class="empty-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
       <div class="empty-title">Корзина пока пуста</div>
       <div class="empty-desc">Выбери нужные позиции в каталоге и добавь их в корзину.</div>
       <button class="go-catalog-btn" onclick="closeCart()">Перейти в каталог</button>
@@ -850,27 +1061,41 @@
       <div class="cart-list" id="cart-list"></div>
 
       <div class="box-card grad-border">
-        <div class="pay-label">Способ получения</div>
+        <div class="pay-label label-with-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Способ получения</div>
         <div class="pay-options">
           <button class="delivery-btn active" id="del-btn-delivery" onclick="selectDelivery('delivery', this)">
-            <div class="opt-row-left"><span class="opt-mark square" style="--mark-color: #a855f7;"></span><div class="delivery-left"><div>Доставка</div><div class="delivery-sub" id="delivery-sub-text">обговаривается с менеджером</div></div></div>
+            <div class="opt-row-left">
+              <span class="opt-mark square" style="--mark-color: #a855f7;"></span>
+              <div class="delivery-left">
+                <div>Доставка</div>
+                <div class="delivery-sub" id="delivery-sub-text">обговаривается с менеджером</div>
+              </div>
+            </div>
             <span class="free-badge">БЕСПЛАТНО</span>
           </button>
           <button class="delivery-btn" id="del-btn-pickup" onclick="selectDelivery('pickup', this)">
-            <div class="opt-row-left"><span class="opt-mark circle" style="--mark-color: #e879f9;"></span><div class="delivery-left"><div>Самовывоз</div><div class="delivery-sub" id="pickup-sub-text">забрать самому</div></div></div>
+            <div class="opt-row-left">
+              <span class="opt-mark circle" style="--mark-color: #e879f9;"></span>
+              <div class="delivery-left">
+                <div>Самовывоз</div>
+                <div class="delivery-sub" id="pickup-sub-text">забрать самому</div>
+              </div>
+            </div>
             <span class="free-badge">БЕСПЛАТНО</span>
           </button>
         </div>
-        <div class="bron-mixed-note" id="bron-mixed-note">Часть позиций отдадим, когда будет в наличии (или всё вместе — укажи в комментарии)</div>
+        <div class="bron-mixed-note" id="bron-mixed-note">
+          Часть позиций отдадим, когда будет в наличии (или всё вместе — укажи в комментарии)
+        </div>
       </div>
 
       <div class="box-card grad-border" id="payment-box">
-        <div class="pay-label">Способ оплаты</div>
+        <div class="pay-label label-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Способ оплаты</div>
         <div class="pay-options" id="pay-options"></div>
       </div>
 
       <div class="box-card grad-border" id="comment-box">
-        <div class="pay-label">Комментарий к заказу</div>
+        <div class="pay-label label-with-mark"><span class="opt-mark xs circle" style="--mark-color: #c084fc;"></span>Комментарий к заказу</div>
         <input type="text" class="comment-input" id="comment" placeholder="Куда доставить и во сколько?" />
         <div class="comment-helper" id="comment-helper">Детали уточним с менеджером</div>
       </div>
@@ -903,7 +1128,7 @@
       Корзина
     </button>
     <button class="nav-item" id="nav-promos" onclick="goToTab('promos')">
-      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
       Акции
     </button>
     <button class="nav-item" id="nav-channel" onclick="goToTab('channel')">
@@ -922,8 +1147,13 @@
     const STOCK_STORAGE_KEY = "dp_stocks_v17_ru";
 
     const INITIAL_STOCKS = {
-      101: 1, 102: 1, 103: 1, 104: 1, 105: 1, 106: 1, 107: 1, 108: 1, 109: 1, 112: 1,
-      132: 6, 133: 1, 134: 1
+      1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0,
+      15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0,
+      26: 0, 27: 0, 28: 0, 29: 0, 30: 0, 31: 0, 32: 0, 33: 0, 34: 0, 35: 0,
+      101: 1, 102: 1, 103: 1, 104: 1, 105: 1, 106: 1, 107: 1, 108: 1, 109: 1,
+      110: 1, 111: 1, 112: 1, 113: 1, 114: 1, 115: 1, 116: 1, 117: 1, 118: 1, 119: 1,
+      120: 1, 121: 1, 122: 1, 123: 1, 124: 1, 125: 1, 126: 1, 127: 1, 128: 1, 129: 1,
+      130: 1, 131: 1, 132: 6, 133: 1, 134: 1
     };
 
     const LIQUID_CATEGORIES = new Set(["Премиум", "Классика", "Крепкие"]);
@@ -952,15 +1182,24 @@
       { id: "Услуги", label: "Услуги", theme: "theme-services" }
     ];
 
+    const IMG_HOTSPOT = "https://i.postimg.cc/VkZyBHnc/IMG-0142.jpg";
+    const IMG_CATSWILL_SOUR = "https://i.postimg.cc/3xfMCbmR/IMG-0143.jpg";
+    const IMG_CATSWILL_EXTRA = "https://i.postimg.cc/8zX8BnMc/IMG-0144.jpg";
+    const IMG_CATSWILL_CLASSIC = "https://i.postimg.cc/t4v0tmW7/IMG-0145.jpg";
     const IMG_XROS_CARTRIDGE = "https://i.postimg.cc/Kj82m94N/IMG-9830.jpg";
     const IMG_HQD = "https://i.postimg.cc/0jWqm7Ty/IMG-0765.jpg";
     const IMG_ELFLIQ_OGGO = "https://i.postimg.cc/prGt8Kwy/IMG-0766.jpg";
+    const IMG_PODONKI_ANARCHY = "https://i.postimg.cc/7Z6SgzR2/IMG-0769.jpg";
     const IMG_THE_CHILLERS = "https://i.postimg.cc/RV5BpNbv/IMG-9752.jpg";
 
     const isBronProduct = p => Boolean(p.bron);
     const isStipendPromoPeriod = () => { const d = new Date().getDate(); return d >= 1 && d <= 15; };
 
     const PRODUCTS = [
+      { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 0 },
+      { id: 2, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Вишня роза мята", price: 17, oldPrice: 20, stock: 0 },
+      { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 0 },
+      { id: 4, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Красная слива нектарин", price: 17, oldPrice: 20, stock: 0 },
       { id: 101, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Ice", flavor: "Мятная Вишня со льдом", price: 18, oldPrice: null, stock: 1 },
       { id: 102, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислая Малина Клюква", price: 18, oldPrice: null, stock: 1 },
       { id: 103, category: "Премиум", bron: true, img: IMG_ELFLIQ_OGGO, tag: "Премиум • 40 mg", name: "ELFLIQ X OGGO Sour", flavor: "Кислый Энергетик", price: 18, oldPrice: null, stock: 1 },
@@ -970,11 +1209,62 @@
       { id: 107, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Арбуз лёд", price: 18, oldPrice: null, stock: 1 },
       { id: 108, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Вишня лайм малина", price: 16, oldPrice: null, stock: 1 },
       { id: 109, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 50 mg", name: "HQD Liquid", flavor: "Виноград мята", price: 18, oldPrice: null, stock: 1 },
-      { id: 112, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Мистер Блю", price: 18, oldPrice: null, stock: 1 },
+      { id: 112, category: "Премиум", bron: true, img: IMG_HQD, tag: "Премиум • 20 mg", name: "HQD Liquid", flavor: "Мистер Блю (Черника ежевика малина)", price: 18, oldPrice: null, stock: 1 },
 
-      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Основная партия • 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
-      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
+      { id: 17, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Хайповый энергетик с черникой", price: 15, oldPrice: null, stock: 0 },
+      { id: 18, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишнёвый ледяной спрайт", price: 15, oldPrice: null, stock: 0 },
+      { id: 19, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Киви лёд кислинка", price: 15, oldPrice: null, stock: 0 },
+      { id: 20, category: "Классика", img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Клубнично-арбузная хубба-бубба", price: 15, oldPrice: null, stock: 0 },
+      { id: 21, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта с голубой малиной", price: 15, oldPrice: null, stock: 0 },
+      { id: 22, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Морозный чёрный виноград", price: 15, oldPrice: null, stock: 0 },
+      { id: 23, category: "Классика", img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill", flavor: "Яблочная холодная фанта", price: 15, oldPrice: null, stock: 0 },
+      { id: 24, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислое земляничное мохито", price: 15, oldPrice: null, stock: 0 },
+      { id: 25, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислый скитлс виноград ежевика", price: 15, oldPrice: null, stock: 0 },
+      { id: 35, category: "Классика", img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 0 },
+      { id: 6, category: "Классика", img: "https://i.postimg.cc/NfqcC5PY/IMG-9745.jpg", tag: "Классика • 100 mg", name: "САМОУБИЙЦА V2 Danger", flavor: "Вишневый холс", price: 15, oldPrice: 17, stock: 0 },
+      { id: 7, category: "Классика", img: "https://i.postimg.cc/4Nkg2mFs/IMG-9747.jpg", tag: "Классика • 20 mg", name: "PODONKI MALAYSIAN ARCADE", flavor: "Цитрусовый микс", price: 15, oldPrice: 17, stock: 0 },
+      { id: 110, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 50 mg", name: "HQD Liquid", flavor: "Апельсиновая содовая", price: 16, oldPrice: 18, stock: 1 },
+      { id: 111, category: "Классика", bron: true, img: IMG_HQD, tag: "Выгодно • 20 mg", name: "HQD Liquid", flavor: "Виноград", price: 16, oldPrice: 18, stock: 1 },
+      { id: 113, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Вишневый ледяной спрайт", price: 15, oldPrice: null, stock: 1 },
+      { id: 114, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Чупа-чупс киви апельсин", price: 15, oldPrice: null, stock: 1 },
+      { id: 115, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Кислая фруктовая жвачка", price: 15, oldPrice: null, stock: 1 },
+      { id: 8, category: "Классика", img: IMG_THE_CHILLERS, tag: "Классика • 30 mg", name: "The Chillers", flavor: "Клюква ежевика кулер", price: 7, oldPrice: 10, stock: 0 },
+      { id: 116, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Мандарин сладкое яблоко", price: 15, oldPrice: null, stock: 1 },
+      { id: 117, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Розовый лимонад малина", price: 15, oldPrice: null, stock: 1 },
+      { id: 118, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислая фанта с черникой", price: 15, oldPrice: null, stock: 1 },
+      { id: 9, category: "Классика", img: "https://i.postimg.cc/WbLvYhfN/IMG-9752.jpg", tag: "Классика • 30 mg", name: "My yummy", flavor: "Ягодный бриз", price: 7, oldPrice: 10, stock: 0 },
+      { id: 119, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислое харибо с колой и черешней", price: 15, oldPrice: null, stock: 1 },
+      { id: 120, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый лимонад из арбуза, лайма и малины", price: 15, oldPrice: null, stock: 1 },
+      { id: 121, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Фанта апельсин с кислой малиной", price: 15, oldPrice: null, stock: 1 },
+      { id: 122, category: "Классика", bron: true, img: IMG_CATSWILL_CLASSIC, tag: "Классика • 50 mg", name: "Catswill", flavor: "Клубнично-арбузная хубба-бубба", price: 15, oldPrice: null, stock: 1 },
+      { id: 123, category: "Классика", bron: true, img: IMG_CATSWILL_EXTRA, tag: "Классика • 50 mg", name: "Catswill Extra", flavor: "Морозный чёрный виноград", price: 15, oldPrice: null, stock: 1 },
+      { id: 124, category: "Классика", bron: true, img: IMG_CATSWILL_SOUR, tag: "Классика • 50 mg", name: "Catswill Sour", flavor: "Кислый скитлс апельсин яблоко", price: 15, oldPrice: null, stock: 1 },
+      { id: 125, category: "Классика", bron: true, img: "", tag: "Классика • 50 mg", name: "Podonki & Malasian", flavor: "Двойная жвачка (Клубника киви — двойной лёд)", price: 15, oldPrice: null, stock: 1 },
 
+      { id: 5, category: "Крепкие", img: "https://i.postimg.cc/sDdrHv0r/IMG-9741.jpg", tag: "Крепкие • 70 mg", name: "ISTERIKA САМОУБИЙЦА", flavor: "Клубника киви мята", price: 15, oldPrice: 17, stock: 0 },
+      { id: 26, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Ананас Кокос", price: 15, oldPrice: 16, stock: 0 },
+      { id: 27, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Яблоко Груша", price: 15, oldPrice: 16, stock: 0 },
+      { id: 28, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Смородина Мята", price: 15, oldPrice: 16, stock: 0 },
+      { id: 29, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Киви Банан", price: 15, oldPrice: 16, stock: 0 },
+      { id: 30, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Личи Лайм", price: 15, oldPrice: 16, stock: 0 },
+      { id: 31, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Манго Персик", price: 15, oldPrice: 16, stock: 0 },
+      { id: 32, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Дыня Черника", price: 15, oldPrice: 16, stock: 0 },
+      { id: 33, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Кислые Лесные Ягоды", price: 15, oldPrice: 16, stock: 0 },
+      { id: 34, category: "Крепкие", img: IMG_HOTSPOT, tag: "Крепкие • 50 mg", name: "Hotspot Fuel", flavor: "Зелёная Мята Персик Кактус", price: 15, oldPrice: 16, stock: 0 },
+      { id: 126, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Виноград лёд New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 127, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонад Черная Смородина New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 128, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Лимонный мармелад New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 129, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Малина Гранат New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 130, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Апельсин лёд New!", price: 16, oldPrice: null, stock: 1 },
+      { id: 131, category: "Крепкие", bron: true, img: IMG_PODONKI_ANARCHY, tag: "Крепкие • 70 mg", name: "Podonki Анархия", flavor: "Клубничный Мохито New!", price: 16, oldPrice: null, stock: 1 },
+
+      { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
+      { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
+      { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
+      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Основная партия • Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
+      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
+
+      { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
 
       { id: 36, category: "Услуги", img: IMG_THE_CHILLERS, tag: "Услуги", name: "Залить жидкость The Chillers", flavor: "Клюква ежевика кулер", price: 0, oldPrice: null, stock: null },
@@ -990,7 +1280,7 @@
     let paymentCode = "cash";
     let paymentMethod = "Наличкой";
     let appliedPromo = "";
-    const neighborCount = 0;
+    let neighborCount = 0;
     const cart = new Map();
 
     const escapeHtml = str => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -999,9 +1289,10 @@
 
     function getFlavorGlow(p) {
       const s = `${p.name} ${p.flavor}`.toLowerCase();
-      if (/банан|лимон|ананас|манго|персик|апельсин/.test(s)) return { main: "rgba(250, 204, 21, 0.34)", soft: "rgba(250, 204, 21, 0.18)" };
-      if (/арбуз|малин|клубник|вишн|гранат|клюкв/.test(s)) return { main: "rgba(244, 63, 94, 0.36)", soft: "rgba(244, 63, 94, 0.18)" };
-      if (/виноград|черник|ежевик|блю/.test(s)) return { main: "rgba(168, 85, 247, 0.42)", soft: "rgba(168, 85, 247, 0.20)" };
+      if (/банан|лимон|ананас|манго|персик|апельсин|мандарин|цитрус|груш|дыня/.test(s)) return { main: "rgba(250, 204, 21, 0.34)", soft: "rgba(250, 204, 21, 0.18)" };
+      if (/арбуз|малин|клубник|вишн|черешн|гранат|клюкв|земляник|роза/.test(s)) return { main: "rgba(244, 63, 94, 0.36)", soft: "rgba(244, 63, 94, 0.18)" };
+      if (/виноград|черник|ежевик|смородин|слив|блю|ягод/.test(s)) return { main: "rgba(168, 85, 247, 0.42)", soft: "rgba(168, 85, 247, 0.20)" };
+      if (/мят|кактус|киви|лайм|яблок|зелён|зелен|мохито|спрайт|кулер|лёд|лед/.test(s)) return { main: "rgba(52, 211, 153, 0.34)", soft: "rgba(34, 211, 238, 0.18)" };
       return { main: "rgba(139, 92, 246, 0.36)", soft: "rgba(34, 211, 238, 0.16)" };
     }
 
@@ -1018,7 +1309,8 @@
     function formatCompactTag(tag) {
       const raw = String(tag || "");
       const mgMatch = raw.match(/(\d+\s*mg)/i);
-      return mgMatch ? mgMatch[1] : raw.replace(/^(Премиум|Классика|Крепкие)\s*•\s*/i, "");
+      if (mgMatch) return mgMatch[1];
+      return raw.replace(/^(Премиум|Классика|Крепкие)\s*•\s*/i, "");
     }
     function parseFlavorAndBadge(flavor) {
       const raw = String(flavor || "");
@@ -1070,7 +1362,16 @@
         const res = await fetch(`${SHEET_API_URL}?t=${Date.now()}`, { method: "GET", redirect: "follow" });
         const data = await res.json();
         if (data && data.ok) {
-          if (data.stocks) applyStocksMap(data.stocks);
+          if (data.stocks) {
+            applyStocksMap(data.stocks);
+          } else if (Array.isArray(data.items)) {
+            const map = {};
+            PRODUCTS.forEach(p => { if (p.stock !== null) map[String(p.id)] = 0; });
+            data.items.forEach(item => {
+              if (item && item.id !== undefined) map[String(item.id)] = Number(item.stock) || 0;
+            });
+            applyStocksMap(map);
+          }
           saveStocks();
           renderCatalog();
           renderCart();
@@ -1094,6 +1395,170 @@
         : `<div class="media-placeholder">${getCategoryDotHtml(p.category, "placeholder-dot")}${isCart ? "" : "<span>Скоро фото</span>"}</div>`;
       return `<div class="${cls}" style="${styleAttr}">${overlayHtml}${imgInner}</div>`;
     }
+
+    function renderPaymentOptions() {
+      const container = document.getElementById("pay-options");
+      if (!container) return;
+      const options = [
+        { code: "cash", label: "Наличкой", title: "Наличкой", sub: "без доплат", promo: false, shape: "circle", color: "#d8b4fe" },
+        { code: "card", label: "На карту", title: "На карту", sub: "+1 BYN к заказу", promo: false, shape: "square", color: "#a855f7" }
+      ];
+      if (isStipendPromoPeriod()) {
+        options.push({ code: "stipend", label: "До стипендии (нал / карта)", title: "До стипендии", hint: "нал / карта • 1–15 числа", sub: "без доплат", promo: true, shape: "diamond", color: "#e879f9" });
+      } else {
+        options.push(
+          { code: "debt", label: "В долг (до недели)", title: "В долг (до недели)", sub: "+1 BYN за позиц.", promo: false, shape: "circle", color: "#8b5cf6" },
+          { code: "debt_card", label: "В долг + на карту", title: "В долг + на карту", sub: "+1 BYN за позиц.", promo: false, shape: "square", color: "#c026d3" }
+        );
+      }
+      if (!options.some(o => o.code === paymentCode)) { paymentCode = "cash"; paymentMethod = "Наличкой"; }
+      container.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "pay-btn" + (opt.promo ? " promo-pay" : "") + (opt.code === paymentCode ? " active" : "");
+        const mark = `<span class="opt-mark ${opt.shape}" style="--mark-color: ${opt.color};"></span>`;
+        btn.innerHTML = opt.hint
+          ? `<div class="opt-row-left">${mark}<div class="delivery-left"><div>${opt.title}</div><div class="delivery-sub">${opt.hint}</div></div></div><span>${opt.sub}</span>`
+          : `<div class="opt-row-left">${mark}<div>${opt.title}</div></div><span>${opt.sub}</span>`;
+        btn.onclick = () => selectPayment(opt.code, opt.label, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function onPromoType() {
+      const inputEl = document.getElementById("promo-input");
+      inputEl.classList.remove("promo-error", "promo-valid");
+      document.getElementById("promo-error").classList.remove("show");
+      document.getElementById("promo-applied").classList.remove("show");
+      if (appliedPromo) { appliedPromo = ""; renderCartSummary(); }
+    }
+
+    function applyPromo() {
+      haptic();
+      const inputEl = document.getElementById("promo-input");
+      const val = inputEl.value.trim();
+      if (VALID_PROMOS.has(val)) {
+        appliedPromo = val;
+        inputEl.classList.remove("promo-error");
+        inputEl.classList.add("promo-valid");
+        document.getElementById("promo-error").classList.remove("show");
+        document.getElementById("promo-applied").classList.add("show");
+      } else {
+        appliedPromo = "";
+        inputEl.classList.remove("promo-valid");
+        inputEl.classList.add("promo-error");
+        document.getElementById("promo-applied").classList.remove("show");
+        document.getElementById("promo-error").classList.add("show");
+      }
+      renderCartSummary();
+    }
+
+    function getCartFlags() {
+      let hasBron = false, hasRegular = false, hasFreeService = false, hasNonService = false;
+      cart.forEach((qty, id) => {
+        if (qty <= 0) return;
+        const p = PRODUCTS.find(x => x.id === id);
+        if (!p) return;
+        if (isBronProduct(p)) hasBron = true; else hasRegular = true;
+        if (p.category === "Услуги" && p.price === 0) hasFreeService = true; else hasNonService = true;
+      });
+      return { hasBron, hasRegular, onlyBron: hasBron && !hasRegular, isMixed: hasBron && hasRegular, onlyFreeService: hasFreeService && !hasNonService };
+    }
+
+    function updateCartDynamicTexts() {
+      const { onlyBron, isMixed, onlyFreeService } = getCartFlags();
+      const delBtn = document.getElementById("del-btn-delivery");
+      const pickBtn = document.getElementById("del-btn-pickup");
+      const paymentBox = document.getElementById("payment-box");
+      const commentBox = document.getElementById("comment-box");
+      const summaryBox = document.getElementById("summary-box");
+      const delSub = document.getElementById("delivery-sub-text");
+      const pickSub = document.getElementById("pickup-sub-text");
+      const mixedNote = document.getElementById("bron-mixed-note");
+      const commentInput = document.getElementById("comment");
+      const commentHelper = document.getElementById("comment-helper");
+
+      if (onlyFreeService) {
+        deliveryCode = "pickup";
+        delBtn.style.display = "none";
+        delBtn.classList.remove("active");
+        pickBtn.classList.add("active");
+        pickSub.textContent = "забрать самому";
+        mixedNote.classList.remove("show");
+        paymentBox.style.display = "none";
+        commentBox.style.display = "none";
+        summaryBox.style.display = "none";
+        return;
+      }
+
+      delBtn.style.display = "flex";
+      paymentBox.style.display = "block";
+      commentBox.style.display = "block";
+      summaryBox.style.display = "block";
+
+      if (onlyBron) {
+        delSub.textContent = "доставим, когда будет в наличии";
+        pickSub.textContent = "забрать, когда будет в наличии";
+        mixedNote.classList.remove("show");
+        commentInput.placeholder = "Когда удобно забрать, как появится в наличии?";
+        commentHelper.textContent = "Напишем в ЛС, когда будет в наличии";
+      } else if (isMixed) {
+        delSub.textContent = "обговаривается с менеджером";
+        pickSub.textContent = "забрать самому";
+        mixedNote.classList.add("show");
+        commentInput.placeholder = "Куда и во сколько удобно забрать?";
+        commentHelper.textContent = "Детали уточним с менеджером";
+      } else {
+        delSub.textContent = "обговаривается с менеджером";
+        pickSub.textContent = "забрать самому";
+        mixedNote.classList.remove("show");
+        commentInput.placeholder = deliveryCode === "delivery" ? "Куда доставить и во сколько?" : "Когда удобно забрать заказ?";
+        commentHelper.textContent = "Детали уточним с менеджером";
+      }
+    }
+
+    function selectDelivery(code, btn) {
+      haptic();
+      deliveryCode = code;
+      document.querySelectorAll(".delivery-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateCartDynamicTexts();
+      renderCartSummary();
+    }
+
+    function openCart() {
+      isCartOpen = true;
+      renderPaymentOptions();
+      renderCart();
+      document.getElementById("cart-backdrop").classList.add("open");
+      document.getElementById("cart-drawer").classList.add("open");
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("nav-cart").classList.add("active");
+    }
+
+    function closeCart() {
+      isCartOpen = false;
+      document.getElementById("cart-backdrop").classList.remove("open");
+      document.getElementById("cart-drawer").classList.remove("open");
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("nav-" + activeTab).classList.add("active");
+    }
+
+    function toggleCart() { haptic(); isCartOpen ? closeCart() : openCart(); }
+
+    function goToTab(tabName) {
+      haptic();
+      activeTab = tabName;
+      closeCart();
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.getElementById("nav-" + tabName).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openChannel() { haptic(); tg && tg.openTelegramLink ? tg.openTelegramLink(CHANNEL_URL) : window.open(CHANNEL_URL, "_blank"); }
+    function openManager() { haptic(); tg && tg.openTelegramLink ? tg.openTelegramLink(MANAGER_URL) : window.open(MANAGER_URL, "_blank"); }
 
     function renderCategories() {
       const el = document.getElementById("categories");
@@ -1125,7 +1590,7 @@
 
       const filtered = PRODUCTS.filter(p => p.category === currentCategory && (p.stock === null || p.stock > 0));
 
-      // Ключевое правило: <= 4 товаров — 1 длинная строка; > 4 товаров — сетка по 2 в ряд
+      // <= 4 товаров -> 1 длинная строка; > 4 товаров -> 2 карточки в ряд
       el.classList.toggle("grid--single", filtered.length <= 4);
       el.classList.toggle("grid--double", filtered.length > 4);
 
@@ -1197,13 +1662,16 @@
       const product = PRODUCTS.find(x => x.id === id);
       if (!product) return;
       const nextQty = (cart.get(id) || 0) + delta;
-      if (nextQty <= 0) cart.delete(id);
-      else {
+      if (nextQty <= 0) {
+        cart.delete(id);
+      } else {
         if (product.stock !== null && nextQty > product.stock) return;
         if (product.category === "Услуги") {
           PRODUCTS.forEach(p => { if (p.category === "Услуги") cart.delete(p.id); });
           cart.set(id, 1);
-        } else cart.set(id, nextQty);
+        } else {
+          cart.set(id, nextQty);
+        }
       }
       renderCatalog();
       renderCart();
@@ -1219,79 +1687,11 @@
       badge.classList.toggle("show", totalQty > 0);
     }
 
-    function renderPaymentOptions() {
-      const container = document.getElementById("pay-options");
-      if (!container) return;
-      const options = [
-        { code: "cash", label: "Наличкой", title: "Наличкой", sub: "без доплат", promo: false, shape: "circle", color: "#d8b4fe" },
-        { code: "card", label: "На карту", title: "На карту", sub: "+1 BYN к заказу", promo: false, shape: "square", color: "#a855f7" }
-      ];
-      if (isStipendPromoPeriod()) {
-        options.push({ code: "stipend", label: "До стипендии (нал / карта)", title: "До стипендии", hint: "нал / карта • 1–15 числа", sub: "без доплат", promo: true, shape: "diamond", color: "#e879f9" });
-      } else {
-        options.push(
-          { code: "debt", label: "В долг (до недели)", title: "В долг (до недели)", sub: "+1 BYN за позиц.", promo: false, shape: "circle", color: "#8b5cf6" },
-          { code: "debt_card", label: "В долг + на карту", title: "В долг + на карту", sub: "+1 BYN за позиц.", promo: false, shape: "square", color: "#c026d3" }
-        );
-      }
-      container.innerHTML = "";
-      options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "pay-btn" + (opt.promo ? " promo-pay" : "") + (opt.code === paymentCode ? " active" : "");
-        const mark = `<span class="opt-mark ${opt.shape}" style="--mark-color: ${opt.color};"></span>`;
-        btn.innerHTML = opt.hint
-          ? `<div class="opt-row-left">${mark}<div class="delivery-left"><div>${opt.title}</div><div class="delivery-sub">${opt.hint}</div></div></div><span>${opt.sub}</span>`
-          : `<div class="opt-row-left">${mark}<div>${opt.title}</div></div><span>${opt.sub}</span>`;
-        btn.onclick = () => selectPayment(opt.code, opt.label, btn);
-        container.appendChild(btn);
-      });
-    }
-
-    function selectPayment(code, label, btn) {
-      haptic();
-      paymentCode = code;
-      paymentMethod = label;
-      document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCartSummary();
-    }
-
-    function selectDelivery(code, btn) {
-      haptic();
-      deliveryCode = code;
-      document.querySelectorAll(".delivery-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCartSummary();
-    }
-
-    function onPromoType() {
-      const inputEl = document.getElementById("promo-input");
-      inputEl.classList.remove("promo-error", "promo-valid");
-      document.getElementById("promo-error").classList.remove("show");
-      document.getElementById("promo-applied").classList.remove("show");
-      if (appliedPromo) { appliedPromo = ""; renderCartSummary(); }
-    }
-
-    function applyPromo() {
-      haptic();
-      const inputEl = document.getElementById("promo-input");
-      const val = inputEl.value.trim();
-      if (VALID_PROMOS.has(val)) {
-        appliedPromo = val;
-        inputEl.classList.add("promo-valid");
-        document.getElementById("promo-applied").classList.add("show");
-      } else {
-        appliedPromo = "";
-        inputEl.classList.add("promo-error");
-        document.getElementById("promo-error").classList.add("show");
-      }
-      renderCartSummary();
-    }
-
     function getOrderData() {
       const items = [];
       let totalCount = 0, baseTotal = 0, regularEligibleCount = 0, bronCount = 0;
-      let hasCartridge = false, hasPremium = false, hasClassicOrStrong = false;
+      let hasCartridge = false, hasPremium = false, hasClassicOrStrong = false, liquidsBaseSum = 0, liquidsCount = 0;
+
       cart.forEach((qty, id) => {
         const p = PRODUCTS.find(x => x.id === id);
         if (p && qty > 0) {
@@ -1304,30 +1704,62 @@
           if (p.category === "Картриджи") hasCartridge = true;
           if (p.category === "Премиум") hasPremium = true;
           if (p.category === "Классика" || p.category === "Крепкие") hasClassicOrStrong = true;
+          if (LIQUID_CATEGORIES.has(p.category)) { liquidsBaseSum += p.price * qty; liquidsCount += qty; }
         }
       });
-      const comboDiscount = hasCartridge ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
-      const promoDiscount = appliedPromo && baseTotal > 0 ? PROMO_DISCOUNT_AMOUNT : 0;
+
+      const { onlyBron, onlyFreeService } = getCartFlags();
+      let comboDiscount = hasCartridge ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
+      let neighborDiscount = (neighborCount > 0 && liquidsCount > 0)
+        ? Math.min(neighborCount * NEIGHBOR_DISCOUNT_PER_PERSON, Math.max(0, liquidsBaseSum - liquidsCount * MIN_LIQUID_PRICE))
+        : 0;
+      const promoApplied = !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0;
+      const promoDiscount = promoApplied ? PROMO_DISCOUNT_AMOUNT : 0;
+
       let fee = 0;
-      if (paymentCode === "card") fee = (regularEligibleCount > 0 || bronCount > 0) ? 1 : 0;
-      else if (paymentCode === "debt") fee = regularEligibleCount;
-      else if (paymentCode === "debt_card") fee = regularEligibleCount > 0 ? regularEligibleCount : (bronCount > 0 ? 1 : 0);
-      const total = Math.max(0, +(baseTotal - comboDiscount - promoDiscount + fee).toFixed(2));
-      return { items, totalCount, baseTotal, comboDiscount, promoDiscount, fee, total, delivery: deliveryCode === "delivery" ? "Доставка" : "Самовывоз", payment: paymentMethod, comment: document.getElementById("comment").value.trim() || "Без комментария" };
+      if (!onlyFreeService) {
+        if (paymentCode === "card") fee = (regularEligibleCount > 0 || bronCount > 0) ? 1 : 0;
+        else if (paymentCode === "debt") fee = regularEligibleCount;
+        else if (paymentCode === "debt_card") fee = regularEligibleCount > 0 ? regularEligibleCount : (bronCount > 0 ? 1 : 0);
+      }
+
+      const effectiveDelivery = onlyFreeService ? "pickup" : deliveryCode;
+      const deliveryLabel = effectiveDelivery === "delivery"
+        ? (onlyBron ? "Доставка (когда будет в наличии)" : "Доставка (обговаривается с менеджером)")
+        : (onlyBron ? "Самовывоз (когда будет в наличии)" : "Самовывоз (забрать самому)");
+
+      const total = onlyFreeService ? 0 : Math.max(0, +(baseTotal - comboDiscount - neighborDiscount - promoDiscount + fee).toFixed(2));
+      const comment = onlyFreeService ? "Без комментария" : (document.getElementById("comment").value.trim() || "Без комментария");
+
+      return { items, totalCount, total, baseTotal: +baseTotal.toFixed(2), comboDiscount, neighborCount, neighborDiscount: +neighborDiscount.toFixed(2), promoCode: promoApplied ? appliedPromo : "", promoDiscount, fee, delivery: deliveryLabel, payment: onlyFreeService ? "Бесплатно (услуга)" : paymentMethod, comment };
+    }
+
+    function selectPayment(code, label, btn) {
+      haptic();
+      paymentCode = code;
+      paymentMethod = label;
+      document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCartSummary();
     }
 
     function renderCartSummary() {
       if (cart.size === 0) return;
-      const o = getOrderData();
+      const { onlyFreeService } = getCartFlags();
+      if (onlyFreeService) { document.getElementById("confirm-btn").textContent = "Оформить заказ"; return; }
+      const { totalCount, baseTotal, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
       document.getElementById("cart-summary").innerHTML = `
-        <div class="summary-row"><span>Позиций в заказе</span><span>${o.totalCount} шт.</span></div>
-        <div class="summary-row"><span>Сумма товаров</span><span>${formatPrice(o.baseTotal)} BYN</span></div>
-        ${o.comboDiscount > 0 ? `<div class="summary-row discount"><span>Комплект</span><span>−${formatPrice(o.comboDiscount)} BYN</span></div>` : ""}
-        ${o.promoDiscount > 0 ? `<div class="summary-row discount"><span>Промокод</span><span>−${formatPrice(o.promoDiscount)} BYN</span></div>` : ""}
-        ${o.fee > 0 ? `<div class="summary-row"><span>Комиссия</span><span>+${formatPrice(o.fee)} BYN</span></div>` : ""}
-        <div class="summary-row total"><span>Итого к оплате</span><span>${formatPrice(o.total)} BYN</span></div>
+        <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #c4b5fd;"></span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
+        <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Сумма товаров</span><span>${formatPrice(baseTotal)} BYN</span></div>
+        ${deliveryCode === "delivery" ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #d8b4fe;"></span>Доставка</span><span>Бесплатно</span></div>` : ""}
+        ${comboDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Комплект</span><span>−${formatPrice(comboDiscount)} BYN</span></div>` : ""}
+        ${neighborDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span>Соседи</span><span>−${formatPrice(neighborDiscount)} BYN</span></div>` : ""}
+        ${promoDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #c026d3;"></span>Промокод</span><span>−${formatPrice(promoDiscount)} BYN</span></div>` : ""}
+        ${paymentCode === "stipend" ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>До стипендии</span><span>Без доплат</span></div>` : ""}
+        ${fee > 0 ? `<div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #8b5cf6;"></span>Комиссия</span><span>+${formatPrice(fee)} BYN</span></div>` : ""}
+        <div class="summary-row total"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Итого к оплате</span><span>${formatPrice(total)} BYN</span></div>
       `;
-      document.getElementById("confirm-btn").textContent = `Оформить заказ • ${formatPrice(o.total)} BYN`;
+      document.getElementById("confirm-btn").textContent = `Оформить заказ • ${formatPrice(total)} BYN`;
     }
 
     function renderCart() {
@@ -1341,7 +1773,7 @@
       cart.forEach((qty, id) => {
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return;
-        const isFree = p.price === 0;
+        const isFree = p.price === 0, isMultiStock = p.stock !== null && p.stock > 1;
         const { cleanFlavor } = parseFlavorAndBadge(p.flavor);
         const row = document.createElement("div");
         row.className = "cart-item grad-border";
@@ -1352,48 +1784,16 @@
             ${cleanFlavor ? `<div class="cart-item-flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
           <div class="cart-item-right">
+            ${isMultiStock ? `<div class="cart-mini-stepper"><button class="cart-mini-btn" onclick="changeQty(${p.id}, -1)">−</button><span class="cart-mini-qty">${qty}</span><button class="cart-mini-btn" onclick="changeQty(${p.id}, 1)" ${qty >= p.stock ? "disabled" : ""}>+</button></div>` : ""}
             <span class="cart-item-price ${isFree ? "free" : ""}">${isFree ? "Бесплатно" : formatPrice(p.price * qty) + " BYN"}</span>
             <button class="remove-btn" onclick="removeItem(${p.id})">✕</button>
           </div>
         `;
         listEl.appendChild(row);
       });
+      updateCartDynamicTexts();
       renderCartSummary();
     }
-
-    function openCart() {
-      isCartOpen = true;
-      renderPaymentOptions();
-      renderCart();
-      document.getElementById("cart-backdrop").classList.add("open");
-      document.getElementById("cart-drawer").classList.add("open");
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById("nav-cart").classList.add("active");
-    }
-
-    function closeCart() {
-      isCartOpen = false;
-      document.getElementById("cart-backdrop").classList.remove("open");
-      document.getElementById("cart-drawer").classList.remove("open");
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById("nav-" + activeTab).classList.add("active");
-    }
-
-    function toggleCart() { haptic(); isCartOpen ? closeCart() : openCart(); }
-
-    function goToTab(tabName) {
-      haptic();
-      activeTab = tabName;
-      closeCart();
-      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
-      document.getElementById("nav-" + tabName).classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function openChannel() { haptic(); tg && tg.openTelegramLink ? tg.openTelegramLink(CHANNEL_URL) : window.open(CHANNEL_URL, "_blank"); }
-    function openManager() { haptic(); tg && tg.openTelegramLink ? tg.openTelegramLink(MANAGER_URL) : window.open(MANAGER_URL, "_blank"); }
 
     async function submitOrder() {
       haptic();
@@ -1408,32 +1808,83 @@
       const tgName = user ? [user.first_name, user.last_name].filter(Boolean).join(" ") : "Гость";
       const tgId = user ? user.id : "—";
 
-      const itemsText = order.items.map((item, i) => `${i + 1}. ${escapeHtml(item.name)} — ${item.price === 0 ? "Бесплатно" : formatPrice(item.price * item.qty) + " BYN"}`).join("\n");
-      const message = `🛍 <b>НОВЫЙ ЗАКАЗ • DistrictPuff</b>\n👤 ${escapeHtml(tgName)} (${escapeHtml(tgUsername)}, ID: ${tgId})\n📦:\n${itemsText}\n🔥 <b>ИТОГО: ${formatPrice(order.total)} BYN</b>`;
+      const itemsText = order.items.map((item, i) => {
+        const cleanName = String(item.name || "").replace(/^\[БРОНЬ\]\s*/i, "");
+        const flavor = item.flavor ? ` (${escapeHtml(item.flavor)})` : "";
+        const qtyLabel = item.qty > 1 ? ` × ${item.qty}` : "";
+        const price = item.price === 0 ? "Бесплатно" : `${formatPrice(item.price * item.qty)} BYN`;
+        return `${i + 1}. ${escapeHtml(cleanName)}${flavor}${qtyLabel} — ${price}`;
+      }).join("\n");
+
+      const discounts = [];
+      if (order.comboDiscount > 0) discounts.push(`🎁 Комплект: −${formatPrice(order.comboDiscount)} BYN`);
+      if (order.neighborDiscount > 0) discounts.push(`👥 Соседи: −${formatPrice(order.neighborDiscount)} BYN`);
+      if (order.promoDiscount > 0) discounts.push(`🏷️ Промокод (${escapeHtml(order.promoCode)}): −${formatPrice(order.promoDiscount)} BYN`);
+      const discountsText = discounts.length > 0 ? discounts.join("\n") : null;
+
+      const { hasBron } = getCartFlags();
+      const statusText = hasBron ? "🕐 Бронь" : "🕐 В обработке";
+
+      const message = [
+        `🛍 <b>НОВЫЙ ЗАКАЗ • DistrictPuff</b>`, ``,
+        `👤 <b>Клиент:</b> ${escapeHtml(tgName)} (${escapeHtml(tgUsername)})`,
+        `🆔 <b>ID:</b> ${escapeHtml(tgId)}`,
+        `💬 <b>Комментарий:</b> ${escapeHtml(order.comment)}`, ``,
+        `📦 <b>Товары:</b>`, itemsText, ``,
+        `🚚 <b>Получение:</b> ${escapeHtml(order.delivery)}`,
+        `💳 <b>Оплата:</b> ${escapeHtml(order.payment)}`,
+        `💰 <b>Сумма товаров:</b> ${formatPrice(order.baseTotal)} BYN`,
+        discountsText ? `📉 <b>Скидки:</b>\n${discountsText}` : null,
+        order.fee > 0 ? `➕ <b>Комиссия:</b> +${formatPrice(order.fee)} BYN` : null, ``,
+        `🔥 <b>ИТОГО К ОПЛАТЕ: ${formatPrice(order.total)} BYN</b>`, ``,
+        `📌 <b>Статус:</b> ${statusText}`,
+        `<i>(✅ отдан • 🕐 в обработке / бронь • ❌ отменён)</i>`
+      ].filter(line => line !== null).join("\n");
 
       try {
+        if (!SHEET_API_URL) throw new Error("SHEET_API_URL не задан");
+
         const res = await fetch(SHEET_API_URL, {
           method: "POST",
           redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ client: `${tgName} (${tgUsername})`, tgId, items: order.items, order, message })
+          body: JSON.stringify({
+            client: `${tgName} (${tgUsername})`,
+            tgId: tgId,
+            items: order.items,
+            order,
+            message
+          })
         });
         const data = await res.json();
-        if (!data || !data.ok) throw new Error("Ошибка таблицы");
-        order.items.forEach(item => {
-          const p = PRODUCTS.find(x => x.id === item.id);
-          if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
-        });
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "Ошибка ответа таблицы");
+        }
+
+        if (data.stocks) {
+          applyStocksMap(data.stocks);
+        } else {
+          order.items.forEach(item => {
+            const p = PRODUCTS.find(x => x.id === item.id);
+            if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
+          });
+        }
+
         saveStocks();
         cart.clear();
+        appliedPromo = "";
+        document.getElementById("promo-input").value = "";
+        document.getElementById("comment").value = "";
+        onPromoType();
         renderCatalog();
         renderCart();
         closeCart();
-        if (tg && tg.showAlert) tg.showAlert("Заказ оформлен!");
-        else alert("Заказ оформлен!");
-      } catch (e) {
-        if (tg && tg.showAlert) tg.showAlert("Ошибка отправки заказа.");
-        else alert("Ошибка отправки заказа.");
+
+        if (tg && tg.showAlert) tg.showAlert("Заказ оформлен! Менеджер скоро напишет тебе в ЛС.");
+        else alert("Заказ оформлен! Менеджер скоро напишет тебе в ЛС.");
+      } catch (err) {
+        if (tg && tg.showAlert) tg.showAlert("Ошибка отправки заказа. Попробуй ещё раз.");
+        else alert("Ошибка отправки заказа. Попробуй ещё раз.");
       } finally {
         btn.disabled = false;
         renderCartSummary();
