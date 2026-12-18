@@ -2,166 +2,846 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>DistrictPuff</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #0c0b12;
-      --card: #15141f;
-      --card-elevated: #1c1b29;
-      --card-border: rgba(139, 92, 246, 0.24);
-      --neon-border: rgba(139, 92, 246, 0.45);
-      --neon-glow: rgba(139, 92, 246, 0.22);
-      --text: #f4f4f5;
-      --hint: #9ca3af;
+      --bg: #07050f;
+      --surface: linear-gradient(135deg, rgba(139, 92, 246, 0.09) 0%, rgba(18, 14, 30, 0.42) 55%, rgba(168, 85, 247, 0.07) 100%);
+      --surface-strong: linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(16, 12, 28, 0.54) 55%, rgba(168, 85, 247, 0.09) 100%);
+      --surface-elevated: rgba(139, 92, 246, 0.12);
+      --card-border: rgba(196, 181, 253, 0.16);
+      --neon-border-a: rgba(196, 181, 253, 0.28);
+      --neon-border-b: rgba(139, 92, 246, 0.20);
+      --neon-border-c: rgba(168, 85, 247, 0.18);
+      --neon-glow: rgba(139, 92, 246, 0.11);
+      --blob-1: rgba(124, 58, 237, 0.20);
+      --blob-2: rgba(168, 85, 247, 0.14);
+      --blob-3: rgba(91, 33, 182, 0.18);
+      --text: #f5f3ff;
+      --hint: #a1a1b5;
       --accent: #8b5cf6;
-      --accent-glow: rgba(139, 92, 246, 0.36);
+      --accent-2: #a855f7;
+      --accent-3: #c026d3;
+      --cyan: #22d3ee;
+      --pink: #ec4899;
+      --amber: #f59e0b;
+      --crimson: #f43f5e;
+      --accent-glow: rgba(139, 92, 246, 0.42);
       --accent-soft: rgba(139, 92, 246, 0.16);
       --green: #4ade80;
       --green-soft: rgba(74, 222, 128, 0.15);
       --danger: #f87171;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
+      position: relative;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.28), transparent 48%), radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.18), transparent 44%), radial-gradient(circle at 50% 88%, rgba(124, 58, 237, 0.12), transparent 50%);
       color: var(--text);
-      padding: 16px 16px 100px;
+      padding: 16px 12px calc(98px + var(--safe-bottom));
       min-height: 100vh;
       overflow-x: hidden;
       transition: background-color 0.35s ease;
     }
-    body.theme-premium { --neon-border: rgba(139, 92, 246, 0.50); --neon-glow: rgba(139, 92, 246, 0.24); background-color: #0c0b14; }
-    body.theme-classic { --neon-border: rgba(168, 85, 247, 0.50); --neon-glow: rgba(168, 85, 247, 0.24); background-color: #0e0b16; }
-    body.theme-strong { --neon-border: rgba(217, 70, 239, 0.48); --neon-glow: rgba(217, 70, 239, 0.23); background-color: #110a16; }
-    body.theme-cartridges { --neon-border: rgba(99, 102, 241, 0.52); --neon-glow: rgba(99, 102, 241, 0.25); background-color: #0a0c16; }
-    body.theme-devices { --neon-border: rgba(124, 58, 237, 0.52); --neon-glow: rgba(124, 58, 237, 0.25); background-color: #0b0c17; }
-    body.theme-services { --neon-border: rgba(192, 132, 252, 0.48); --neon-glow: rgba(192, 132, 252, 0.22); background-color: #0f0b16; }
 
-    .header {
-      display: flex; flex-direction: column; align-items: center; margin: -16px -16px 14px; padding: 16px 16px 14px;
-      background: linear-gradient(180deg, rgba(12, 11, 18, 0.56) 0%, rgba(12, 11, 18, 0.86) 100%), url("https://i.postimg.cc/fbM5qkLf/IMG-9859.jpg") center / cover no-repeat;
-      border-bottom: 1px solid var(--neon-border); box-shadow: 0 4px 20px var(--neon-glow);
+    /* Темы категорий */
+    body.theme-premium { --blob-1: rgba(139, 92, 246, 0.20); --blob-2: rgba(168, 85, 247, 0.14); --blob-3: rgba(91, 33, 182, 0.18); --neon-glow: rgba(139, 92, 246, 0.12); }
+    body.theme-classic { --blob-1: rgba(124, 58, 237, 0.19); --blob-2: rgba(167, 139, 250, 0.13); --blob-3: rgba(76, 29, 149, 0.18); --neon-glow: rgba(124, 58, 237, 0.11); }
+    body.theme-strong { --blob-1: rgba(162, 28, 175, 0.20); --blob-2: rgba(192, 132, 252, 0.13); --blob-3: rgba(88, 28, 135, 0.18); --neon-glow: rgba(168, 85, 247, 0.12); }
+    body.theme-cartridges { --blob-1: rgba(99, 102, 241, 0.19); --blob-2: rgba(124, 58, 237, 0.13); --blob-3: rgba(67, 56, 202, 0.16); --neon-glow: rgba(99, 102, 241, 0.12); }
+    body.theme-devices { --blob-1: rgba(109, 40, 217, 0.20); --blob-2: rgba(139, 92, 246, 0.13); --blob-3: rgba(88, 28, 135, 0.16); --neon-glow: rgba(109, 40, 217, 0.12); }
+    body.theme-services { --blob-1: rgba(168, 85, 247, 0.17); --blob-2: rgba(139, 92, 246, 0.12); --blob-3: rgba(91, 33, 182, 0.16); --neon-glow: rgba(168, 85, 247, 0.11); }
+
+    /* Фоновый слой ambient glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
-    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent), 0 0 4px #fff; }
-    .brand { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75); }
-    .brand span { color: var(--accent); text-shadow: 0 0 14px rgba(139, 92, 246, 0.55); }
-    .brand-tagline { font-size: 11.5px; font-weight: 500; color: #d8ccf8; letter-spacing: 0.2px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+    .ambient-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      will-change: transform;
+      transition: background 0.6s ease;
+    }
+    .blob-1 { width: 300px; height: 300px; top: -60px; left: -80px; background: var(--blob-1); animation: floatBlob1 14s ease-in-out infinite alternate; }
+    .blob-2 { width: 260px; height: 260px; top: 34%; right: -90px; background: var(--blob-2); animation: floatBlob2 18s ease-in-out infinite alternate; }
+    .blob-3 { width: 280px; height: 280px; bottom: -80px; left: 18%; background: var(--blob-3); animation: floatBlob3 16s ease-in-out infinite alternate; }
+    @keyframes floatBlob1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(35px, 28px) scale(1.12); } }
+    @keyframes floatBlob2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-28px, 40px) scale(1.08); } }
+    @keyframes floatBlob3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(24px, -30px) scale(1.1); } }
 
-    .service-limit-note { background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.35); color: #bbf7d0; border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 600; text-align: center; box-shadow: 0 0 14px rgba(74, 222, 128, 0.12); }
+    /* Утилита для 1px градиентной рамки */
+    .grad-border {
+      position: relative;
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    .grad-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--neon-border-a), var(--neon-border-b), var(--neon-border-c));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.48;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Шапка */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: -16px -12px 14px;
+      padding: 18px 16px 15px;
+      background:
+        linear-gradient(180deg, rgba(7, 5, 15, 0.50) 0%, rgba(7, 5, 15, 0.88) 100%),
+        url("https://i.postimg.cc/fbM5qkLf/IMG-9859.jpg") center / cover no-repeat;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.35);
+      box-shadow: 0 6px 26px rgba(139, 92, 246, 0.20);
+      position: relative;
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #7c3aed, #a855f7, #d946ef, transparent);
+      opacity: 0.85;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 4px #fff;
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 4px #fff; }
+      50% { transform: scale(1.25); opacity: 0.82; box-shadow: 0 0 18px rgba(236, 72, 153, 0.95), 0 0 6px #fff; }
+    }
+    .brand { font-size: 23px; font-weight: 800; letter-spacing: -0.5px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75); }
+    .brand span {
+      background: linear-gradient(90deg, #a855f7 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.48));
+    }
+    .brand-tagline { font-size: 11.5px; font-weight: 500; color: #ddd6fe; letter-spacing: 0.35px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+
+    /* Вкладки */
+    .tab-content { display: none; animation: tabFade 0.24s ease; }
+    .tab-content.active { display: block; }
+    @keyframes tabFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Баннер "Как оформить заказ" */
+    .cart-guide {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(34px) saturate(215%);
+      -webkit-backdrop-filter: blur(34px) saturate(215%);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28), 0 0 16px var(--neon-glow);
+    }
+    .cart-guide::before { opacity: 0.95; }
+    .cart-guide summary {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e9d5ff;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .cart-guide summary::-webkit-details-marker { display: none; }
+    .guide-arrow { width: 16px; height: 16px; color: #c4b5fd; transition: transform 0.25s ease; flex-shrink: 0; }
+    .cart-guide[open] .guide-arrow { transform: rotate(180deg); }
+    .guide-title-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .important-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+      flex-shrink: 0;
+    }
+    .important-text {
+      background: linear-gradient(90deg, #e9d5ff, #f9a8d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .cart-guide-body {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(168, 85, 247, 0.24);
+      font-size: 12.2px;
+      color: #d4d4d8;
+      line-height: 1.55;
+      animation: tabFade 0.2s ease;
+    }
+    .cart-guide-body b { color: var(--text); }
+
+    /* Общая тонкая градиентная рамка вокруг всех плашек категорий */
+    .categories-frame {
+      position: relative;
+      border-radius: 17px;
+      padding: 6px;
+      margin-bottom: 13px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(16, 12, 28, 0.52), rgba(236, 72, 153, 0.06));
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 14px rgba(139, 92, 246, 0.10);
+    }
+    .categories-frame::before {
+      opacity: 0.72;
+      background: linear-gradient(135deg, rgba(196, 181, 253, 0.42), rgba(139, 92, 246, 0.22), rgba(236, 72, 153, 0.36));
+    }
+
+    /* Сетка категорий 3×2 внутри общей рамки */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      padding: 8.5px 5px;
+      border-radius: 11px;
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(30, 16, 56, 0.20));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #b4b2c9;
+      font-size: 11.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--dot-color, #a855f7);
+      box-shadow: 0 0 8px var(--dot-color, #a855f7);
+    }
+    .cat-btn.active .cat-dot {
+      box-shadow: 0 0 8px #fff, 0 0 3px #fff;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .cat-btn:active { transform: scale(0.96); }
+    .cat-btn.active {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+      border-color: rgba(216, 180, 254, 0.36);
+      color: #f5f3ff;
+      box-shadow: 0 0 12px rgba(124, 58, 237, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Кругляшки крепости 20 / 50 / 70 mg */
+    .strength-dot { width: 6.5px; height: 6.5px; border-radius: 50%; flex-shrink: 0; }
+    .dot-light { background: #e9d5ff; box-shadow: 0 0 7px rgba(233, 213, 255, 0.78); }
+    .dot-mid { background: #a855f7; box-shadow: 0 0 7px rgba(168, 85, 247, 0.85); }
+    .dot-hard { background: #c026d3; box-shadow: 0 0 8px rgba(192, 38, 211, 0.90); }
+
+    /* Примечание для услуг */
+    .service-limit-note {
+      grid-column: 1 / -1;
+      background: var(--green-soft);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: #bbf7d0;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.14);
+    }
     .service-limit-note b { color: var(--green); }
 
-    .tab-content { display: none; animation: fadeIn 0.2s ease; }
-    .tab-content.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    /* Сетка каталога — 2 карточки в ряд */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .empty-category {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px dashed rgba(168, 85, 247, 0.42);
+      border-radius: 16px;
+      padding: 28px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--hint);
+    }
 
-    .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
-    .cat-btn { display: flex; align-items: center; justify-content: center; white-space: nowrap; padding: 9px 4px; border-radius: 12px; border: 1px solid var(--card-border); background: rgba(21, 20, 31, 0.9); color: var(--hint); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
-    .cat-btn:active { transform: scale(0.97); }
-    .cat-btn.active { background: linear-gradient(135deg, #8b5cf6, #7c3aed); border-color: rgba(196, 181, 253, 0.65); color: #fff; box-shadow: 0 3px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+    /* Карточка товара в сетке 2×N */
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(34px) saturate(215%);
+      -webkit-backdrop-filter: blur(34px) saturate(215%);
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), 0 0 14px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease;
+      animation: cardIn 0.28s ease both;
+      overflow: hidden;
+      min-width: 0;
+    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card:active { transform: scale(0.985); }
+    .card.on-sale::before {
+      opacity: 1;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.65), rgba(168, 85, 247, 0.55), rgba(34, 211, 238, 0.35));
+    }
+    .card.in-cart {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(40, 20, 74, 0.24), rgba(217, 70, 239, 0.18));
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(74, 222, 128, 0.16);
+    }
+    .card.in-cart::before {
+      opacity: 1;
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.65), rgba(168, 85, 247, 0.5));
+    }
 
-    .grid { display: flex; flex-direction: column; gap: 11px; }
-    .empty-category { background: var(--card); border: 1px dashed var(--neon-border); border-radius: 16px; padding: 26px 16px; text-align: center; font-size: 13px; color: var(--hint); }
-    .card { background: linear-gradient(145deg, rgba(25, 23, 37, 0.96), rgba(18, 17, 28, 0.98)); border: 1px solid var(--neon-border); border-radius: 17px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 11px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36), 0 0 12px var(--neon-glow); transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
-    .card.in-cart { border-color: rgba(167, 139, 250, 0.8); background: linear-gradient(145deg, rgba(35, 29, 58, 0.96), rgba(21, 19, 34, 0.98)); box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 18px var(--accent-glow); }
-    .product-img { width: 68px; height: 68px; border-radius: 13px; object-fit: cover; flex-shrink: 0; background: var(--card-elevated); border: 1px solid rgba(167, 139, 250, 0.35); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
-    .product-placeholder { width: 68px; height: 68px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(145deg, rgba(139, 92, 246, 0.16), rgba(99, 102, 241, 0.08)); border: 1px dashed rgba(167, 139, 250, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #c4b5fd; text-align: center; padding: 4px; }
-    .product-placeholder svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.8; opacity: 0.9; }
-    .product-placeholder span { font-size: 9px; font-weight: 700; letter-spacing: 0.2px; color: #a78bfa; line-height: 1.1; }
-    .info { flex: 1; min-width: 0; }
-    .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 5px; }
-    .tag { display: inline-block; font-size: 11px; font-weight: 700; color: #c4b5fd; background: var(--accent-soft); border: 1px solid rgba(139, 92, 246, 0.28); padding: 3px 8px; border-radius: 6px; }
-    .bron-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #fdba74; background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.55); padding: 3px 7px; border-radius: 6px; box-shadow: 0 0 8px rgba(251, 146, 60, 0.18); }
-    .name { font-weight: 700; font-size: 15px; margin-bottom: 3px; line-height: 1.25; color: var(--text); }
-    .flavor { font-size: 12.5px; color: var(--hint); line-height: 1.3; }
-    .right-side { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex-shrink: 0; }
-    .price-box { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
-    .old-price { font-size: 11.5px; font-weight: 600; color: #71717a; text-decoration: line-through; text-decoration-thickness: 1.5px; margin-bottom: 2px; }
-    .price { font-weight: 800; font-size: 16px; white-space: nowrap; color: var(--text); }
-    .price.sale { color: #f87171; text-shadow: 0 0 10px rgba(248, 113, 113, 0.30); }
-    .price.free { color: var(--green); font-size: 14px; text-shadow: 0 0 10px rgba(74, 222, 128, 0.30); }
+    /* Контейнер фото: строгий квадрат 1:1, без перекосов */
+    .media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 55%, var(--flavor-glow, rgba(139, 92, 246, 0.38)) 0%, rgba(13, 10, 24, 0.96) 76%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35), 0 0 14px var(--flavor-glow-soft, rgba(139, 92, 246, 0.16));
+      overflow: hidden;
+    }
+    .media-box.cart {
+      width: 48px;
+      height: 48px;
+      aspect-ratio: auto;
+      border-radius: 11px;
+    }
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(1.08);
+    }
+    .media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #ddd6fe;
+      text-align: center;
+      padding: 6px;
+    }
+    .placeholder-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5d0fe, var(--dot-color, #a855f7) 60%, #581c87);
+      box-shadow: 0 0 12px var(--dot-color, #a855f7);
+    }
+    .media-box.cart .placeholder-dot { width: 12px; height: 12px; }
+    .media-placeholder span { font-size: 10px; font-weight: 700; color: #c4b5fd; letter-spacing: 0.2px; }
 
-    .add-btn { padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(196, 181, 253, 0.35); background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: transform 0.12s, box-shadow 0.18s; box-shadow: 0 3px 12px var(--accent-glow); }
-    .add-btn:active { transform: scale(0.96); }
-    .add-btn.added { background: var(--green-soft); border-color: rgba(74, 222, 128, 0.42); color: var(--green); box-shadow: 0 0 12px rgba(74, 222, 128, 0.18); }
-    .qty-stepper { display: flex; align-items: center; gap: 6px; background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.42); border-radius: 10px; padding: 4px 6px; box-shadow: 0 0 12px rgba(74, 222, 128, 0.16); }
-    .qty-btn { width: 24px; height: 24px; border-radius: 7px; border: none; background: rgba(74, 222, 128, 0.22); color: var(--green); font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    /* Бейджи поверх фото */
+    .photo-badges {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #f5f3ff;
+      background: rgba(12, 8, 24, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(196, 181, 253, 0.34);
+      padding: 2.5px 6px;
+      border-radius: 7px;
+      line-height: 1.15;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .new-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      padding: 2.5px 5.5px;
+      border-radius: 6px;
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.55);
+      flex-shrink: 0;
+    }
+
+    .info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      padding: 0 2px;
+    }
+    .name {
+      font-weight: 700;
+      font-size: 13.2px;
+      line-height: 1.22;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .flavor {
+      font-size: 11.4px;
+      color: var(--hint);
+      line-height: 1.28;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Низ карточки: прижат вниз, чтобы кнопки и цены стояли ровно в ряд */
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 4px 2px 0;
+      border-top: 1px solid rgba(196, 181, 253, 0.10);
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .price-top { display: inline-flex; align-items: center; gap: 4px; }
+    .old-price {
+      font-size: 10px;
+      font-weight: 600;
+      color: #7c7a90;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.4px;
+    }
+    .discount-pill {
+      font-size: 8.8px;
+      font-weight: 900;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.24);
+      border: 1px solid rgba(244, 63, 94, 0.55);
+      padding: 1px 4.5px;
+      border-radius: 5px;
+    }
+    .price { font-weight: 800; font-size: 14.5px; white-space: nowrap; color: var(--text); }
+    .price.sale { color: #fb7185; text-shadow: 0 0 12px rgba(244, 63, 94, 0.36); }
+    .price.free { color: var(--green); font-size: 12.5px; text-shadow: 0 0 12px rgba(74, 222, 128, 0.34); }
+
+    .add-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 7.5px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(216, 180, 254, 0.26);
+      background: linear-gradient(125deg, #6d28d9, #7c3aed, #9333ea, #7c3aed, #6d28d9);
+      background-size: 220% 220%;
+      animation: buyGradient 6.5s ease infinite;
+      color: #f5f3ff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    @keyframes buyGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .add-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -65%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+      transform: rotate(22deg);
+      animation: shimmer 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer {
+      0%, 76% { left: -65%; opacity: 0; }
+      84% { opacity: 1; }
+      100% { left: 140%; opacity: 0; }
+    }
+    .add-btn:active { transform: scale(0.95); }
+    .add-btn.added {
+      background: var(--green-soft);
+      border-color: rgba(74, 222, 128, 0.48);
+      color: var(--green);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
+    }
+    .add-btn.added::after { display: none; }
+
+    .qty-stepper {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      background: var(--green-soft);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 10px;
+      padding: 3.5px 5px;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.16);
+    }
+    .qty-btn {
+      width: 26px;
+      height: 24px;
+      border-radius: 7px;
+      border: none;
+      background: rgba(74, 222, 128, 0.24);
+      color: var(--green);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .qty-btn:active { transform: scale(0.92); }
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .qty-val { min-width: 18px; text-align: center; font-size: 13px; font-weight: 800; color: var(--green); }
-    .stock-note { font-size: 10.5px; font-weight: 600; color: var(--hint); white-space: nowrap; }
+    .qty-val { min-width: 18px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--green); }
+    .stock-note { font-size: 10px; font-weight: 600; color: var(--hint); text-align: center; }
 
-    .cart-backdrop { position: fixed; inset: 0; background: rgba(5, 5, 10, 0.72); backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 150; }
+    /* Корзина (drawer) */
+    .cart-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 14, 0.56);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 150;
+    }
     .cart-backdrop.open { opacity: 1; pointer-events: auto; }
-    .cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 440px; background-color: var(--bg); background-image: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.20), transparent 50%), radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.14), transparent 50%); border-left: 1px solid var(--neon-border); z-index: 160; padding: 16px 16px 104px; overflow-y: auto; transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: -8px 0 36px rgba(0, 0, 0, 0.7), -2px 0 18px var(--neon-glow); }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background-color: rgba(13, 10, 22, 0.78);
+      backdrop-filter: blur(34px) saturate(170%);
+      -webkit-backdrop-filter: blur(34px) saturate(170%);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(139, 92, 246, 0.16), transparent 52%),
+        radial-gradient(circle at 88% 92%, rgba(168, 85, 247, 0.11), transparent 52%);
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 160;
+      padding: 16px 14px calc(104px + var(--safe-bottom));
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -8px 0 36px rgba(0, 0, 0, 0.72), -2px 0 22px var(--neon-glow);
+    }
     .cart-drawer.open { transform: translateX(0); }
     .cart-drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .section-title { font-size: 18px; font-weight: 800; }
-    .close-drawer-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--neon-border); background: var(--card); color: var(--hint); font-size: 15px; font-weight: 700; cursor: pointer; }
+    .close-drawer-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.36);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .close-drawer-btn:active { transform: scale(0.94); }
 
-    .cart-guide { background: rgba(139, 92, 246, 0.09); border: 1px solid var(--neon-border); border-radius: 13px; padding: 10px 12px; margin-bottom: 12px; box-shadow: 0 0 14px var(--neon-glow); }
-    .cart-guide summary { font-size: 13px; font-weight: 700; color: #c4b5fd; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    .cart-guide summary::-webkit-details-marker { display: none; }
-    .cart-guide summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s; }
-    .cart-guide[open] summary::after { transform: rotate(180deg); }
-    .guide-title-wrap { display: inline-flex; align-items: center; gap: 7px; }
-    .important-mark { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 900; box-shadow: 0 0 10px var(--accent-glow); flex-shrink: 0; }
-    .important-text { color: #e9d5ff; font-weight: 800; text-shadow: 0 0 8px rgba(139, 92, 246, 0.45); }
-    .cart-guide-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(139, 92, 246, 0.22); font-size: 12px; color: #d4d4d8; line-height: 1.55; }
-    .cart-guide-body b { color: var(--text); }
-
-    .empty-cart { background: var(--card); border: 1px dashed var(--neon-border); border-radius: 18px; padding: 34px 20px; text-align: center; box-shadow: 0 0 16px var(--neon-glow); }
-    .empty-icon { font-size: 38px; margin-bottom: 10px; }
+    .empty-cart {
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px dashed rgba(168, 85, 247, 0.45);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: 0 0 18px var(--neon-glow);
+    }
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c4b5fd;
+    }
+    .empty-icon svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.75; }
     .empty-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .empty-desc { font-size: 13px; color: var(--hint); margin-bottom: 16px; }
-    .go-catalog-btn { padding: 12px 20px; border-radius: 12px; border: 1px solid rgba(196, 181, 253, 0.4); background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px var(--accent-glow); }
+    .go-catalog-btn {
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #8b5cf6, #a855f7, #c026d3);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 16px var(--accent-glow);
+      transition: transform 0.15s;
+    }
+    .go-catalog-btn:active { transform: scale(0.96); }
 
     .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-    .cart-item { background: var(--card); border: 1px solid var(--neon-border); border-radius: 15px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28), 0 0 10px var(--neon-glow); }
-    .cart-item-img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: var(--card-elevated); border: 1px solid var(--neon-border); }
-    .cart-item-placeholder { width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0; background: rgba(139, 92, 246, 0.14); border: 1px dashed var(--neon-border); display: flex; align-items: center; justify-content: center; color: #c4b5fd; }
-    .cart-item-placeholder svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .cart-item {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
     .cart-item-info { flex: 1; min-width: 0; }
-    .cart-item-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
-    .bron-inline-badge { display: inline-block; font-size: 10px; font-weight: 800; color: #fdba74; background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.55); padding: 1px 5px; border-radius: 5px; margin-right: 5px; vertical-align: middle; }
-    .cart-item-flavor { font-size: 12px; color: var(--hint); }
-    .cart-item-right { display: flex; align-items: center; gap: 8px; }
-    .cart-item-price { font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .cart-item-name { font-size: 13.8px; font-weight: 700; margin-bottom: 2px; }
+    .cart-item-flavor { font-size: 11.8px; color: var(--hint); }
+    .cart-item-right { display: flex; align-items: center; gap: 7px; }
+    .cart-item-price { font-size: 13.8px; font-weight: 800; white-space: nowrap; }
     .cart-item-price.free { color: var(--green); }
-    .cart-mini-stepper { display: flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--neon-border); border-radius: 8px; padding: 2px 4px; }
-    .cart-mini-btn { width: 22px; height: 22px; border: none; border-radius: 6px; background: var(--card-elevated); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cart-mini-stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(7, 5, 15, 0.72);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+    .cart-mini-btn { width: 22px; height: 22px; border: none; border-radius: 6px; background: var(--surface-elevated); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
     .cart-mini-btn:disabled { opacity: 0.35; }
     .cart-mini-qty { min-width: 16px; text-align: center; font-size: 12px; font-weight: 700; }
-    .remove-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(248, 113, 113, 0.28); background: rgba(248, 113, 113, 0.14); color: var(--danger); font-size: 14px; font-weight: 700; cursor: pointer; }
+    .remove-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .remove-btn:active { transform: scale(0.92); }
 
-    .box-card { background: var(--card); border: 1px solid var(--neon-border); border-radius: 16px; padding: 14px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow); }
-    .pay-label { font-size: 12px; color: var(--hint); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .box-card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(34px) saturate(215%);
+      -webkit-backdrop-filter: blur(34px) saturate(215%);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    }
+    .pay-label { font-size: 11.5px; color: var(--hint); margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     .pay-options { display: flex; flex-direction: column; gap: 8px; }
-    .pay-btn, .delivery-btn { width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; white-space: nowrap; transition: all 0.18s ease; }
-    .pay-btn.active, .delivery-btn.active { border-color: rgba(167, 139, 250, 0.78); background: var(--accent-soft); box-shadow: 0 0 14px var(--accent-glow); }
-    .pay-btn.promo-pay { border-color: rgba(74, 222, 128, 0.4); }
-    .pay-btn.promo-pay.active { border-color: var(--green); background: var(--green-soft); box-shadow: 0 0 14px rgba(74, 222, 128, 0.22); }
-    .pay-btn span, .delivery-btn .opt-sub { font-size: 12px; color: var(--hint); text-align: right; white-space: nowrap; flex-shrink: 0; }
-    .pay-btn.promo-pay span { color: var(--green); font-weight: 700; }
+    .pay-btn, .delivery-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(20, 10, 42, 0.18));
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .pay-btn:active, .delivery-btn:active { transform: scale(0.98); }
+    .pay-btn.active, .delivery-btn.active { border-color: rgba(168, 85, 247, 0.8); background: rgba(139, 92, 246, 0.18); box-shadow: 0 0 16px rgba(139, 92, 246, 0.30); }
+    .pay-btn.promo-pay { border-color: rgba(232, 121, 249, 0.48); }
+    .pay-btn.promo-pay.active { border-color: #e879f9; background: rgba(192, 38, 211, 0.22); box-shadow: 0 0 16px rgba(232, 121, 249, 0.30); }
+    .pay-btn span, .delivery-btn .opt-sub { font-size: 11.8px; color: var(--hint); text-align: right; white-space: nowrap; flex-shrink: 0; }
+    .pay-btn.promo-pay span { color: #f5d0fe; font-weight: 700; }
+    .opt-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .opt-mark {
+      flex-shrink: 0;
+      width: 11px;
+      height: 11px;
+      background: var(--mark-color, #a855f7);
+      box-shadow: 0 0 6px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .opt-mark.circle { border-radius: 50%; }
+    .opt-mark.square { border-radius: 3.5px; }
+    .opt-mark.diamond { border-radius: 3px; transform: rotate(45deg); width: 9.5px; height: 9.5px; margin: 0 1px; }
+    .opt-mark.xs { width: 7px; height: 7px; }
+    .opt-mark.xs.diamond { width: 6.5px; height: 6.5px; }
+    .label-with-mark { display: flex; align-items: center; gap: 7px; }
+    .list-with-mark { display: flex; align-items: flex-start; gap: 9px; }
+    .list-with-mark .opt-mark { margin-top: 5px; }
+    .badge-with-mark { display: inline-flex; align-items: center; gap: 6px; }
+    .summary-label-mark { display: inline-flex; align-items: center; gap: 7px; }
+
     .delivery-left { display: flex; flex-direction: column; gap: 2px; white-space: normal; min-width: 0; }
     .delivery-sub { font-size: 11px; color: var(--hint); font-weight: 500; }
-    .free-badge { font-size: 11px; font-weight: 800; color: var(--green); background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.35); padding: 3px 8px; border-radius: 8px; white-space: nowrap; letter-spacing: 0.3px; }
+    .free-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      padding: 3px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+      letter-spacing: 0.3px;
+    }
     .delivery-btn .free-badge { display: none; }
     .delivery-btn.active .free-badge { display: inline-block; }
 
-    .bron-mixed-note { margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: rgba(251, 146, 60, 0.12); border: 1px solid rgba(251, 146, 60, 0.34); font-size: 11.5px; color: #fed7aa; line-height: 1.4; display: none; }
+    .bron-mixed-note {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(251, 146, 60, 0.12);
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      font-size: 11.5px;
+      color: #fed7aa;
+      line-height: 1.4;
+      display: none;
+    }
     .bron-mixed-note.show { display: block; }
     .comment-helper { margin-top: 7px; font-size: 11.5px; color: rgba(255, 255, 255, 0.45); padding-left: 2px; }
 
     .summary-promo { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--card-border); }
     .promo-row { display: flex; gap: 6px; align-items: center; }
-    .comment-input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: border-color 0.18s, box-shadow 0.18s; }
+    .comment-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(7, 5, 15, 0.62);
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
     .comment-input.promo-compact { padding: 8px 10px; border-radius: 10px; font-size: 13px; }
-    .comment-input:focus { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+    .comment-input:focus { border-color: var(--accent-2); box-shadow: 0 0 12px var(--accent-glow); }
     .comment-input.promo-valid { border-color: var(--green); }
     .comment-input.promo-error { border-color: var(--danger); }
-    .apply-promo-btn { padding: 8px 11px; border-radius: 10px; border: 1px solid rgba(196, 181, 253, 0.4); background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 10px var(--accent-glow); }
+    .apply-promo-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
     .promo-error-text { margin-top: 6px; font-size: 11px; color: var(--danger); font-weight: 600; display: none; }
     .promo-error-text.show { display: block; }
     .promo-applied-badge { margin-top: 6px; font-size: 11px; color: var(--green); font-weight: 600; display: none; }
@@ -170,66 +850,184 @@
     .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--hint); margin-bottom: 6px; }
     .summary-row.discount { color: var(--green); font-weight: 700; }
     .summary-row.total { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--card-border); margin-bottom: 0; }
-    .confirm-btn { width: 100%; padding: 15px; border-radius: 14px; border: 1px solid rgba(196, 181, 253, 0.45); background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+    .confirm-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #c026d3 100%);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+    .confirm-btn:active { transform: scale(0.97); }
     .confirm-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .promo-card { background: var(--card); border: 1px solid var(--neon-border); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow); }
-    .promo-card.featured { background: linear-gradient(145deg, #281b40 0%, #191426 55%, #15141f 100%); border: 1px solid rgba(251, 146, 60, 0.55); box-shadow: 0 6px 22px rgba(139, 92, 246, 0.24), 0 0 16px rgba(251, 146, 60, 0.14); }
-    .promo-badge { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; color: #c4b5fd; background: var(--accent-soft); border: 1px solid rgba(139, 92, 246, 0.28); padding: 4px 9px; border-radius: 8px; margin-bottom: 8px; }
-    .promo-badge.fire { color: #fed7aa; background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(251, 146, 60, 0.4); }
-    .promo-badge.green { color: #bbf7d0; background: var(--green-soft); border: 1px solid rgba(74, 222, 128, 0.38); }
+    /* Акции и Инфо */
+    .promo-card { position: relative; background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 18px; padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.32); }
+    .promo-card.featured { background: linear-gradient(135deg, rgba(124, 58, 237, 0.16) 0%, rgba(20, 14, 34, 0.48) 55%, rgba(168, 85, 247, 0.12) 100%); box-shadow: 0 6px 24px rgba(168, 85, 247, 0.28), 0 0 18px rgba(251, 146, 60, 0.16); }
+    .promo-card.featured::before { opacity: 1; background: linear-gradient(135deg, rgba(196, 181, 253, 0.36), rgba(139, 92, 246, 0.28), rgba(168, 85, 247, 0.26)); }
+    .promo-badge { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #ddd6fe; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.34); padding: 4px 9px; border-radius: 8px; margin-bottom: 8px; }
+    .promo-badge.fire { color: #fed7aa; background: rgba(249, 115, 22, 0.22); border-color: rgba(251, 146, 60, 0.48); }
     .promo-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
-    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; text-shadow: 0 0 10px rgba(253, 230, 138, 0.35); }
+    .promo-slogan { font-size: 14px; font-weight: 800; color: #fde68a; margin-bottom: 8px; text-shadow: 0 0 12px rgba(253, 230, 138, 0.35); }
     .promo-desc { font-size: 13px; color: #d4d4d8; line-height: 1.5; }
     .promo-desc b { color: var(--text); }
-    .promo-list { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #e4e4e7; }
-    .promo-list li { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(139, 92, 246, 0.26); border-radius: 11px; padding: 8px 10px; }
 
-    .accordion-card { background: var(--card); border: 1px solid var(--neon-border); border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow); transition: border-color 0.2s, background 0.2s; }
-    .accordion-card[open] { border-color: rgba(167, 139, 250, 0.65); background: linear-gradient(145deg, #1b172b 0%, #15141f 100%); }
+    .g-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(196, 181, 253, 0.22); color: #c4b5fd; flex-shrink: 0; }
+    .g-icon.sm { width: 22px; height: 22px; border-radius: 7px; }
+    .g-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .g-icon.sm svg { width: 13px; height: 13px; }
+    .promo-list li.g-row { display: flex; align-items: center; gap: 10px; }
+    .acc-head-row { display: flex; align-items: center; gap: 10px; }
+    .g-icon.gold { color: #fde68a; background: rgba(253, 230, 138, 0.10); border-color: rgba(253, 230, 138, 0.26); }
+    .g-icon.silver { color: #e2e8f0; background: rgba(226, 232, 240, 0.10); border-color: rgba(226, 232, 240, 0.24); }
+    .g-icon.bronze { color: #d8b4fe; background: rgba(192, 132, 252, 0.12); border-color: rgba(192, 132, 252, 0.26); }
+
+    .promo-list { margin-top: 12px; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.4; color: #e4e4e7; }
+    .promo-list li { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 11px; padding: 8px 10px; }
+
+    .accordion-card { position: relative; background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 16px; padding: 14px 15px; margin-bottom: 12px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3); transition: background 0.2s ease; }
+    .accordion-card[open] { background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(28, 16, 56, 0.22)); }
+    .accordion-card[open]::before { opacity: 1; }
     .accordion-card summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .accordion-card summary::-webkit-details-marker { display: none; }
     .acc-left { flex: 1; min-width: 0; }
     .acc-sub { font-size: 12px; color: var(--hint); margin-top: 2px; }
-    .acc-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #c4b5fd; background: var(--accent-soft); border: 1px solid rgba(139, 92, 246, 0.35); padding: 5px 9px; border-radius: 9px; white-space: nowrap; flex-shrink: 0; }
-    .acc-arrow { display: inline-block; transition: transform 0.2s ease; }
+    .acc-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: #ddd6fe; background: var(--accent-soft); border: 1px solid rgba(168, 85, 247, 0.36); padding: 5px 9px; border-radius: 9px; white-space: nowrap; flex-shrink: 0; }
+    .acc-arrow { display: inline-block; transition: transform 0.22s ease; }
     .accordion-card[open] .acc-arrow { transform: rotate(180deg); }
     .accordion-card .acc-label-open { display: none; }
     .accordion-card[open] .acc-label-closed { display: none; }
     .accordion-card[open] .acc-label-open { display: inline; }
-    .accordion-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(139, 92, 246, 0.22); font-size: 13px; color: #d4d4d8; line-height: 1.55; }
+    .accordion-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(168, 85, 247, 0.24); font-size: 13px; color: #d4d4d8; line-height: 1.55; }
     .accordion-body b { color: var(--text); }
 
     .diff-list { display: flex; flex-direction: column; gap: 9px; }
-    .diff-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(139, 92, 246, 0.26); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; line-height: 1.48; }
+    .diff-item { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(168, 85, 247, 0.26); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; line-height: 1.48; }
     .diff-item-title { font-weight: 800; color: var(--text); margin-bottom: 3px; font-size: 13px; }
     .combo-lines { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; }
     .combo-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ps-note { margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(139, 92, 246, 0.25); font-size: 11.5px; font-style: italic; color: rgba(161, 161, 170, 0.85); line-height: 1.45; }
+    .ps-note { margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(168, 85, 247, 0.26); font-size: 11.5px; font-style: italic; color: rgba(180, 178, 201, 0.85); line-height: 1.45; }
 
     .channel-box {
-      background: linear-gradient(180deg, rgba(11, 11, 15, 0.62) 0%, rgba(15, 18, 28, 0.9) 100%), url("https://i.postimg.cc/G2p726J0/IMG-9826.jpg") center / cover no-repeat;
-      border: 1px solid rgba(42, 171, 238, 0.55); border-radius: 18px; padding: 22px 20px; text-align: center; margin-bottom: 12px; box-shadow: 0 6px 22px rgba(42, 171, 238, 0.18);
+      background: linear-gradient(180deg, rgba(10, 8, 22, 0.56) 0%, rgba(12, 16, 30, 0.90) 100%), url("https://i.postimg.cc/G2p726J0/IMG-9826.jpg") center / cover no-repeat;
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 24px rgba(34, 211, 238, 0.18);
     }
-    .channel-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }
+    .channel-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
     .channel-desc { font-size: 13px; color: #e4e4e7; margin-bottom: 16px; line-height: 1.45; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7); }
     .channel-actions { display: flex; flex-direction: column; gap: 9px; }
-    .tg-btn { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: #2aabee; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(42, 171, 238, 0.35); }
-    .manager-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--neon-border); background: rgba(15, 18, 28, 0.78); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px var(--neon-glow); }
-    .info-card { background: var(--card); border: 1px solid var(--neon-border); border-radius: 16px; padding: 16px; font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px var(--neon-glow); }
+    .tg-btn { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #2aabee); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 18px rgba(42, 171, 238, 0.38); transition: transform 0.15s; }
+    .tg-btn:active { transform: scale(0.97); }
+    .manager-btn { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(168, 85, 247, 0.45); background: rgba(20, 16, 36, 0.78); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(10px); transition: transform 0.15s; }
+    .manager-btn:active { transform: scale(0.97); }
+    .info-card { position: relative; background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%); border-radius: 16px; padding: 16px; font-size: 13px; color: var(--hint); line-height: 1.55; margin-bottom: 12px; box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3); }
     .info-card strong { color: var(--text); display: block; margin-bottom: 8px; font-size: 14px; }
     .benefits-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
     .benefits-list b { color: var(--text); }
 
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(12, 11, 18, 0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--neon-border); box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.45), 0 -1px 14px var(--neon-glow); display: flex; justify-content: space-around; align-items: center; gap: 4px; padding: 8px 8px 14px; z-index: 200; }
-    .nav-item { position: relative; background: none; border: 1px solid transparent; border-radius: 12px; color: var(--hint); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; font-size: 11px; font-weight: 600; cursor: pointer; flex: 1; transition: color 0.2s, text-shadow 0.2s; }
-    .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .nav-item.active { color: #c4b5fd; text-shadow: 0 0 12px var(--accent-glow); }
-    .cart-badge { position: absolute; top: 1px; right: calc(50% - 22px); background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 10px; display: none; align-items: center; justify-content: center; padding: 0 5px; border: 2px solid var(--bg); box-shadow: 0 0 10px var(--accent-glow); }
+    /* Нижняя навигация */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(14, 11, 24, 0.62);
+      backdrop-filter: blur(30px) saturate(165%);
+      -webkit-backdrop-filter: blur(30px) saturate(165%);
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 8px calc(12px + var(--safe-bottom));
+      z-index: 200;
+    }
+    .bottom-nav::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.28), rgba(196, 181, 253, 0.36), rgba(167, 139, 250, 0.28), transparent);
+    }
+    .nav-item {
+      position: relative;
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #8f8da6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+      transition: color 0.2s, transform 0.15s;
+    }
+    .nav-item:active { transform: scale(0.94); }
+    .nav-item svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-item.active { color: #e9d5ff; text-shadow: 0 0 12px rgba(168, 85, 247, 0.65); }
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a78bfa, #c084fc);
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.45);
+    }
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: calc(50% - 22px);
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      border: 2px solid #0b0816;
+      box-shadow: 0 0 10px rgba(236, 72, 153, 0.65);
+    }
     .cart-badge.show { display: flex; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body class="theme-premium">
+
+  <!-- Фоновые неоновые пятна -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+    <div class="ambient-blob blob-3"></div>
+  </div>
 
   <div class="header">
     <div class="brand-wrap">
@@ -241,43 +1039,57 @@
 
   <!-- КАТАЛОГ -->
   <div id="tab-catalog" class="tab-content active">
-    <details class="cart-guide">
+    <details class="cart-guide grad-border">
       <summary>
         <span class="guide-title-wrap">
           <span class="important-mark">!</span>
           <span>Как оформить заказ <span class="important-text">(Важно)</span></span>
         </span>
+        <svg class="guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="cart-guide-body">
-        1. Выбери товары и нажми <b>«+ Купить»</b> или <b>«+ В бронь»</b> (для товаров от 2 шт. можно выбрать нужное количество).<br>
+        1. Выбери товары и нажми <b>«+ Купить»</b> (для товаров от 2 шт. можно выбрать нужное количество).<br>
         2. Перейди во вкладку <b>«Корзина»</b> внизу экрана.<br>
         3. Следуй инструкции там, чтобы завершить заказ.
       </div>
     </details>
-    <div class="categories" id="categories"></div>
+
+    <div class="categories-frame grad-border">
+      <div class="categories" id="categories"></div>
+    </div>
+
     <div class="grid" id="catalog"></div>
   </div>
 
   <!-- АКЦИИ -->
   <div id="tab-promos" class="tab-content">
-    <div class="promo-card featured">
-      <div class="promo-badge fire">🎉 Розыгрыш на 70 подписчиков</div>
+    <div class="promo-card featured grad-border">
+      <div class="promo-badge fire badge-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Розыгрыш на 70 подписчиков</div>
       <div class="promo-slogan">Покупай — Выигрывай</div>
       <div class="promo-desc">
         Как только добьём <b>70 подписчиков</b> в Telegram-канале, за каждую купленную позицию выдаём номерок участника. Выберем <b>3 победителей</b>:
       </div>
       <ul class="promo-list">
-        <li>🥇 <b>1 место</b> — любая жидкость на выбор</li>
-        <li>🥈 <b>2 место</b> — картридж на выбор</li>
-        <li>🥉 <b>3 место</b> — жидкость The Chillers или My yummy на выбор</li>
+        <li class="g-row">
+          <span class="g-icon gold"><svg viewBox="0 0 24 24"><path d="M6 9H4a2 2 0 0 1-2-2V5h4"/><path d="M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v4"/><path d="M8 21h8"/></svg></span>
+          <span><b>1 место</b> — любая жидкость на выбор</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon silver"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8.5 8.5L6 3h4l2 4 2-4h4l-2.5 5.5"/></svg></span>
+          <span><b>2 место</b> — картридж на выбор</span>
+        </li>
+        <li class="g-row">
+          <span class="g-icon bronze"><svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg></span>
+          <span><b>3 место</b> — жидкость The Chillers или My yummy на выбор</span>
+        </li>
       </ul>
     </div>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge green" style="margin-bottom: 5px;">🎓 Ежемесячная акция</div>
-          <div class="promo-title">Оплата «До стипендии»</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs circle" style="--mark-color: #c084fc;"></span>Ежемесячная акция</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><div class="promo-title" style="margin-bottom:0;">Оплата «До стипендии»</div></div>
           <div class="acc-sub">С 1-го по 15-е число • 0 BYN доплат</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -290,11 +1102,11 @@
       </div>
     </details>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge" style="margin-bottom: 5px;">🎁 Акция 1</div>
-          <div class="promo-title">Комплект: Жижа + картридж</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Акция 1</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><div class="promo-title" style="margin-bottom:0;">Комплект: Жижа + картридж</div></div>
           <div class="acc-sub">Скидка до −2 BYN</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -309,11 +1121,11 @@
       </div>
     </details>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge" style="margin-bottom: 5px;">🎁 Акция 2</div>
-          <div class="promo-title">Приведи соседа</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs circle" style="--mark-color: #a78bfa;"></span>Акция 2</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.2.3 3.5 1.8 3.5 4"/></svg></span><div class="promo-title" style="margin-bottom:0;">Приведи соседа</div></div>
           <div class="acc-sub">Скидка −2 BYN за каждого друга</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -327,11 +1139,11 @@
       </div>
     </details>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-badge" style="margin-bottom: 5px;">🎁 Акция 3</div>
-          <div class="promo-title">Скидка по промокоду</div>
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span>Акция 3</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1a2 2 0 1 0 0 4v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1a2 2 0 1 0 0-4V9z"/><line x1="9" y1="7" x2="9" y2="17" stroke-dasharray="2 2"/></svg></span><div class="promo-title" style="margin-bottom:0;">Скидка по промокоду</div></div>
           <div class="acc-sub">−1 BYN на заказ в корзине</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -350,50 +1162,46 @@
       <div class="channel-desc">Свежие завозы, розыгрыш на 70 подписчиков и актуальное наличие — всё в нашем Telegram-канале.</div>
       <div class="channel-actions">
         <button class="tg-btn" onclick="openChannel()">Перейти в Telegram-канал</button>
-        <button class="manager-btn" onclick="openManager()">💬 Написать менеджеру</button>
+        <button class="manager-btn" onclick="openManager()">Написать менеджеру</button>
       </div>
     </div>
 
-    <div class="info-card">
-      <strong>✨ Почему DistrictPuff</strong>
+    <div class="info-card grad-border">
+      <strong>Почему DistrictPuff</strong>
       <ul class="benefits-list">
-        <li>🚚 <b>Бесплатная доставка</b> — договоримся о времени и привезём без доплат.</li>
-        <li>🎁 <b>Бесплатные услуги</b> — залить жидкость или взять сигаретку за 0 BYN.</li>
-        <li>🔥 <b>Скидки и широкий выбор</b> — регулярные акции, промокоды и топовые вкусы под любой запрос.</li>
-        <li>⚡ <b>Удобный заказ в пару кликов</b> — всё оформляется прямо в мини-приложении без лишних переписок.</li>
+        <li class="list-with-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span><span><b>Бесплатная доставка</b> — договоримся о времени и привезём без доплат.</span></li>
+        <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #e879f9;"></span><span><b>Бесплатные услуги</b> — залить жидкость или взять сигаретку за 0 BYN.</span></li>
+        <li class="list-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #c084fc;"></span><span><b>Скидки и широкий выбор</b> — регулярные акции, промокоды и топовые вкусы под любой запрос.</span></li>
+        <li class="list-with-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span><span><b>Удобный заказ в пару кликов</b> — всё оформляется прямо в мини-приложении без лишних переписок.</span></li>
       </ul>
     </div>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">❓ В чём разница: В долг / Бронь / До стипендии</div>
-          <div class="acc-sub">Чтобы не запутаться при заказе</div>
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">В чём разница: В долг / До стипендии</div>
+          <div class="acc-sub">Чтобы не запутаться при оплате</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
       </summary>
       <div class="accordion-body">
         <div class="diff-list">
           <div class="diff-item">
-            <div class="diff-item-title">🤝 В долг (с 16-го числа до конца месяца)</div>
-            Товар уже в наличии — забираешь сейчас, а отдаёшь деньги в течение недели. Доплата <b>+1 BYN за каждую позицию</b> (наличкой или на карту).
+            <div class="diff-item-title label-with-mark"><span class="opt-mark xs square" style="--mark-color: #8b5cf6;"></span>В долг (с 16-го числа до конца месяца)</div>
+            Забираешь сейчас, а отдаёшь деньги в течение недели. Доплата <b>+1 BYN за каждую позицию</b> (наличкой или на карту).
           </div>
           <div class="diff-item">
-            <div class="diff-item-title">🎓 До стипендии (с 1-го по 15-е число)</div>
+            <div class="diff-item-title label-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>До стипендии (с 1-го по 15-е число)</div>
             Ежемесячная акция вместо обычного «В долг»: забираешь товар сейчас, а платишь в день стипендии. <b>Без доплат (0 BYN)</b> — хоть наличкой, хоть на карту. С 16-го числа снова возвращается обычный «В долг».
-          </div>
-          <div class="diff-item">
-            <div class="diff-item-title">⏳ Бронь (Ожидается поставка)</div>
-            Предзаказ на товары с кнопкой <b>«+ В бронь»</b>, которые ещё едут и пока не в наличии. Ты заранее закрепляешь вкус за собой, а забираешь и оплачиваешь, когда завоз приедет.
           </div>
         </div>
       </div>
     </details>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">💳 Способы оплаты</div>
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Способы оплаты</div>
           <div class="acc-sub">Наличка, карта, до стипендии, в долг</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
@@ -407,16 +1215,16 @@
       </div>
     </details>
 
-    <details class="accordion-card">
+    <details class="accordion-card grad-border">
       <summary>
         <div class="acc-left">
-          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">📥 Как оформить заказ</div>
+          <div class="promo-title" style="font-size: 15px; margin-bottom: 0;">Как оформить заказ</div>
           <div class="acc-sub">Пошаговая инструкция</div>
         </div>
         <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
       </summary>
       <div class="accordion-body">
-        1. Выбери товары в каталоге и нажми <b>«+ Купить»</b> или <b>«+ В бронь»</b> (для товаров от 2 шт. можно выбрать количество).<br>
+        1. Выбери товары в каталоге и нажми <b>«+ Купить»</b> (для товаров от 2 шт. можно выбрать количество).<br>
         2. Перейди во вкладку <b>«Корзина»</b> внизу экрана и проверь выбранные позиции.<br>
         3. Выбери <b>способ получения</b> (бесплатная доставка или самовывоз) и <b>способ оплаты</b>.<br>
         4. В комментарии укажи, <b>куда и во сколько доставить</b> (или когда удобно забрать).<br>
@@ -435,12 +1243,13 @@
       <button class="close-drawer-btn" onclick="closeCart()">✕</button>
     </div>
 
-    <details class="cart-guide">
+    <details class="cart-guide grad-border">
       <summary>
         <span class="guide-title-wrap">
           <span class="important-mark">!</span>
           <span>Как оформить заказ <span class="important-text">(Важно)</span></span>
         </span>
+        <svg class="guide-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="cart-guide-body">
         1. Проверь выбранные позиции и количество в корзине.<br>
@@ -453,7 +1262,9 @@
     </details>
 
     <div id="cart-empty" class="empty-cart">
-      <div class="empty-icon">🛒</div>
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      </div>
       <div class="empty-title">Корзина пока пуста</div>
       <div class="empty-desc">Выбери нужные позиции в каталоге и добавь их в корзину.</div>
       <button class="go-catalog-btn" onclick="closeCart()">Перейти в каталог</button>
@@ -462,41 +1273,47 @@
     <div id="cart-filled" style="display: none;">
       <div class="cart-list" id="cart-list"></div>
 
-      <div class="box-card">
-        <div class="pay-label">Способ получения</div>
+      <div class="box-card grad-border">
+        <div class="pay-label label-with-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Способ получения</div>
         <div class="pay-options">
           <button class="delivery-btn active" id="del-btn-delivery" onclick="selectDelivery('delivery', this)">
-            <div class="delivery-left">
-              <div>🚚 Доставка</div>
-              <div class="delivery-sub" id="delivery-sub-text">обговаривается с менеджером</div>
+            <div class="opt-row-left">
+              <span class="opt-mark square" style="--mark-color: #a855f7;"></span>
+              <div class="delivery-left">
+                <div>Доставка</div>
+                <div class="delivery-sub" id="delivery-sub-text">обговаривается с менеджером</div>
+              </div>
             </div>
             <span class="free-badge">БЕСПЛАТНО</span>
           </button>
           <button class="delivery-btn" id="del-btn-pickup" onclick="selectDelivery('pickup', this)">
-            <div class="delivery-left">
-              <div>🚶 Самовывоз</div>
-              <div class="delivery-sub" id="pickup-sub-text">забрать самому</div>
+            <div class="opt-row-left">
+              <span class="opt-mark circle" style="--mark-color: #e879f9;"></span>
+              <div class="delivery-left">
+                <div>Самовывоз</div>
+                <div class="delivery-sub" id="pickup-sub-text">забрать самому</div>
+              </div>
             </div>
             <span class="free-badge">БЕСПЛАТНО</span>
           </button>
         </div>
         <div class="bron-mixed-note" id="bron-mixed-note">
-          ℹ️ Бронь отдадим, когда будет в наличии (или всё вместе — укажи в комментарии)
+          Часть позиций отдадим, когда будет в наличии (или всё вместе — укажи в комментарии)
         </div>
       </div>
 
-      <div class="box-card" id="payment-box">
-        <div class="pay-label">Способ оплаты</div>
+      <div class="box-card grad-border" id="payment-box">
+        <div class="pay-label label-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Способ оплаты</div>
         <div class="pay-options" id="pay-options"></div>
       </div>
 
-      <div class="box-card" id="comment-box">
-        <div class="pay-label">Комментарий к заказу</div>
+      <div class="box-card grad-border" id="comment-box">
+        <div class="pay-label label-with-mark"><span class="opt-mark xs circle" style="--mark-color: #c084fc;"></span>Комментарий к заказу</div>
         <input type="text" class="comment-input" id="comment" placeholder="Куда доставить и во сколько?" />
         <div class="comment-helper" id="comment-helper">Детали уточним с менеджером</div>
       </div>
 
-      <div class="box-card" id="summary-box">
+      <div class="box-card grad-border" id="summary-box">
         <div class="summary-promo">
           <div class="promo-row">
             <input type="text" class="comment-input promo-compact" id="promo-input" placeholder="Промокод (если есть)" oninput="onPromoType()" />
@@ -515,7 +1332,7 @@
   <!-- НИЖНЕЕ МЕНЮ -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-catalog" onclick="goToTab('catalog')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       Каталог
     </button>
     <button class="nav-item" id="nav-cart" onclick="toggleCart()">
@@ -560,13 +1377,22 @@
     const NEIGHBOR_DISCOUNT_PER_PERSON = 2;
     const MIN_LIQUID_PRICE = 2;
 
+    const CAT_DOT_COLORS = {
+      "Премиум": "#c084fc",
+      "Классика": "#a78bfa",
+      "Крепкие": "#d946ef",
+      "Картриджи": "#818cf8",
+      "Девайсы": "#7c3aed",
+      "Услуги": "#e879f9"
+    };
+
     const CATEGORIES = [
-      { id: "Премиум", label: "💎 Премиум", theme: "theme-premium" },
-      { id: "Классика", label: "⭐ Классика", theme: "theme-classic" },
-      { id: "Крепкие", label: "💀 Крепкие", theme: "theme-strong" },
-      { id: "Картриджи", label: "🔋 Картриджи", theme: "theme-cartridges" },
-      { id: "Девайсы", label: "💨 Девайсы", theme: "theme-devices" },
-      { id: "Услуги", label: "🎁 Услуги", theme: "theme-services" }
+      { id: "Премиум", label: "Премиум", theme: "theme-premium" },
+      { id: "Классика", label: "Классика", theme: "theme-classic" },
+      { id: "Крепкие", label: "Крепкие", theme: "theme-strong" },
+      { id: "Картриджи", label: "Картриджи", theme: "theme-cartridges" },
+      { id: "Девайсы", label: "Девайсы", theme: "theme-devices" },
+      { id: "Услуги", label: "Услуги", theme: "theme-services" }
     ];
 
     const IMG_HOTSPOT = "https://i.postimg.cc/VkZyBHnc/IMG-0142.jpg";
@@ -672,7 +1498,43 @@
 
     const escapeHtml = str => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const formatPrice = val => Number.isInteger(val) ? String(val) : val.toFixed(2);
-    const haptic = () => { try { if (tg) tg.HapticFeedback.impactOccurred("light"); } catch (e) {} };
+    const haptic = () => { try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light"); } catch (e) {} };
+
+    function getFlavorGlow(p) {
+      const s = `${p.name} ${p.flavor}`.toLowerCase();
+      if (/банан|лимон|ананас|манго|персик|апельсин|мандарин|цитрус|груш|дыня/.test(s)) return { main: "rgba(250, 204, 21, 0.34)", soft: "rgba(250, 204, 21, 0.18)" };
+      if (/арбуз|малин|клубник|вишн|черешн|гранат|клюкв|земляник|роза/.test(s)) return { main: "rgba(244, 63, 94, 0.36)", soft: "rgba(244, 63, 94, 0.18)" };
+      if (/виноград|черник|ежевик|смородин|слив|блю|ягод/.test(s)) return { main: "rgba(168, 85, 247, 0.42)", soft: "rgba(168, 85, 247, 0.20)" };
+      if (/мят|кактус|киви|лайм|яблок|зелён|зелен|мохито|спрайт|кулер|лёд|лед/.test(s)) return { main: "rgba(52, 211, 153, 0.34)", soft: "rgba(34, 211, 238, 0.18)" };
+      return { main: "rgba(139, 92, 246, 0.36)", soft: "rgba(34, 211, 238, 0.16)" };
+    }
+
+    function getStrengthMg(p) {
+      const m = String(p.tag || "").match(/(\d+)\s*mg/i);
+      return m ? Number(m[1]) : null;
+    }
+    function getStrengthDotClass(mg) {
+      if (mg === null) return "";
+      if (mg <= 20) return "dot-light";
+      if (mg >= 70) return "dot-hard";
+      return "dot-mid";
+    }
+
+    function formatCompactTag(tag) {
+      const raw = String(tag || "");
+      const mgMatch = raw.match(/(\d+\s*mg)/i);
+      if (mgMatch) return mgMatch[1];
+      return raw.replace(/^(Премиум|Классика|Крепкие)\s*•\s*/i, "");
+    }
+
+    function parseFlavorAndBadge(flavor) {
+      const raw = String(flavor || "");
+      let badge = null;
+      if (/\bnew!?\b/i.test(raw)) badge = "NEW";
+      else if (/\bхит!?\b/i.test(raw)) badge = "ХИТ";
+      const cleanFlavor = raw.replace(/\s*\b(new!?|хит!?)\b\s*/gi, " ").trim();
+      return { cleanFlavor, badge };
+    }
 
     function applyCategoryTheme() {
       const cat = CATEGORIES.find(c => c.id === currentCategory);
@@ -734,34 +1596,34 @@
 
     loadSavedStocks();
 
-    function getCategoryIconSvg(category) {
-      if (category === "Картриджи") return `<svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M9 4V2h6v2"/><circle cx="12" cy="12" r="2"/></svg>`;
-      if (category === "Девайсы") return `<svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2.5"/><path d="M10 3V1h4v2"/><circle cx="12" cy="11" r="1.5"/></svg>`;
-      return `<svg viewBox="0 0 24 24"><path d="M9 3h6v3H9z"/><path d="M8 6h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><path d="M6 12h12"/></svg>`;
+    function getCategoryDotHtml(category, cls = "cat-dot") {
+      const color = CAT_DOT_COLORS[category] || "#a855f7";
+      return `<span class="${cls}" style="--dot-color: ${color};"></span>`;
     }
 
-    function getProductMediaHtml(p, isCart = false) {
-      if (p.img && p.img.trim() !== "") {
-        return `<img class="${isCart ? "cart-item-img" : "product-img"}" src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`;
-      }
-      return isCart
-        ? `<div class="cart-item-placeholder" title="Фото скоро появится">${getCategoryIconSvg(p.category)}</div>`
-        : `<div class="product-placeholder" title="Фото скоро появится">${getCategoryIconSvg(p.category)}<span>Скоро фото</span></div>`;
+    function getProductMediaHtml(p, isCart = false, overlayHtml = "") {
+      const glow = getFlavorGlow(p);
+      const cls = isCart ? "media-box cart" : "media-box";
+      const styleAttr = `--flavor-glow: ${glow.main}; --flavor-glow-soft: ${glow.soft};`;
+      const imgInner = (p.img && p.img.trim() !== "")
+        ? `<img class="product-img" src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`
+        : `<div class="media-placeholder">${getCategoryDotHtml(p.category, "placeholder-dot")}${isCart ? "" : "<span>Скоро фото</span>"}</div>`;
+      return `<div class="${cls}" style="${styleAttr}">${overlayHtml}${imgInner}</div>`;
     }
 
     function renderPaymentOptions() {
       const container = document.getElementById("pay-options");
       if (!container) return;
       const options = [
-        { code: "cash", label: "Наличкой", title: "💵 Наличкой", sub: "без доплат", promo: false },
-        { code: "card", label: "На карту", title: "💳 На карту", sub: "+1 BYN к заказу", promo: false }
+        { code: "cash", label: "Наличкой", title: "Наличкой", sub: "без доплат", promo: false, shape: "circle", color: "#d8b4fe" },
+        { code: "card", label: "На карту", title: "На карту", sub: "+1 BYN к заказу", promo: false, shape: "square", color: "#a855f7" }
       ];
       if (isStipendPromoPeriod()) {
-        options.push({ code: "stipend", label: "До стипендии (нал / карта)", title: "🎓 До стипендии", hint: "нал / карта • 1–15 числа", sub: "без доплат", promo: true });
+        options.push({ code: "stipend", label: "До стипендии (нал / карта)", title: "До стипендии", hint: "нал / карта • 1–15 числа", sub: "без доплат", promo: true, shape: "diamond", color: "#e879f9" });
       } else {
         options.push(
-          { code: "debt", label: "В долг (до недели)", title: "🤝 В долг (до недели)", sub: "+1 BYN за позиц.", promo: false },
-          { code: "debt_card", label: "В долг + на карту", title: "🤝💳 В долг + на карту", sub: "+1 BYN за позиц.", promo: false }
+          { code: "debt", label: "В долг (до недели)", title: "В долг (до недели)", sub: "+1 BYN за позиц.", promo: false, shape: "circle", color: "#8b5cf6" },
+          { code: "debt_card", label: "В долг + на карту", title: "В долг + на карту", sub: "+1 BYN за позиц.", promo: false, shape: "square", color: "#c026d3" }
         );
       }
       if (!options.some(o => o.code === paymentCode)) { paymentCode = "cash"; paymentMethod = "Наличкой"; }
@@ -769,9 +1631,10 @@
       options.forEach(opt => {
         const btn = document.createElement("button");
         btn.className = "pay-btn" + (opt.promo ? " promo-pay" : "") + (opt.code === paymentCode ? " active" : "");
+        const mark = `<span class="opt-mark ${opt.shape}" style="--mark-color: ${opt.color};"></span>`;
         btn.innerHTML = opt.hint
-          ? `<div class="delivery-left"><div>${opt.title}</div><div class="delivery-sub">${opt.hint}</div></div><span>${opt.sub}</span>`
-          : `${opt.title} <span>${opt.sub}</span>`;
+          ? `<div class="opt-row-left">${mark}<div class="delivery-left"><div>${opt.title}</div><div class="delivery-sub">${opt.hint}</div></div></div><span>${opt.sub}</span>`
+          : `<div class="opt-row-left">${mark}<div>${opt.title}</div></div><span>${opt.sub}</span>`;
         btn.onclick = () => selectPayment(opt.code, opt.label, btn);
         container.appendChild(btn);
       });
@@ -858,7 +1721,7 @@
         delSub.textContent = "обговаривается с менеджером";
         pickSub.textContent = "забрать самому";
         mixedNote.classList.add("show");
-        commentInput.placeholder = "Куда отдать наличие и когда бронь?";
+        commentInput.placeholder = "Куда и во сколько удобно забрать?";
         commentHelper.textContent = "Детали уточним с менеджером";
       } else {
         delSub.textContent = "обговаривается с менеджером";
@@ -918,8 +1781,14 @@
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.className = "cat-btn" + (cat.id === currentCategory ? " active" : "");
-        btn.textContent = cat.label;
-        btn.onclick = () => { haptic(); currentCategory = cat.id; applyCategoryTheme(); renderCategories(); renderCatalog(); };
+        btn.innerHTML = `${getCategoryDotHtml(cat.id)}<span>${cat.label}</span>`;
+        btn.onclick = () => {
+          haptic();
+          currentCategory = cat.id;
+          applyCategoryTheme();
+          renderCategories();
+          renderCatalog();
+        };
         el.appendChild(btn);
       });
     }
@@ -930,10 +1799,12 @@
       if (currentCategory === "Услуги") {
         const note = document.createElement("div");
         note.className = "service-limit-note";
-        note.innerHTML = "🎁 <b>Бесплатно</b> • Одна на человека";
+        note.innerHTML = "<b>Бесплатно</b> • Одна услуга на человека";
         el.appendChild(note);
       }
+
       const filtered = PRODUCTS.filter(p => p.category === currentCategory && (p.stock === null || p.stock > 0));
+
       if (filtered.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-category";
@@ -942,39 +1813,51 @@
         updateBadge();
         return;
       }
-      filtered.forEach(p => {
+
+      filtered.forEach((p, idx) => {
         const qty = cart.get(p.id) || 0;
         const isAdded = qty > 0;
         const isFree = p.price === 0;
-        const isBron = isBronProduct(p);
         const hasSale = !isFree && p.oldPrice && p.oldPrice > p.price;
+        const discountPct = hasSale ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
         const isMultiStock = p.stock !== null && p.stock > 1;
+        const mg = getStrengthMg(p);
+        const dotCls = getStrengthDotClass(mg);
+        const compactTag = formatCompactTag(p.tag);
+        const { cleanFlavor, badge } = parseFlavorAndBadge(p.flavor);
 
         let stockNoteText = "";
         if (isAdded && !NO_STOCK_NOTE_CATEGORIES.has(p.category) && p.stock !== null) {
           const remaining = p.stock - qty;
-          stockNoteText = remaining === 1 ? "Осталась 1 шт." : (remaining <= 0 ? `Выбрано макс. (${p.stock} шт.)` : `Осталось ${remaining} шт.`);
+          stockNoteText = remaining === 1 ? "Осталась 1 шт." : (remaining <= 0 ? `Макс. (${p.stock} шт.)` : `Осталось ${remaining} шт.`);
         }
 
-        let actionHtml = !isAdded
-          ? `<button class="add-btn" onclick="changeQty(${p.id}, 1)">${isBron ? "+ В бронь" : "+ Купить"}</button>`
+        const photoOverlay = `
+          <div class="photo-badges">
+            <span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(compactTag)}</span>
+            ${badge ? `<span class="new-badge">${badge}</span>` : ""}
+          </div>
+        `;
+
+        const actionHtml = !isAdded
+          ? `<button class="add-btn" onclick="changeQty(${p.id}, 1)">+ Купить</button>`
           : (isMultiStock
             ? `<div class="qty-stepper"><button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button><span class="qty-val">${qty}</span><button class="qty-btn" onclick="changeQty(${p.id}, 1)" ${qty >= p.stock ? "disabled" : ""}>+</button></div>`
-            : `<button class="add-btn added" onclick="removeItem(${p.id})">${isBron ? "✓ В брони" : "✓ В корзине"}</button>`);
+            : `<button class="add-btn added" onclick="removeItem(${p.id})">✓ В корзине</button>`);
 
         const card = document.createElement("div");
-        card.className = "card" + (isBron ? " bron-card" : "") + (isAdded ? " in-cart" : "");
+        card.className = "card grad-border" + (hasSale ? " on-sale" : "") + (isAdded ? " in-cart" : "");
+        card.style.animationDelay = `${Math.min(idx * 25, 220)}ms`;
         card.innerHTML = `
-          ${getProductMediaHtml(p, false)}
+          ${getProductMediaHtml(p, false, photoOverlay)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${p.tag}</span></div>
-            <div class="name">${p.name}</div>
-            ${p.flavor ? `<div class="flavor">${p.flavor}</div>` : ""}
+            <div class="name">${escapeHtml(p.name)}</div>
+            ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
-          <div class="right-side">
-            <div class="price-box">
-              ${hasSale ? `<span class="old-price">${formatPrice(p.oldPrice)} BYN</span>` : ""}
+          <div class="card-bottom">
+            <div class="price-row">
               <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
+              ${hasSale ? `<span class="price-top"><span class="old-price">${formatPrice(p.oldPrice)}</span>${discountPct > 0 ? `<span class="discount-pill">−${discountPct}%</span>` : ""}</span>` : ""}
             </div>
             ${actionHtml}
             ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
@@ -1077,15 +1960,15 @@
       if (onlyFreeService) { document.getElementById("confirm-btn").textContent = "Оформить заказ"; return; }
       const { totalCount, baseTotal, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
       document.getElementById("cart-summary").innerHTML = `
-        <div class="summary-row"><span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
-        <div class="summary-row"><span>Сумма товаров</span><span>${formatPrice(baseTotal)} BYN</span></div>
-        ${deliveryCode === "delivery" ? `<div class="summary-row discount"><span>🚚 Доставка</span><span>Бесплатно</span></div>` : ""}
-        ${comboDiscount > 0 ? `<div class="summary-row discount"><span>🎁 Комплект</span><span>−${formatPrice(comboDiscount)} BYN</span></div>` : ""}
-        ${neighborDiscount > 0 ? `<div class="summary-row discount"><span>👥 Соседи</span><span>−${formatPrice(neighborDiscount)} BYN</span></div>` : ""}
-        ${promoDiscount > 0 ? `<div class="summary-row discount"><span>🏷️ Промокод</span><span>−${formatPrice(promoDiscount)} BYN</span></div>` : ""}
-        ${paymentCode === "stipend" ? `<div class="summary-row discount"><span>🎓 До стипендии</span><span>Без доплат</span></div>` : ""}
-        ${fee > 0 ? `<div class="summary-row"><span>Комиссия</span><span>+${formatPrice(fee)} BYN</span></div>` : ""}
-        <div class="summary-row total"><span>Итого к оплате</span><span>${formatPrice(total)} BYN</span></div>
+        <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #c4b5fd;"></span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
+        <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Сумма товаров</span><span>${formatPrice(baseTotal)} BYN</span></div>
+        ${deliveryCode === "delivery" ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #d8b4fe;"></span>Доставка</span><span>Бесплатно</span></div>` : ""}
+        ${comboDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Комплект</span><span>−${formatPrice(comboDiscount)} BYN</span></div>` : ""}
+        ${neighborDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span>Соседи</span><span>−${formatPrice(neighborDiscount)} BYN</span></div>` : ""}
+        ${promoDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #c026d3;"></span>Промокод</span><span>−${formatPrice(promoDiscount)} BYN</span></div>` : ""}
+        ${paymentCode === "stipend" ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>До стипендии</span><span>Без доплат</span></div>` : ""}
+        ${fee > 0 ? `<div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #8b5cf6;"></span>Комиссия</span><span>+${formatPrice(fee)} BYN</span></div>` : ""}
+        <div class="summary-row total"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Итого к оплате</span><span>${formatPrice(total)} BYN</span></div>
       `;
       document.getElementById("confirm-btn").textContent = `Оформить заказ • ${formatPrice(total)} BYN`;
     }
@@ -1102,13 +1985,14 @@
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return;
         const isFree = p.price === 0, isMultiStock = p.stock !== null && p.stock > 1;
+        const { cleanFlavor } = parseFlavorAndBadge(p.flavor);
         const row = document.createElement("div");
-        row.className = "cart-item";
+        row.className = "cart-item grad-border";
         row.innerHTML = `
           ${getProductMediaHtml(p, true)}
           <div class="cart-item-info">
-            <div class="cart-item-name">${p.name}</div>
-            ${p.flavor ? `<div class="cart-item-flavor">${p.flavor}</div>` : ""}
+            <div class="cart-item-name">${escapeHtml(p.name)}</div>
+            ${cleanFlavor ? `<div class="cart-item-flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
           <div class="cart-item-right">
             ${isMultiStock ? `<div class="cart-mini-stepper"><button class="cart-mini-btn" onclick="changeQty(${p.id}, -1)">−</button><span class="cart-mini-qty">${qty}</span><button class="cart-mini-btn" onclick="changeQty(${p.id}, 1)" ${qty >= p.stock ? "disabled" : ""}>+</button></div>` : ""}
@@ -1222,7 +2106,6 @@
     renderCategories();
     renderPaymentOptions();
     renderCatalog();
-    renderCart();
     syncStocksFromSheet();
   </script>
 </body>
