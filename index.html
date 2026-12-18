@@ -404,7 +404,6 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      align-items: stretch;
     }
     .empty-category {
       background: var(--surface);
@@ -437,13 +436,9 @@
     .grid.grid--double .card {
       flex-direction: column;
       align-items: stretch;
-      justify-content: flex-start;
+      justify-content: space-between;
       gap: 10px;
       padding: 10px;
-      height: 100%;
-    }
-    .grid.grid--double .info {
-      flex: 1 1 auto;
     }
     .grid.grid--double .service-limit-note {
       grid-column: 1 / -1;
@@ -457,16 +452,13 @@
       opacity: 1;
       background: linear-gradient(135deg, rgba(244, 63, 94, 0.65), rgba(168, 85, 247, 0.55), rgba(34, 211, 238, 0.35));
     }
-    /* Визуальная зелёная рамочка без изменения геометрии, бордера и потока */
     .card.in-cart {
-      outline: 1.5px solid rgba(74, 222, 128, 0.72);
-      outline-offset: -1.5px;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(40, 20, 74, 0.24), rgba(217, 70, 239, 0.18));
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4), 0 0 20px rgba(74, 222, 128, 0.20), inset 0 0 0 1px rgba(74, 222, 128, 0.22);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4), 0 0 20px rgba(74, 222, 128, 0.16);
     }
     .card.in-cart::before {
       opacity: 1;
-      background: linear-gradient(135deg, rgba(74, 222, 128, 0.85), rgba(74, 222, 128, 0.45));
+      background: linear-gradient(135deg, rgba(74, 222, 128, 0.65), rgba(168, 85, 247, 0.5));
     }
 
     /* Чистый контейнер фото с динамическим свечением под вкус */
@@ -604,29 +596,25 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      justify-content: center;
       gap: 6px;
       flex-shrink: 0;
     }
-    /* В одноколоночном списке («Услуги» и др.) плашка «Бесплатно» / цена строго над кнопкой */
     .right-side-row {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      width: auto;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      width: 100%;
     }
     .grid.grid--double .right-side {
       align-items: stretch;
       gap: 5px;
-      margin-top: auto;
     }
     .grid.grid--double .right-side-row {
       flex-direction: column;
       align-items: stretch;
       flex-wrap: nowrap;
       gap: 6px;
-      width: 100%;
     }
     .grid.grid--double .price-box {
       display: flex;
@@ -684,9 +672,8 @@
       text-shadow: 0 0 12px rgba(74, 222, 128, 0.34);
     }
 
-    /* Единая кнопка "+ Купить" фиксированного размера и шрифта в обоих состояниях */
-    .add-btn,
-    .add-btn.added {
+    /* Единая кнопка "+ Купить" фиксированной высоты без переноса текста */
+    .add-btn {
       position: relative;
       overflow: hidden;
       padding: 8px 11px;
@@ -702,7 +689,6 @@
       animation: buyGradient 6.5s ease infinite;
       color: #f5f3ff;
       font-size: 12.2px;
-      line-height: 1;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -710,8 +696,7 @@
       transition: transform 0.15s ease, box-shadow 0.2s ease;
       box-shadow: 0 3px 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
-    .grid.grid--double .add-btn,
-    .grid.grid--double .add-btn.added {
+    .grid.grid--double .add-btn {
       width: 100%;
       min-width: 0;
     }
@@ -739,14 +724,11 @@
     }
     .add-btn:active { transform: scale(0.95); }
     .add-btn.added {
-      animation: none;
       background: var(--green-soft);
       border-color: rgba(74, 222, 128, 0.48);
       color: var(--green);
       box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
-      font-size: 12.2px;
-      line-height: 1;
-      height: 34px;
+      font-size: 11.8px;
     }
     .add-btn.added::after { display: none; }
 
@@ -784,16 +766,13 @@
     .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .qty-val { min-width: 18px; text-align: center; font-size: 13px; font-weight: 800; color: var(--green); }
     .stock-note {
-      display: block;
       font-size: 10px;
       font-weight: 600;
       color: var(--hint);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      height: 14px;
       min-height: 14px;
-      line-height: 14px;
       text-align: right;
     }
     .grid.grid--double .stock-note {
@@ -2265,7 +2244,7 @@
               </div>
               ${actionHtml}
             </div>
-            <span class="stock-note">${stockNoteText}</span>
+            ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
           </div>
         `;
         el.appendChild(card);
