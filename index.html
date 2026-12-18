@@ -274,7 +274,16 @@
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
     }
+    /* Чуть заметнее плашки для Девайсы и Услуги */
+    .cat-btn--wide {
+      padding: 10.5px 7px;
+      font-size: 12.6px;
+      font-weight: 700;
+      border-color: rgba(196, 181, 253, 0.34);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.20), rgba(46, 20, 82, 0.28));
+    }
     .cat-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--dot-color, #a855f7); box-shadow: 0 0 8px var(--dot-color, #a855f7); }
+    .cat-btn--wide .cat-dot { width: 8px; height: 8px; }
     .cat-btn.active .cat-dot { box-shadow: 0 0 8px #fff, 0 0 3px #fff; border: 1px solid rgba(255, 255, 255, 0.85); }
     .cat-btn:active { transform: scale(0.96); }
     .cat-btn.active {
@@ -305,7 +314,7 @@
     }
     .service-limit-note b { color: var(--green); }
 
-    /* Адаптивный каталог: >4 товаров -> 2 в ряд; <=4 товаров -> 1 длинная строка */
+    /* Адаптивный каталог: >4 товаров (или Картриджи) -> 2 в ряд; <=4 товаров -> 1 длинная строка */
     .grid {
       display: grid;
       gap: 10px;
@@ -350,7 +359,7 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(74, 222, 128, 0.16);
     }
 
-    /* Горизонтальный вид карточки при <= 4 товарах */
+    /* Горизонтальный вид карточки при <= 4 товарах (кроме Картриджей) */
     .grid.grid--single .card {
       flex-direction: row;
       align-items: center;
@@ -1178,8 +1187,8 @@
       { id: "Классика", label: "Классика", theme: "theme-classic" },
       { id: "Крепкие", label: "Крепкие", theme: "theme-strong" },
       { id: "Картриджи", label: "Картриджи", theme: "theme-cartridges" },
-      { id: "Девайсы", label: "Девайсы", theme: "theme-devices" },
-      { id: "Услуги", label: "Услуги", theme: "theme-services" }
+      { id: "Девайсы", label: "Девайсы", theme: "theme-devices", wide: true },
+      { id: "Услуги", label: "Услуги", theme: "theme-services", wide: true }
     ];
 
     const IMG_HOTSPOT = "https://i.postimg.cc/VkZyBHnc/IMG-0142.jpg";
@@ -1565,7 +1574,7 @@
       el.innerHTML = "";
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
-        btn.className = "cat-btn" + (cat.id === currentCategory ? " active" : "");
+        btn.className = "cat-btn" + (cat.wide ? " cat-btn--wide" : "") + (cat.id === currentCategory ? " active" : "");
         btn.innerHTML = `${getCategoryDotHtml(cat.id)}<span>${cat.label}</span>`;
         btn.onclick = () => {
           haptic();
@@ -1590,9 +1599,10 @@
 
       const filtered = PRODUCTS.filter(p => p.category === currentCategory && (p.stock === null || p.stock > 0));
 
-      // <= 4 товаров -> 1 длинная строка; > 4 товаров -> 2 карточки в ряд
-      el.classList.toggle("grid--single", filtered.length <= 4);
-      el.classList.toggle("grid--double", filtered.length > 4);
+      // Картриджи всегда 2 в ряд с квадратными картинками; остальные: <=4 — 1 длинная строка, >4 — 2 в ряд
+      const useDouble = currentCategory === "Картриджи" || filtered.length > 4;
+      el.classList.toggle("grid--single", !useDouble);
+      el.classList.toggle("grid--double", useDouble);
 
       if (filtered.length === 0) {
         const empty = document.createElement("div");
