@@ -158,7 +158,7 @@
     .service-limit-note b { color: var(--green); }
 
     .grid { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
-    .grid.grid--double { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; align-items: start; gap: 8px; }
+    .grid.grid--double { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .grid.grid--double.grid--odd > .card:last-of-type { grid-column: 1 / -1; }
     .empty-category {
       background: var(--surface); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
@@ -170,7 +170,7 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease; animation: cardIn 0.28s ease both; overflow: hidden;
     }
-    .grid.grid--double .card { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; padding: 10px; height: 100%; }
+    .grid.grid--double .card { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; padding: 10px; }
     .grid.grid--double .service-limit-note { grid-column: 1 / -1; }
     @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .card:active { transform: scale(0.988); }
@@ -202,7 +202,7 @@
     .tag {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #ddd6fe;
       background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1;
-      white-space: nowrap; flex-shrink: 0;
+      white-space: nowrap;
     }
     .new-badge {
       display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.45px; text-transform: uppercase; color: #fff;
@@ -215,13 +215,13 @@
       background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
       background-size: 180% 180%; animation: flavorShift 7s ease-in-out infinite alternate;
       -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.25));
-      overflow-wrap: break-word; word-break: normal;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
     }
-    .grid.grid--double .flavor { font-size: 12px; line-height: 1.28; }
+    .grid.grid--double .flavor { font-size: 12.2px; line-height: 1.28; }
     @keyframes flavorShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
     .grid.grid--services .card .info { flex: 1 1 auto; min-width: 0; }
-    .grid.grid--services .card .name, .grid.grid--services .card .flavor { display: block; overflow: visible; word-break: break-word; }
+    .grid.grid--services .card .name, .grid.grid--services .card .flavor { display: block; -webkit-line-clamp: unset; overflow: visible; word-break: break-word; }
     .grid.grid--services .card .right-side-row { flex-direction: column; align-items: flex-end; gap: 6px; width: auto; }
 
     .right-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
@@ -1013,12 +1013,6 @@
       return { cleanFlavor, badge };
     }
 
-    function formatTagText(tag, showDot) {
-      const raw = String(tag || "").trim();
-      if (showDot) return raw;
-      return raw.replace(/•\s*(?=\d+\s*mg)/i, "").trim();
-    }
-
     function applyCategoryTheme() { const cat = CATEGORIES.find(c => c.id === currentCategory); document.body.className = cat && cat.theme ? cat.theme : "theme-premium"; }
 
     function applyStocksMap(stocksMap) {
@@ -1221,7 +1215,6 @@
         const mg = getStrengthMg(p), dotCls = getStrengthDotClass(mg);
         const showDot = showStrengthDots && Boolean(dotCls);
         const { cleanFlavor, badge } = parseFlavorAndBadge(p.flavor);
-        const tagText = formatTagText(p.tag, showDot);
 
         let stockNoteText = "";
         if (isAdded && !NO_STOCK_NOTE_CATEGORIES.has(p.category) && p.stock !== null) {
@@ -1241,7 +1234,7 @@
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${showDot ? `<span class="strength-dot ${dotCls}"></span>` : ""}<span>${escapeHtml(tagText)}</span></span>${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
+            <div class="tag-row"><span class="tag">${showDot ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(p.tag)}</span>${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
             <div class="name">${escapeHtml(p.name)}</div>
             ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
