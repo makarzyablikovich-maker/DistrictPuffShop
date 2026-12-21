@@ -159,7 +159,6 @@
 
     .grid { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
     .grid.grid--double { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .grid.grid--double.grid--odd > .card:last-of-type { grid-column: 1 / -1; }
     .empty-category {
       background: var(--surface); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
       border: 1px dashed rgba(168, 85, 247, 0.42); border-radius: 16px; padding: 28px 16px; text-align: center; font-size: 13px; color: var(--hint);
@@ -202,22 +201,21 @@
     .tag {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #ddd6fe;
       background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1;
-      white-space: nowrap;
     }
     .new-badge {
       display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.45px; text-transform: uppercase; color: #fff;
       background: linear-gradient(135deg, #ec4899, #8b5cf6); padding: 2.5px 6px; border-radius: 6px; box-shadow: 0 0 10px rgba(236, 72, 153, 0.48);
     }
 
-    .name { font-weight: 700; font-style: italic; font-size: 11.2px; line-height: 1.25; color: rgba(216, 180, 254, 0.72); margin-bottom: 2px; }
+    .name { font-weight: 700; font-style: italic; font-size: 11.2px; line-height: 1.22; color: rgba(216, 180, 254, 0.72); margin-bottom: 2px; }
     .flavor {
-      font-size: 13.6px; font-weight: 800; line-height: 1.3; padding-bottom: 2px;
+      font-size: 14.2px; font-weight: 800; line-height: 1.24;
       background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
       background-size: 180% 180%; animation: flavorShift 7s ease-in-out infinite alternate;
       -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.25));
-      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .grid.grid--double .flavor { font-size: 12.2px; line-height: 1.28; }
+    .grid.grid--double .flavor { font-size: 12.6px; line-height: 1.22; }
     @keyframes flavorShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
     .grid.grid--services .card .info { flex: 1 1 auto; min-width: 0; }
@@ -966,8 +964,8 @@
       { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
-      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 6 },
-      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция", price: 13, oldPrice: 15, stock: 1 },
+      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
+      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
 
       { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
@@ -1199,21 +1197,16 @@
 
       const filtered = PRODUCTS.filter(p => p.category === currentCategory && (p.stock === null || p.stock > 0));
       const useDouble = currentCategory === "Картриджи" || filtered.length > 4;
-      const isDoubleActive = useDouble && filtered.length > 0;
-      el.classList.toggle("grid--double", isDoubleActive);
-      el.classList.toggle("grid--odd", isDoubleActive && filtered.length % 2 === 1);
+      el.classList.toggle("grid--double", useDouble && filtered.length > 0);
       el.classList.toggle("grid--services", currentCategory === "Услуги");
 
       if (filtered.length === 0) { const empty = document.createElement("div"); empty.className = "empty-category"; empty.textContent = "В этой категории пока нет товаров в наличии"; el.appendChild(empty); updateBadge(); return; }
-
-      const showStrengthDots = LIQUID_CATEGORIES.has(currentCategory) && filtered.length >= 4;
 
       filtered.forEach((p, idx) => {
         const qty = cart.get(p.id) || 0, isAdded = qty > 0, isFree = p.price === 0, hasSale = !isFree && p.oldPrice && p.oldPrice > p.price;
         const discountPct = hasSale ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
         const isMultiStock = p.stock !== null && p.stock > 1;
         const mg = getStrengthMg(p), dotCls = getStrengthDotClass(mg);
-        const showDot = showStrengthDots && Boolean(dotCls);
         const { cleanFlavor, badge } = parseFlavorAndBadge(p.flavor);
 
         let stockNoteText = "";
@@ -1234,7 +1227,7 @@
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${showDot ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(p.tag)}</span>${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
+            <div class="tag-row"><span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(p.tag)}</span>${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
             <div class="name">${escapeHtml(p.name)}</div>
             ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
