@@ -169,7 +169,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease; animation: cardIn 0.28s ease both; overflow: hidden;
     }
-    .grid.grid--double .card { flex-direction: column; align-items: stretch; justify-content: space-between; gap: 10px; padding: 10px; }
+    .grid.grid--double .card { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 10px; }
+    .grid.grid--double .card .info { flex: 1 0 auto; display: flex; flex-direction: column; gap: 2px; }
+    .grid.grid--double .card .flavor:empty { display: none; }
+    .grid.grid--cartridges .card .flavor { display: none; }
     .grid.grid--double .service-limit-note { grid-column: 1 / -1; }
     @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .card:active { transform: scale(0.988); }
@@ -201,6 +204,12 @@
     .tag {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #ddd6fe;
       background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1;
+    }
+    .mg-pill {
+      display: inline-flex; align-items: center; font-size: 9.8px; font-weight: 800; letter-spacing: 0.25px;
+      color: #f5d0fe; background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(232, 121, 249, 0.72); border-radius: 6px; padding: 2px 6px; line-height: 1.05;
+      box-shadow: 0 0 8px rgba(217, 70, 239, 0.36), inset 0 0 6px rgba(168, 85, 247, 0.22);
     }
     .new-badge {
       display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.45px; text-transform: uppercase; color: #fff;
@@ -468,6 +477,10 @@
     .accordion-card[open] .acc-label-open { display: inline; }
     .accordion-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(168, 85, 247, 0.24); font-size: 13px; color: #d4d4d8; line-height: 1.55; }
     .accordion-body b { color: var(--text); }
+    .non-stack-note {
+      margin-top: 11px; padding-top: 9px; border-top: 1px solid rgba(168, 85, 247, 0.22);
+      font-size: 11.2px; font-weight: 400; color: rgba(161, 161, 181, 0.78); line-height: 1.45;
+    }
 
     .diff-list { display: flex; flex-direction: column; gap: 9px; }
     .diff-item { background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(168, 85, 247, 0.26); border-radius: 11px; padding: 9px 11px; font-size: 12.5px; line-height: 1.48; }
@@ -576,6 +589,39 @@
 
   <!-- АКЦИИ -->
   <div id="tab-promos" class="tab-content">
+    <div class="promo-card featured grad-border">
+      <div class="promo-badge fire badge-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Новогодняя акция • до 31 декабря</div>
+      <div class="promo-slogan">Выгодные наборы на жидкости</div>
+      <div class="promo-desc">
+        Скидка считается <b>автоматически в корзине</b> при выборе нескольких банок одной линейки (1 шт. — обычная цена).
+      </div>
+      <ul class="promo-list">
+        <li class="g-row"><span class="g-icon gold"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>Catswill / Hotspot (15 BYN)</b> — 2 шт. за 28 BYN (по 14), 3 шт. за 39 BYN (по 13)</span></li>
+        <li class="g-row"><span class="g-icon silver"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>Podonki &amp; Анархия (16 BYN)</b> — 2 шт. за 30 BYN (по 15), 3 шт. за 42 BYN (по 14)</span></li>
+        <li class="g-row"><span class="g-icon bronze"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>HQD liquid (18 BYN)</b> — 2 шт. за 34 BYN (по 17), 3 шт. за 48 BYN (по 16)</span></li>
+      </ul>
+      <div class="non-stack-note">Не суммируется с другими акциями; остальные акции между собой суммируются.</div>
+    </div>
+
+    <details class="accordion-card grad-border">
+      <summary>
+        <div class="acc-left">
+          <div class="promo-badge badge-with-mark" style="margin-bottom: 5px;"><span class="opt-mark xs diamond" style="--mark-color: #f59e0b;"></span>Сезонное предложение</div>
+          <div class="acc-head-row"><span class="g-icon sm"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span><div class="promo-title" style="margin-bottom:0;">Наборы на жидкости (до 31 декабря)</div></div>
+          <div class="acc-sub">2 шт. или 3 шт. одной линейки — ниже цена за банку</div>
+        </div>
+        <span class="acc-toggle"><span class="acc-label-closed">Подробнее</span><span class="acc-label-open">Скрыть</span><span class="acc-arrow">▾</span></span>
+      </summary>
+      <div class="accordion-body">
+        Бери несколько жидкостей одной линейки в одном заказе — цена за каждую банку снижается автоматически в корзине:<br><br>
+        • <b>Catswill / Hotspot</b> — 2 шт. за 28 BYN, 3 шт. за 39 BYN.<br>
+        • <b>Podonki &amp; Анархия</b> — 2 шт. за 30 BYN, 3 шт. за 42 BYN.<br>
+        • <b>HQD liquid</b> — 2 шт. за 34 BYN, 3 шт. за 48 BYN.<br>
+        • При 4 и более банках расчёт идёт наборами по 3 шт. + остаток.
+        <div class="non-stack-note">Эта акция не суммируется с другими акциями; все остальные акции между собой суммируются.</div>
+      </div>
+    </details>
+
     <div class="promo-card featured grad-border">
       <div class="promo-badge fire badge-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Розыгрыш на 70 подписчиков</div>
       <div class="promo-slogan">Покупай — Выигрывай</div>
@@ -850,6 +896,13 @@
     const NEIGHBOR_DISCOUNT_PER_PERSON = 2;
     const MIN_LIQUID_PRICE = 2;
 
+    const NY_PROMO_DEADLINE = new Date(new Date().getFullYear(), 11, 31, 23, 59, 59, 999);
+    const NY_TIER_BUNDLES = {
+      catswill_hotspot: { label: "Catswill / Hotspot", unit: 15, tier2: 28, tier3: 39 },
+      podonki_anarchy: { label: "Podonki & Анархия", unit: 16, tier2: 30, tier3: 42 },
+      hqd_liquid: { label: "HQD liquid", unit: 18, tier2: 34, tier3: 48 }
+    };
+
     const CAT_DOT_COLORS = {
       "Премиум": "#c084fc", "Классика": "#a78bfa", "Крепкие": "#d946ef",
       "Картриджи": "#818cf8", "Девайсы": "#7c3aed", "Услуги": "#e879f9"
@@ -897,6 +950,7 @@
 
     const isBronProduct = p => Boolean(p.bron);
     const isStipendPromoPeriod = () => { const d = new Date().getDate(); return d >= 1 && d <= 15; };
+    const isNewYearPromoActive = () => new Date() <= NY_PROMO_DEADLINE;
 
     const PRODUCTS = [
       { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 0 },
@@ -964,8 +1018,8 @@
       { id: 10, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 15, category: "Картриджи", img: IMG_XROS_CARTRIDGE, tag: "Картридж", name: "XROS 0.4Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
       { id: 16, category: "Картриджи", img: "https://i.postimg.cc/VN09V1Rn/IMG-9839.jpg", tag: "Картридж", name: "V.THRU 0.7Ω", flavor: "", price: 14, oldPrice: 15, stock: 0 },
-      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Сопротивление 0.6 Ом", price: 14, oldPrice: 15, stock: 6 },
-      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "Отдельная позиция • Сопротивление 0.6 Ом", price: 13, oldPrice: 15, stock: 1 },
+      { id: 132, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Картридж • 3ml", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "", price: 14, oldPrice: 15, stock: 6 },
+      { id: 133, category: "Картриджи", bron: true, img: IMG_XROS_CARTRIDGE, tag: "Спеццена", name: "Vaporesso XROS Mesh 0.6Ω", flavor: "", price: 13, oldPrice: 15, stock: 1 },
 
       { id: 11, category: "Девайсы", img: "https://i.postimg.cc/4y2Tyzhh/IMG-9831.jpg", tag: "POD-системы", name: "Aspire Dabbler Nice POD", flavor: "", price: 10, oldPrice: 15, stock: 0 },
       { id: 134, category: "Девайсы", bron: true, img: "", tag: "POD-системы", name: "Vaporesso XROS 6 Mini Pod", flavor: "Чёрный (Black) • Стартовый комплект", price: 60, oldPrice: null, stock: 1 },
@@ -1001,6 +1055,32 @@
 
     function getStrengthMg(p) { const m = String(p.tag || "").match(/(\d+)\s*mg/i); return m ? Number(m[1]) : null; }
     function getStrengthDotClass(mg) { if (mg === null) return ""; if (mg <= 20) return "dot-light"; if (mg >= 70) return "dot-hard"; return "dot-mid"; }
+    function formatTagWithoutMg(tag) {
+      return String(tag || "")
+        .replace(/\s*•\s*\d+\s*mg\b/gi, "")
+        .replace(/\b\d+\s*mg\b/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
+    function getNyBundleGroup(p) {
+      if (!p || !LIQUID_CATEGORIES.has(p.category)) return null;
+      const nameLower = String(p.name || "").toLowerCase();
+      if (nameLower.includes("catswill") || nameLower.includes("hotspot")) return "catswill_hotspot";
+      if (nameLower.includes("podonki") || nameLower.includes("анархия")) return "podonki_anarchy";
+      if (nameLower.includes("hqd")) return "hqd_liquid";
+      return null;
+    }
+
+    function calcTierBundleTotal(qty, cfg) {
+      if (qty <= 0) return 0;
+      const groupsOf3 = Math.floor(qty / 3);
+      const rem = qty % 3;
+      let total = groupsOf3 * cfg.tier3;
+      if (rem === 2) total += cfg.tier2;
+      else if (rem === 1) total += cfg.unit;
+      return total;
+    }
 
     function parseFlavorAndBadge(flavor) {
       const raw = String(flavor || "");
@@ -1198,6 +1278,7 @@
       const filtered = PRODUCTS.filter(p => p.category === currentCategory && (p.stock === null || p.stock > 0));
       const useDouble = currentCategory === "Картриджи" || filtered.length > 4;
       el.classList.toggle("grid--double", useDouble && filtered.length > 0);
+      el.classList.toggle("grid--cartridges", currentCategory === "Картриджи");
       el.classList.toggle("grid--services", currentCategory === "Услуги");
 
       if (filtered.length === 0) { const empty = document.createElement("div"); empty.className = "empty-category"; empty.textContent = "В этой категории пока нет товаров в наличии"; el.appendChild(empty); updateBadge(); return; }
@@ -1207,6 +1288,7 @@
         const discountPct = hasSale ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
         const isMultiStock = p.stock !== null && p.stock > 1;
         const mg = getStrengthMg(p), dotCls = getStrengthDotClass(mg);
+        const cleanTag = formatTagWithoutMg(p.tag);
         const { cleanFlavor, badge } = parseFlavorAndBadge(p.flavor);
 
         let stockNoteText = "";
@@ -1227,7 +1309,7 @@
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(p.tag)}</span>${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
+            <div class="tag-row"><span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(cleanTag || p.category)}</span>${mg !== null ? `<span class="mg-pill">${mg} mg</span>` : ""}${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
             <div class="name">${escapeHtml(p.name)}</div>
             ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
@@ -1267,6 +1349,7 @@
       const items = [];
       let totalCount = 0, baseTotal = 0, regularEligibleCount = 0, bronCount = 0;
       let hasCartridge = false, hasPremium = false, hasClassicOrStrong = false, liquidsBaseSum = 0, liquidsCount = 0;
+      const nyGroupCounts = {};
 
       cart.forEach((qty, id) => {
         const p = PRODUCTS.find(x => x.id === id);
@@ -1279,13 +1362,30 @@
           if (p.category === "Премиум") hasPremium = true;
           if (p.category === "Классика" || p.category === "Крепкие") hasClassicOrStrong = true;
           if (LIQUID_CATEGORIES.has(p.category)) { liquidsBaseSum += p.price * qty; liquidsCount += qty; }
+          const nyGroup = getNyBundleGroup(p);
+          if (nyGroup) nyGroupCounts[nyGroup] = (nyGroupCounts[nyGroup] || 0) + qty;
         }
       });
 
       const { onlyBron, onlyFreeService } = getCartFlags();
-      let comboDiscount = hasCartridge ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
-      let neighborDiscount = (neighborCount > 0 && liquidsCount > 0) ? Math.min(neighborCount * NEIGHBOR_DISCOUNT_PER_PERSON, Math.max(0, liquidsBaseSum - liquidsCount * MIN_LIQUID_PRICE)) : 0;
-      const promoApplied = !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0;
+      let nyBundleDiscount = 0;
+      if (!onlyFreeService && isNewYearPromoActive()) {
+        Object.entries(nyGroupCounts).forEach(([groupKey, qty]) => {
+          const cfg = NY_TIER_BUNDLES[groupKey];
+          if (!cfg || qty < 2) return;
+          const regularGroupSum = qty * cfg.unit;
+          const promoGroupSum = calcTierBundleTotal(qty, cfg);
+          const diff = Math.max(0, regularGroupSum - promoGroupSum);
+          if (diff > 0) nyBundleDiscount += diff;
+        });
+      }
+
+      const nyExclusiveActive = nyBundleDiscount > 0;
+      let comboDiscount = (!nyExclusiveActive && hasCartridge) ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
+      let neighborDiscount = (!nyExclusiveActive && neighborCount > 0 && liquidsCount > 0)
+        ? Math.min(neighborCount * NEIGHBOR_DISCOUNT_PER_PERSON, Math.max(0, liquidsBaseSum - liquidsCount * MIN_LIQUID_PRICE))
+        : 0;
+      const promoApplied = !nyExclusiveActive && !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0;
       const promoDiscount = promoApplied ? PROMO_DISCOUNT_AMOUNT : 0;
 
       let fee = 0;
@@ -1300,10 +1400,10 @@
         ? (onlyBron ? "Доставка (когда будет в наличии)" : "Доставка (обговаривается с менеджером)")
         : (onlyBron ? "Самовывоз (когда будет в наличии)" : "Самовывоз (забрать самому)");
 
-      const total = onlyFreeService ? 0 : Math.max(0, +(baseTotal - comboDiscount - neighborDiscount - promoDiscount + fee).toFixed(2));
+      const total = onlyFreeService ? 0 : Math.max(0, +(baseTotal - nyBundleDiscount - comboDiscount - neighborDiscount - promoDiscount + fee).toFixed(2));
       const comment = onlyFreeService ? "Без комментария" : (document.getElementById("comment").value.trim() || "Без комментария");
 
-      return { items, totalCount, total, baseTotal: +baseTotal.toFixed(2), comboDiscount, neighborCount, neighborDiscount: +neighborDiscount.toFixed(2), promoCode: promoApplied ? appliedPromo : "", promoDiscount, fee, delivery: deliveryLabel, payment: onlyFreeService ? "Бесплатно (услуга)" : paymentMethod, comment };
+      return { items, totalCount, total, baseTotal: +baseTotal.toFixed(2), nyBundleDiscount: +nyBundleDiscount.toFixed(2), comboDiscount, neighborCount, neighborDiscount: +neighborDiscount.toFixed(2), promoCode: promoApplied ? appliedPromo : "", promoDiscount, fee, delivery: deliveryLabel, payment: onlyFreeService ? "Бесплатно (услуга)" : paymentMethod, comment };
     }
 
     function selectPayment(code, label, btn) { haptic(); paymentCode = code; paymentMethod = label; document.querySelectorAll(".pay-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active"); renderCartSummary(); }
@@ -1312,11 +1412,12 @@
       if (cart.size === 0) return;
       const { onlyFreeService } = getCartFlags();
       if (onlyFreeService) { document.getElementById("confirm-btn").textContent = "Оформить заказ"; return; }
-      const { totalCount, baseTotal, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
+      const { totalCount, baseTotal, nyBundleDiscount, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
       document.getElementById("cart-summary").innerHTML = `
         <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #c4b5fd;"></span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
         <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #a855f7;"></span>Сумма товаров</span><span>${formatPrice(baseTotal)} BYN</span></div>
         ${deliveryCode === "delivery" ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #d8b4fe;"></span>Доставка</span><span>Бесплатно</span></div>` : ""}
+        ${nyBundleDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f59e0b;"></span>Новогодняя акция (не суммируется)</span><span>−${formatPrice(nyBundleDiscount)} BYN</span></div>` : ""}
         ${comboDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #e879f9;"></span>Комплект</span><span>−${formatPrice(comboDiscount)} BYN</span></div>` : ""}
         ${neighborDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #d946ef;"></span>Соседи</span><span>−${formatPrice(neighborDiscount)} BYN</span></div>` : ""}
         ${promoDiscount > 0 ? `<div class="summary-row discount"><span class="summary-label-mark"><span class="opt-mark xs square" style="--mark-color: #c026d3;"></span>Промокод</span><span>−${formatPrice(promoDiscount)} BYN</span></div>` : ""}
@@ -1368,6 +1469,7 @@
       }).join("\n");
 
       const discounts = [];
+      if (order.nyBundleDiscount > 0) discounts.push(`🎄 Новогодняя акция: −${formatPrice(order.nyBundleDiscount)} BYN`);
       if (order.comboDiscount > 0) discounts.push(`🎁 Комплект: −${formatPrice(order.comboDiscount)} BYN`);
       if (order.neighborDiscount > 0) discounts.push(`👥 Соседи: −${formatPrice(order.neighborDiscount)} BYN`);
       if (order.promoDiscount > 0) discounts.push(`🏷️ Промокод (${escapeHtml(order.promoCode)}): −${formatPrice(order.promoDiscount)} BYN`);
