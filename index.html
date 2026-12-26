@@ -146,32 +146,25 @@
       box-shadow: 0 0 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
 
+    /* Единственная красная плашка над вкусами под каталогом */
     .liquid-discount-banner {
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
+      justify-content: center;
       margin-bottom: 12px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(139, 92, 246, 0.16));
-      border: 1px solid rgba(251, 113, 133, 0.42);
-      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.14);
-      font-size: 12px;
-      line-height: 1.35;
-      color: #ffe4e6;
     }
     .liquid-discount-banner.show { display: flex; }
-    .liquid-discount-banner b { color: #fff; font-weight: 800; }
     .liquid-discount-chip {
-      flex-shrink: 0;
-      padding: 3px 8px;
-      border-radius: 8px;
-      font-size: 11px;
+      width: 100%;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
       font-weight: 900;
-      color: #fecdd3;
-      background: rgba(244, 63, 94, 0.28);
-      border: 1px solid rgba(251, 113, 133, 0.55);
+      letter-spacing: 0.25px;
+      color: #ffe4e6;
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(190, 18, 60, 0.26));
+      border: 1px solid rgba(251, 113, 133, 0.65);
+      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       white-space: nowrap;
     }
 
@@ -194,7 +187,7 @@
     }
     .card {
       position: relative; min-width: 0; background: var(--surface); backdrop-filter: blur(34px) saturate(215%); -webkit-backdrop-filter: blur(34px) saturate(215%);
-      border-radius: 18px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 13px;
+      border-radius: 18px; padding: 14px; display: flex; justify-content: space-between; align-items: stretch; gap: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 0 16px rgba(139, 92, 246, 0.10), inset 0 1px 0 rgba(245, 208, 254, 0.24), inset 1px 0 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.15s ease, box-shadow 0.22s ease, background 0.22s ease; animation: cardIn 0.28s ease both; overflow: hidden;
     }
@@ -213,11 +206,11 @@
     .card.in-cart::before { opacity: 1; background: linear-gradient(135deg, rgba(74, 222, 128, 0.65), rgba(168, 85, 247, 0.5)); }
 
     .media-box {
-      position: relative; width: 84px; height: 84px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      position: relative; width: 84px; height: 84px; border-radius: 14px; flex-shrink: 0; align-self: center; display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle at 50% 55%, var(--flavor-glow, rgba(139, 92, 246, 0.38)) 0%, rgba(13, 10, 24, 0.96) 76%);
       border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35), 0 0 14px var(--flavor-glow-soft, rgba(139, 92, 246, 0.16)); overflow: hidden;
     }
-    .grid.grid--double .media-box { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .grid.grid--double .media-box { width: 100%; height: auto; aspect-ratio: 1 / 1; align-self: stretch; }
     .media-box.cart { width: 48px; height: 48px; border-radius: 11px; }
     .product-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; mix-blend-mode: normal; filter: contrast(1.04) saturate(1.08); }
     .media-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #ddd6fe; text-align: center; padding: 4px; }
@@ -228,59 +221,109 @@
     .media-box.cart .placeholder-dot { width: 12px; height: 12px; }
     .media-placeholder span { font-size: 8.5px; font-weight: 700; color: #c4b5fd; letter-spacing: 0.2px; line-height: 1.05; }
 
-    .info { flex: 1; min-width: 0; }
-    .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 5px; }
+    .info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; }
+    .tag-row {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+      min-width: 0;
+    }
     .tag {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #ddd6fe;
-      background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1;
+      background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1; white-space: nowrap; flex-shrink: 0;
     }
     .mg-pill {
-      display: inline-flex; align-items: center; font-size: 9.8px; font-weight: 800; letter-spacing: 0.25px;
+      display: inline-flex; align-items: center; justify-content: center; flex: 1; min-width: 0;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap;
       color: #f5d0fe; background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(232, 121, 249, 0.72); border-radius: 6px; padding: 2px 6px; line-height: 1.05;
-      box-shadow: 0 0 8px rgba(217, 70, 239, 0.36), inset 0 0 6px rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(232, 121, 249, 0.72); border-radius: 7px; padding: 3px 8px; line-height: 1.1;
+      box-shadow: 0 0 8px rgba(217, 70, 239, 0.32), inset 0 0 6px rgba(168, 85, 247, 0.22);
     }
     .new-badge {
       display: inline-flex; align-items: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.45px; text-transform: uppercase; color: #fff;
-      background: linear-gradient(135deg, #ec4899, #8b5cf6); padding: 2.5px 6px; border-radius: 6px; box-shadow: 0 0 10px rgba(236, 72, 153, 0.48);
+      background: linear-gradient(135deg, #ec4899, #8b5cf6); padding: 2.5px 6px; border-radius: 6px; box-shadow: 0 0 10px rgba(236, 72, 153, 0.48); white-space: nowrap; flex-shrink: 0;
     }
 
-    .name { font-weight: 700; font-style: italic; font-size: 11.2px; line-height: 1.22; color: rgba(216, 180, 254, 0.72); margin-bottom: 2px; }
+    .name {
+      font-weight: 700;
+      font-style: italic;
+      font-size: 12px;
+      line-height: 1.25;
+      color: rgba(216, 180, 254, 0.82);
+      margin-bottom: 3px;
+      word-break: break-word;
+    }
     .flavor {
-      font-size: 14.2px; font-weight: 800; line-height: 1.24;
+      font-size: 14px; font-weight: 800; line-height: 1.24;
       background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
       background-size: 180% 180%; animation: flavorShift 7s ease-in-out infinite alternate;
       -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.25));
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
-    .grid.grid--double .flavor { font-size: 12.6px; line-height: 1.22; }
+    .grid.grid--double .flavor { font-size: 12.4px; line-height: 1.22; }
     @keyframes flavorShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
     .grid.grid--services .card .info { flex: 1 1 auto; min-width: 0; }
     .grid.grid--services .card .name, .grid.grid--services .card .flavor { display: block; -webkit-line-clamp: unset; overflow: visible; word-break: break-word; }
-    .grid.grid--services .card .right-side-row { flex-direction: column; align-items: flex-end; gap: 6px; width: auto; }
+    .grid.grid--services .card .right-side { justify-content: center; align-items: flex-end; }
 
-    .right-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
-    .right-side-row { display: flex; align-items: center; justify-content: flex-end; gap: 7px; width: 100%; }
-    .grid.grid--double .right-side { align-items: stretch; gap: 5px; }
-    .grid.grid--double .right-side-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 6px; }
-    .grid.grid--double .price-box { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
-    .grid.grid--double .price { font-size: 13.5px; }
-    .grid.grid--double .old-price { font-size: 10px; }
-    .grid.grid--double .discount-pill { font-size: 9px; padding: 1.5px 4.5px; }
-    .price-box { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; gap: 2px; }
-    .price-inline { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
-    .old-price { font-size: 11px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
-    .discount-pill {
-      font-size: 9.5px; font-weight: 900; color: #fecdd3; background: rgba(244, 63, 94, 0.24);
-      border: 1px solid rgba(244, 63, 94, 0.55); padding: 1.5px 5px; border-radius: 5px; box-shadow: 0 0 8px rgba(244, 63, 94, 0.28); white-space: nowrap;
+    .right-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+      min-width: 108px;
     }
+    .grid.grid--double .right-side { align-items: stretch; gap: 6px; min-width: 0; }
+    .price-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.15;
+      gap: 2px;
+    }
+    .grid.grid--double .price-box {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .old-price { font-size: 11px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
     .price { font-weight: 800; font-size: 16px; white-space: nowrap; color: var(--text); }
     .price.sale { color: #fb7185; text-shadow: 0 0 12px rgba(244, 63, 94, 0.36); }
     .price.free { color: var(--green); font-size: 13.5px; text-shadow: 0 0 12px rgba(74, 222, 128, 0.34); }
+    .grid.grid--double .price { font-size: 14.5px; }
+    .grid.grid--double .old-price { font-size: 10.5px; }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      width: 100%;
+    }
+    .discount-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      font-size: 10px;
+      font-weight: 900;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.24);
+      border: 1px solid rgba(244, 63, 94, 0.58);
+      padding: 2.5px 6px;
+      border-radius: 7px;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.26);
+      white-space: nowrap;
+    }
 
     .add-btn {
-      position: relative; overflow: hidden; padding: 8px 11px; min-width: 96px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 8px 11px; min-width: 106px; height: 34px; display: inline-flex; align-items: center; justify-content: center;
       border-radius: 11px; border: 1px solid rgba(216, 180, 254, 0.26);
       background: linear-gradient(125deg, #6d28d9, #7c3aed, #9333ea, #7c3aed, #6d28d9); background-size: 220% 220%; animation: buyGradient 6.5s ease infinite;
       color: #f5f3ff; font-size: 12.2px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -616,7 +659,6 @@
     </div>
 
     <div class="liquid-discount-banner show" id="liquid-discount-banner">
-      <span>На все жидкости уже действует новогодняя скидка — цены снижены.</span>
       <span class="liquid-discount-chip">−2 BYN на все жижи</span>
     </div>
 
@@ -1335,6 +1377,7 @@
       filtered.forEach((p, idx) => {
         const qty = cart.get(p.id) || 0, isAdded = qty > 0, isFree = p.price === 0, hasSale = !isFree && p.oldPrice && p.oldPrice > p.price;
         const discountByn = hasSale ? Math.round(p.oldPrice - p.price) : 0;
+        const showLiquidDropPill = LIQUID_CATEGORIES.has(p.category) && !isFree;
         const isMultiStock = p.stock !== null && p.stock > 1;
         const mg = getStrengthMg(p), dotCls = getStrengthDotClass(mg);
         const cleanTag = formatTagWithoutMg(p.tag);
@@ -1346,15 +1389,15 @@
           stockNoteText = remaining === 1 ? "Осталась 1 шт." : (remaining <= 0 ? `Выбрано макс. (${p.stock} шт.)` : `Осталось ${remaining} шт.`);
         }
 
-        const actionHtml = !isAdded
+        const actionControlHtml = !isAdded
           ? `<button class="add-btn" onclick="changeQty(${p.id}, 1)">+ Купить</button>`
           : (isMultiStock
             ? `<div class="qty-stepper"><button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button><span class="qty-val">${qty}</span><button class="qty-btn" onclick="changeQty(${p.id}, 1)" ${qty >= p.stock ? "disabled" : ""}>+</button></div>`
             : `<button class="add-btn added" onclick="removeItem(${p.id})">✓ В корзине</button>`);
 
-        const priceHtml = hasSale
-          ? `<div class="price-inline"><span class="old-price">${formatPrice(p.oldPrice)} BYN</span>${discountByn > 0 ? `<span class="discount-pill">−${discountByn} BYN</span>` : ""}<span class="price sale">${formatPrice(p.price)} BYN</span></div>`
-          : `<span class="price ${isFree ? "free" : ""}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>`;
+        const dropPillHtml = showLiquidDropPill
+          ? `<span class="discount-pill">−${LIQUID_PRICE_DROP} BYN</span>`
+          : (hasSale && discountByn > 0 ? `<span class="discount-pill">−${discountByn} BYN</span>` : "");
 
         const card = document.createElement("div");
         card.className = "card grad-border" + (hasSale ? " on-sale" : "") + (isAdded ? " in-cart" : "");
@@ -1362,14 +1405,22 @@
         card.innerHTML = `
           ${getProductMediaHtml(p, false)}
           <div class="info">
-            <div class="tag-row"><span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(cleanTag || p.category)}</span>${mg !== null ? `<span class="mg-pill">${mg} mg</span>` : ""}${badge ? `<span class="new-badge">${badge}</span>` : ""}</div>
+            <div class="tag-row">
+              <span class="tag">${dotCls ? `<span class="strength-dot ${dotCls}"></span>` : ""}${escapeHtml(cleanTag || p.category)}</span>
+              ${mg !== null ? `<span class="mg-pill">${mg} mg</span>` : ""}
+              ${badge ? `<span class="new-badge">${badge}</span>` : ""}
+            </div>
             <div class="name">${escapeHtml(p.name)}</div>
             ${cleanFlavor ? `<div class="flavor">${escapeHtml(cleanFlavor)}</div>` : ""}
           </div>
           <div class="right-side">
-            <div class="right-side-row">
-              <div class="price-box">${priceHtml}</div>
-              ${actionHtml}
+            <div class="price-box">
+              ${hasSale ? `<span class="old-price">${formatPrice(p.oldPrice)} BYN</span>` : ""}
+              <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
+            </div>
+            <div class="action-stack">
+              ${dropPillHtml}
+              ${actionControlHtml}
             </div>
             ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
           </div>
