@@ -128,7 +128,7 @@
     .categories-frame {
       padding: 6px; border-radius: 16px;
       background: linear-gradient(135deg, rgba(196, 181, 253, 0.28), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.22));
-      border: 1px solid rgba(196, 181, 253, 0.24); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 16px var(--neon-glow); margin-bottom: 12px;
+      border: 1px solid rgba(196, 181, 253, 0.24); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), 0 0 16px var(--neon-glow); margin-bottom: 10px;
     }
     .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; min-width: 0; }
     .cat-btn {
@@ -144,6 +144,35 @@
     .cat-btn.active {
       background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); border-color: rgba(216, 180, 254, 0.34); color: #f5f3ff;
       box-shadow: 0 0 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .liquid-discount-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px solid rgba(251, 113, 133, 0.42);
+      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.14);
+      font-size: 12px;
+      line-height: 1.35;
+      color: #ffe4e6;
+    }
+    .liquid-discount-banner.show { display: flex; }
+    .liquid-discount-banner b { color: #fff; font-weight: 800; }
+    .liquid-discount-chip {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #fecdd3;
+      background: rgba(244, 63, 94, 0.28);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      white-space: nowrap;
     }
 
     .strength-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -235,14 +264,16 @@
     .right-side-row { display: flex; align-items: center; justify-content: flex-end; gap: 7px; width: 100%; }
     .grid.grid--double .right-side { align-items: stretch; gap: 5px; }
     .grid.grid--double .right-side-row { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 6px; }
-    .grid.grid--double .price-box { display: flex; flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 6px; flex-wrap: wrap; }
-    .grid.grid--double .price { font-size: 15px; }
+    .grid.grid--double .price-box { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: nowrap; }
+    .grid.grid--double .price { font-size: 13.5px; }
+    .grid.grid--double .old-price { font-size: 10px; }
+    .grid.grid--double .discount-pill { font-size: 9px; padding: 1.5px 4.5px; }
     .price-box { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; gap: 2px; }
-    .price-top { display: flex; align-items: center; gap: 4px; }
-    .old-price { font-size: 11px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+    .price-inline { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
+    .old-price { font-size: 11px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
     .discount-pill {
       font-size: 9.5px; font-weight: 900; color: #fecdd3; background: rgba(244, 63, 94, 0.24);
-      border: 1px solid rgba(244, 63, 94, 0.55); padding: 1.5px 5px; border-radius: 5px; box-shadow: 0 0 8px rgba(244, 63, 94, 0.28);
+      border: 1px solid rgba(244, 63, 94, 0.55); padding: 1.5px 5px; border-radius: 5px; box-shadow: 0 0 8px rgba(244, 63, 94, 0.28); white-space: nowrap;
     }
     .price { font-weight: 800; font-size: 16px; white-space: nowrap; color: var(--text); }
     .price.sale { color: #fb7185; text-shadow: 0 0 12px rgba(244, 63, 94, 0.36); }
@@ -584,6 +615,11 @@
       <div class="categories" id="categories"></div>
     </div>
 
+    <div class="liquid-discount-banner show" id="liquid-discount-banner">
+      <span>На все жидкости уже действует новогодняя скидка — цены снижены.</span>
+      <span class="liquid-discount-chip">−2 BYN на все жижи</span>
+    </div>
+
     <div class="grid" id="catalog"></div>
   </div>
 
@@ -591,16 +627,16 @@
   <div id="tab-promos" class="tab-content">
     <div class="promo-card featured grad-border">
       <div class="promo-badge fire badge-with-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Новогодняя акция • до 31 декабря</div>
-      <div class="promo-slogan">Выгодные наборы на жидкости</div>
+      <div class="promo-slogan">−2 BYN на все жидкости + наборы</div>
       <div class="promo-desc">
-        Скидка считается <b>автоматически в корзине</b> при выборе нескольких банок одной линейки (1 шт. — обычная цена).
+        На все жидкости уже действует скидка <b>−2 BYN</b> в каталоге. Также при покупке нескольких банок одной линейки в корзине автоматически действует акция на наборы (1 шт. — цена каталога).
       </div>
       <ul class="promo-list">
         <li class="g-row"><span class="g-icon gold"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>Catswill / Hotspot (15 BYN)</b> — 2 шт. за 28 BYN (по 14), 3 шт. за 39 BYN (по 13)</span></li>
         <li class="g-row"><span class="g-icon silver"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>Podonki &amp; Анархия (16 BYN)</b> — 2 шт. за 30 BYN (по 15), 3 шт. за 42 BYN (по 14)</span></li>
         <li class="g-row"><span class="g-icon bronze"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/></svg></span><span><b>HQD liquid (18 BYN)</b> — 2 шт. за 34 BYN (по 17), 3 шт. за 48 BYN (по 16)</span></li>
       </ul>
-      <div class="non-stack-note">Не суммируется с другими акциями; остальные акции между собой суммируются.</div>
+      <div class="non-stack-note">Акция на наборы (2 шт. / 3 шт.) не суммируется с другими акциями; остальные акции между собой также не суммируются (применяется одна наибольшая).</div>
     </div>
 
     <details class="accordion-card grad-border">
@@ -618,7 +654,7 @@
         • <b>Podonki &amp; Анархия</b> — 2 шт. за 30 BYN, 3 шт. за 42 BYN.<br>
         • <b>HQD liquid</b> — 2 шт. за 34 BYN, 3 шт. за 48 BYN.<br>
         • При 4 и более банках расчёт идёт наборами по 3 шт. + остаток.
-        <div class="non-stack-note">Эта акция не суммируется с другими акциями; все остальные акции между собой суммируются.</div>
+        <div class="non-stack-note">Эта акция не суммируется с другими акциями; остальные акции между собой тоже не суммируются.</div>
       </div>
     </details>
 
@@ -667,7 +703,7 @@
           <div class="combo-line">• <b>Премиум + картридж</b> — скидка <b>−2 BYN</b></div>
           <div class="combo-line">• <b>Классика / Крепкие + картридж</b> — <b>−1 BYN</b></div>
         </div>
-        <div class="ps-note">Никаких промокодов вводить не нужно — сумма пересчитается сама.</div>
+        <div class="ps-note">Не суммируется с другими акциями (применяется одна наибольшая скидка).</div>
       </div>
     </details>
 
@@ -685,7 +721,7 @@
         1. Друг подписывается на наш Telegram-канал.<br>
         2. Делает свой первый заказ и указывает тебя в комментарии.<br>
         3. Ты получаешь <b>−2 BYN</b> за каждого приглашённого.
-        <div class="ps-note">Скидка действует только на жидкости; итоговая цена жидкости не может быть ниже 2 BYN.</div>
+        <div class="ps-note">Скидка действует только на жидкости и не суммируется с другими акциями.</div>
       </div>
     </details>
 
@@ -700,7 +736,7 @@
       </summary>
       <div class="accordion-body">
         Есть промокод от наших партнёров или менеджера? Вводи его в поле промокода в корзине и жми <b>«Применить»</b> — скидка <b>−1 BYN</b> сразу вычтется из итога.
-        <div class="ps-note">Менеджер проверяет право на промокод при подтверждении заказа.</div>
+        <div class="ps-note">Не суммируется с другими акциями; право на промокод проверяет менеджер.</div>
       </div>
     </details>
   </div>
@@ -889,6 +925,7 @@
     };
 
     const LIQUID_CATEGORIES = new Set(["Премиум", "Классика", "Крепкие"]);
+    const LIQUID_PRICE_DROP = 2;
     const NO_FEE_CATEGORIES = new Set(["Девайсы", "Услуги"]);
     const NO_STOCK_NOTE_CATEGORIES = new Set(["Услуги"]);
     const VALID_PROMOS = new Set(["круглобуф", "Круглобуф"]);
@@ -952,7 +989,7 @@
     const isStipendPromoPeriod = () => { const d = new Date().getDate(); return d >= 1 && d <= 15; };
     const isNewYearPromoActive = () => new Date() <= NY_PROMO_DEADLINE;
 
-    const PRODUCTS = [
+    const RAW_PRODUCTS = [
       { id: 1, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Виноград яблочный сок", price: 17, oldPrice: 20, stock: 0 },
       { id: 2, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Вишня роза мята", price: 17, oldPrice: 20, stock: 0 },
       { id: 3, category: "Премиум", img: "https://i.postimg.cc/fbFF3r6H/IMG-9771.jpg", tag: "Премиум • 50 mg", name: "ELFLIQ", flavor: "Яблоко киви клубника", price: 17, oldPrice: 20, stock: 0 },
@@ -1030,6 +1067,13 @@
       { id: 14, category: "Услуги", img: "https://i.postimg.cc/3NfHNgDv/IMG-9833.jpg", tag: "Услуги", name: "Взять сигаретку", flavor: "Наличие уточнять в ЛС", price: 0, oldPrice: null, stock: null }
     ];
 
+    const PRODUCTS = RAW_PRODUCTS.map(p => {
+      if (!LIQUID_CATEGORIES.has(p.category) || p.price <= 0) return { ...p };
+      const baseOldPrice = (p.oldPrice && p.oldPrice > p.price) ? p.oldPrice : p.price;
+      const newPrice = Math.max(MIN_LIQUID_PRICE, p.price - LIQUID_PRICE_DROP);
+      return { ...p, price: newPrice, oldPrice: baseOldPrice };
+    });
+
     let currentCategory = "Премиум";
     let activeTab = "catalog";
     let isCartOpen = false;
@@ -1091,7 +1135,12 @@
       return { cleanFlavor, badge };
     }
 
-    function applyCategoryTheme() { const cat = CATEGORIES.find(c => c.id === currentCategory); document.body.className = cat && cat.theme ? cat.theme : "theme-premium"; }
+    function applyCategoryTheme() {
+      const cat = CATEGORIES.find(c => c.id === currentCategory);
+      document.body.className = cat && cat.theme ? cat.theme : "theme-premium";
+      const banner = document.getElementById("liquid-discount-banner");
+      if (banner) banner.classList.toggle("show", LIQUID_CATEGORIES.has(currentCategory));
+    }
 
     function applyStocksMap(stocksMap) {
       if (!stocksMap) return;
@@ -1285,7 +1334,7 @@
 
       filtered.forEach((p, idx) => {
         const qty = cart.get(p.id) || 0, isAdded = qty > 0, isFree = p.price === 0, hasSale = !isFree && p.oldPrice && p.oldPrice > p.price;
-        const discountPct = hasSale ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+        const discountByn = hasSale ? Math.round(p.oldPrice - p.price) : 0;
         const isMultiStock = p.stock !== null && p.stock > 1;
         const mg = getStrengthMg(p), dotCls = getStrengthDotClass(mg);
         const cleanTag = formatTagWithoutMg(p.tag);
@@ -1303,6 +1352,10 @@
             ? `<div class="qty-stepper"><button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button><span class="qty-val">${qty}</span><button class="qty-btn" onclick="changeQty(${p.id}, 1)" ${qty >= p.stock ? "disabled" : ""}>+</button></div>`
             : `<button class="add-btn added" onclick="removeItem(${p.id})">✓ В корзине</button>`);
 
+        const priceHtml = hasSale
+          ? `<div class="price-inline"><span class="old-price">${formatPrice(p.oldPrice)} BYN</span>${discountByn > 0 ? `<span class="discount-pill">−${discountByn} BYN</span>` : ""}<span class="price sale">${formatPrice(p.price)} BYN</span></div>`
+          : `<span class="price ${isFree ? "free" : ""}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>`;
+
         const card = document.createElement("div");
         card.className = "card grad-border" + (hasSale ? " on-sale" : "") + (isAdded ? " in-cart" : "");
         card.style.animationDelay = `${Math.min(idx * 30, 240)}ms`;
@@ -1315,10 +1368,7 @@
           </div>
           <div class="right-side">
             <div class="right-side-row">
-              <div class="price-box">
-                ${hasSale ? `<div class="price-top"><span class="old-price">${formatPrice(p.oldPrice)} BYN</span>${discountPct > 0 ? `<span class="discount-pill">−${discountPct}%</span>` : ""}</div>` : ""}
-                <span class="price ${isFree ? "free" : (hasSale ? "sale" : "")}">${isFree ? "Бесплатно" : formatPrice(p.price) + " BYN"}</span>
-              </div>
+              <div class="price-box">${priceHtml}</div>
               ${actionHtml}
             </div>
             ${stockNoteText ? `<span class="stock-note">${stockNoteText}</span>` : ""}
@@ -1381,12 +1431,22 @@
       }
 
       const nyExclusiveActive = nyBundleDiscount > 0;
-      let comboDiscount = (!nyExclusiveActive && hasCartridge) ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
-      let neighborDiscount = (!nyExclusiveActive && neighborCount > 0 && liquidsCount > 0)
+      const rawComboDiscount = (!nyExclusiveActive && hasCartridge) ? (hasPremium ? 2 : (hasClassicOrStrong ? 1 : 0)) : 0;
+      const rawNeighborDiscount = (!nyExclusiveActive && neighborCount > 0 && liquidsCount > 0)
         ? Math.min(neighborCount * NEIGHBOR_DISCOUNT_PER_PERSON, Math.max(0, liquidsBaseSum - liquidsCount * MIN_LIQUID_PRICE))
         : 0;
-      const promoApplied = !nyExclusiveActive && !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0;
-      const promoDiscount = promoApplied ? PROMO_DISCOUNT_AMOUNT : 0;
+      const rawPromoDiscount = (!nyExclusiveActive && !onlyFreeService && Boolean(appliedPromo) && baseTotal > 0) ? PROMO_DISCOUNT_AMOUNT : 0;
+
+      let comboDiscount = 0, neighborDiscount = 0, promoDiscount = 0;
+      if (!nyExclusiveActive) {
+        const bestSingle = Math.max(rawComboDiscount, rawNeighborDiscount, rawPromoDiscount);
+        if (bestSingle > 0) {
+          if (rawNeighborDiscount === bestSingle) neighborDiscount = rawNeighborDiscount;
+          else if (rawComboDiscount === bestSingle) comboDiscount = rawComboDiscount;
+          else promoDiscount = rawPromoDiscount;
+        }
+      }
+      const promoApplied = promoDiscount > 0;
 
       let fee = 0;
       if (!onlyFreeService) {
