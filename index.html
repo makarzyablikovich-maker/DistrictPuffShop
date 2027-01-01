@@ -70,6 +70,86 @@
     @keyframes floatBlob2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-28px, 40px) scale(1.08); } }
     @keyframes floatBlob3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(24px, -30px) scale(1.1); } }
 
+    /* Новогодний слой: снег, гирлянда, шапки Санты */
+    #snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 140;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, rgba(224, 231, 255, 0.72));
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      will-change: transform, opacity;
+      animation: snowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translate3d(0, -16px, 0) scale(0.9); opacity: 0; }
+      12% { opacity: var(--op, 0.85); }
+      50% { transform: translate3d(var(--sway, 16px), 50vh, 0) scale(1); }
+      88% { opacity: var(--op, 0.75); }
+      100% { transform: translate3d(calc(var(--sway, 16px) * -0.4), 106vh, 0) scale(0.92); opacity: 0; }
+    }
+
+    .xmas-garland {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 8px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .xmas-bulb {
+      width: 7px;
+      height: 10px;
+      border-radius: 0 0 999px 999px;
+      margin-top: -1px;
+      background: var(--bulb, #fb7185);
+      box-shadow: 0 0 8px var(--bulb, #fb7185), 0 2px 4px rgba(0, 0, 0, 0.5);
+      animation: bulbBlink var(--bdur, 2.2s) ease-in-out var(--bdelay, 0s) infinite alternate;
+    }
+    @keyframes bulbBlink {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .santa-hat {
+      position: absolute;
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+    }
+    .santa-hat--brand {
+      width: 24px;
+      height: 20px;
+      top: -11px;
+      right: -14px;
+      transform: rotate(18deg);
+    }
+    .santa-hat--cat {
+      width: 20px;
+      height: 16px;
+      top: -8px;
+      right: -4px;
+      transform: rotate(16deg);
+    }
+    .santa-hat--confirm {
+      width: 28px;
+      height: 22px;
+      top: -10px;
+      left: 10px;
+      transform: rotate(-16deg);
+    }
+
     .grad-border { position: relative; border: 1px solid transparent; background-clip: padding-box; }
     .grad-border::before {
       content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
@@ -87,7 +167,7 @@
       content: ""; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 1px;
       background: linear-gradient(90deg, transparent, #7c3aed, #a855f7, #d946ef, transparent); opacity: 0.85;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .brand-wrap { position: relative; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .brand-dot {
       width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #a855f7, #ec4899);
       box-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 4px #fff; animation: dotPulse 2.4s ease-in-out infinite;
@@ -132,6 +212,7 @@
     }
     .categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; min-width: 0; }
     .cat-btn {
+      position: relative;
       display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; min-width: 0; padding: 9px 6px; border-radius: 12px;
       border: 1px solid rgba(139, 92, 246, 0.26); background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(30, 16, 56, 0.16));
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); backdrop-filter: blur(22px) saturate(175%); -webkit-backdrop-filter: blur(22px) saturate(175%);
@@ -146,26 +227,12 @@
       box-shadow: 0 0 12px rgba(124, 58, 237, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
 
-    /* Единственная красная плашка над вкусами под каталогом */
-    .liquid-discount-banner {
-      display: none;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
+    .liquid-discount-banner { display: none; justify-content: center; margin-bottom: 12px; }
     .liquid-discount-banner.show { display: flex; }
     .liquid-discount-chip {
-      width: 100%;
-      text-align: center;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 900;
-      letter-spacing: 0.25px;
-      color: #ffe4e6;
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(190, 18, 60, 0.26));
-      border: 1px solid rgba(251, 113, 133, 0.65);
-      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      white-space: nowrap;
+      width: 100%; text-align: center; padding: 8px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 900; letter-spacing: 0.25px;
+      color: #ffe4e6; background: linear-gradient(135deg, rgba(225, 29, 72, 0.34), rgba(190, 18, 60, 0.26));
+      border: 1px solid rgba(251, 113, 133, 0.65); box-shadow: 0 4px 18px rgba(244, 63, 94, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14); white-space: nowrap;
     }
 
     .strength-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
@@ -222,14 +289,7 @@
     .media-placeholder span { font-size: 8.5px; font-weight: 700; color: #c4b5fd; letter-spacing: 0.2px; line-height: 1.05; }
 
     .info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; }
-    .tag-row {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 6px;
-      min-width: 0;
-    }
+    .tag-row { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; margin-bottom: 6px; min-width: 0; }
     .tag {
       display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #ddd6fe;
       background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 3px 7px; border-radius: 7px; line-height: 1.1; white-space: nowrap; flex-shrink: 0;
@@ -246,15 +306,7 @@
       background: linear-gradient(135deg, #ec4899, #8b5cf6); padding: 2.5px 6px; border-radius: 6px; box-shadow: 0 0 10px rgba(236, 72, 153, 0.48); white-space: nowrap; flex-shrink: 0;
     }
 
-    .name {
-      font-weight: 700;
-      font-style: italic;
-      font-size: 12px;
-      line-height: 1.25;
-      color: rgba(216, 180, 254, 0.82);
-      margin-bottom: 3px;
-      word-break: break-word;
-    }
+    .name { font-weight: 700; font-style: italic; font-size: 12px; line-height: 1.25; color: rgba(216, 180, 254, 0.82); margin-bottom: 3px; word-break: break-word; }
     .flavor {
       font-size: 14px; font-weight: 800; line-height: 1.24;
       background: linear-gradient(105deg, #ffffff 0%, #f3e8ff 42%, #c084fc 78%, #e879f9 100%);
@@ -269,29 +321,10 @@
     .grid.grid--services .card .name, .grid.grid--services .card .flavor { display: block; -webkit-line-clamp: unset; overflow: visible; word-break: break-word; }
     .grid.grid--services .card .right-side { justify-content: center; align-items: flex-end; }
 
-    .right-side {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-      min-width: 108px;
-    }
+    .right-side { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; gap: 6px; flex-shrink: 0; min-width: 108px; }
     .grid.grid--double .right-side { align-items: stretch; gap: 6px; min-width: 0; }
-    .price-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      line-height: 1.15;
-      gap: 2px;
-    }
-    .grid.grid--double .price-box {
-      flex-direction: row;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 6px;
-    }
+    .price-box { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; gap: 2px; }
+    .grid.grid--double .price-box { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 6px; }
     .old-price { font-size: 11px; font-weight: 600; color: #7c7a90; text-decoration: line-through; text-decoration-thickness: 1.5px; white-space: nowrap; }
     .price { font-weight: 800; font-size: 16px; white-space: nowrap; color: var(--text); }
     .price.sale { color: #fb7185; text-shadow: 0 0 12px rgba(244, 63, 94, 0.36); }
@@ -299,27 +332,11 @@
     .grid.grid--double .price { font-size: 14.5px; }
     .grid.grid--double .old-price { font-size: 10.5px; }
 
-    .action-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 5px;
-      width: 100%;
-    }
+    .action-stack { display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 100%; }
     .discount-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      font-size: 10px;
-      font-weight: 900;
-      color: #fecdd3;
-      background: rgba(244, 63, 94, 0.24);
-      border: 1px solid rgba(244, 63, 94, 0.58);
-      padding: 2.5px 6px;
-      border-radius: 7px;
-      box-shadow: 0 0 8px rgba(244, 63, 94, 0.26);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; width: 100%; font-size: 10px; font-weight: 900;
+      color: #fecdd3; background: rgba(244, 63, 94, 0.24); border: 1px solid rgba(244, 63, 94, 0.58); padding: 2.5px 6px; border-radius: 7px;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.26); white-space: nowrap;
     }
 
     .add-btn {
@@ -488,7 +505,7 @@
     .summary-row.discount { color: var(--green); font-weight: 700; }
     .summary-row.total { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--card-border); margin-bottom: 0; }
     .confirm-btn {
-      position: relative; overflow: hidden; width: 100%; padding: 15px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.24);
+      position: relative; overflow: visible; width: 100%; padding: 15px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.24);
       background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 55%, #c026d3 100%); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
       box-shadow: 0 6px 22px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25); transition: transform 0.15s ease;
     }
@@ -618,6 +635,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      #snow-layer { display: none; }
     }
   </style>
 </head>
@@ -628,11 +646,28 @@
     <div class="ambient-blob blob-2"></div>
     <div class="ambient-blob blob-3"></div>
   </div>
+  <div id="snow-layer" aria-hidden="true"></div>
 
   <div class="header">
+    <div class="xmas-garland" aria-hidden="true">
+      <span class="xmas-bulb" style="--bulb:#fb7185;--bdur:1.9s;--bdelay:0s;"></span>
+      <span class="xmas-bulb" style="--bulb:#fde047;--bdur:2.4s;--bdelay:0.3s;"></span>
+      <span class="xmas-bulb" style="--bulb:#4ade80;--bdur:2.1s;--bdelay:0.6s;"></span>
+      <span class="xmas-bulb" style="--bulb:#38bdf8;--bdur:2.6s;--bdelay:0.2s;"></span>
+      <span class="xmas-bulb" style="--bulb:#e879f9;--bdur:2.0s;--bdelay:0.9s;"></span>
+      <span class="xmas-bulb" style="--bulb:#fb7185;--bdur:2.5s;--bdelay:0.4s;"></span>
+      <span class="xmas-bulb" style="--bulb:#fde047;--bdur:1.8s;--bdelay:0.7s;"></span>
+      <span class="xmas-bulb" style="--bulb:#4ade80;--bdur:2.3s;--bdelay:0.1s;"></span>
+    </div>
     <div class="brand-wrap">
       <div class="brand-dot"></div>
       <div class="brand">District<span>Puff</span></div>
+      <svg class="santa-hat santa-hat--brand" viewBox="0 0 36 30" aria-hidden="true">
+        <path d="M5 23C8 9 19 3 28 11L32 23H5Z" fill="#ef4444"/>
+        <path d="M12 23C14 14 21 9 28 11L30 23H12Z" fill="#dc2626" opacity="0.55"/>
+        <rect x="4" y="21" width="29" height="6.5" rx="3.25" fill="#f8fafc"/>
+        <circle cx="30" cy="11.5" r="4.2" fill="#ffffff"/>
+      </svg>
     </div>
     <div class="brand-tagline">Низкие цены • Акции • Скидки</div>
   </div>
@@ -935,7 +970,14 @@
         <div id="cart-summary"></div>
       </div>
 
-      <button class="confirm-btn" id="confirm-btn" onclick="submitOrder()">Оформить заказ</button>
+      <button class="confirm-btn" id="confirm-btn" onclick="submitOrder()">
+        <svg class="santa-hat santa-hat--confirm" viewBox="0 0 36 30" aria-hidden="true">
+          <path d="M5 23C8 9 19 3 28 11L32 23H5Z" fill="#ef4444"/>
+          <rect x="4" y="21" width="29" height="6.5" rx="3.25" fill="#f8fafc"/>
+          <circle cx="30" cy="11.5" r="4.2" fill="#ffffff"/>
+        </svg>
+        <span id="confirm-btn-label">Оформить заказ</span>
+      </button>
     </div>
   </aside>
 
@@ -1129,6 +1171,31 @@
     const escapeHtml = str => String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const formatPrice = val => Number.isInteger(val) ? String(val) : val.toFixed(2);
     const haptic = () => { try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred("light"); } catch (e) {} };
+
+    function setConfirmBtnText(text) {
+      const label = document.getElementById("confirm-btn-label");
+      if (label) label.textContent = text;
+    }
+
+    function initSnow() {
+      const layer = document.getElementById("snow-layer");
+      if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const count = 34;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        const size = (2.5 + (i % 4) * 1.35).toFixed(1);
+        const left = ((i * 37) % 100) + ((i % 3) * 0.6);
+        const dur = (7.5 + (i % 7) * 1.6).toFixed(1);
+        const delay = -((i * 1.15) % 12).toFixed(2);
+        const sway = (i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 5);
+        const op = (0.35 + (i % 5) * 0.13).toFixed(2);
+        flake.style.cssText = `width:${size}px;height:${size}px;left:${left}%;--dur:${dur}s;--delay:${delay}s;--sway:${sway}px;--op:${op};`;
+        frag.appendChild(flake);
+      }
+      layer.appendChild(frag);
+    }
 
     function getFlavorGlow(p) {
       const s = `${p.name} ${p.flavor}`.toLowerCase();
@@ -1355,8 +1422,10 @@
       CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         const isWide = cat.id === "Девайсы" || cat.id === "Услуги";
-        btn.className = "cat-btn" + (isWide ? " cat-btn--wide" : "") + (cat.id === currentCategory ? " active" : "");
-        btn.innerHTML = `${getCategoryDotHtml(cat.id)}<span>${cat.label}</span>`;
+        const isActive = cat.id === currentCategory;
+        btn.className = "cat-btn" + (isWide ? " cat-btn--wide" : "") + (isActive ? " active" : "");
+        const hatHtml = isActive ? `<svg class="santa-hat santa-hat--cat" viewBox="0 0 36 30" aria-hidden="true"><path d="M5 23C8 9 19 3 28 11L32 23H5Z" fill="#ef4444"/><rect x="4" y="21" width="29" height="6.5" rx="3.25" fill="#f8fafc"/><circle cx="30" cy="11.5" r="4.2" fill="#ffffff"/></svg>` : "";
+        btn.innerHTML = `${hatHtml}${getCategoryDotHtml(cat.id)}<span>${cat.label}</span>`;
         btn.onclick = () => { haptic(); currentCategory = cat.id; applyCategoryTheme(); renderCategories(); renderCatalog(); };
         el.appendChild(btn);
       });
@@ -1522,7 +1591,7 @@
     function renderCartSummary() {
       if (cart.size === 0) return;
       const { onlyFreeService } = getCartFlags();
-      if (onlyFreeService) { document.getElementById("confirm-btn").textContent = "Оформить заказ"; return; }
+      if (onlyFreeService) { setConfirmBtnText("Оформить заказ"); return; }
       const { totalCount, baseTotal, nyBundleDiscount, comboDiscount, neighborDiscount, promoDiscount, fee, total } = getOrderData();
       document.getElementById("cart-summary").innerHTML = `
         <div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #c4b5fd;"></span>Позиций в заказе</span><span>${totalCount} шт.</span></div>
@@ -1536,7 +1605,7 @@
         ${fee > 0 ? `<div class="summary-row"><span class="summary-label-mark"><span class="opt-mark xs circle" style="--mark-color: #8b5cf6;"></span>Комиссия</span><span>+${formatPrice(fee)} BYN</span></div>` : ""}
         <div class="summary-row total"><span class="summary-label-mark"><span class="opt-mark xs diamond" style="--mark-color: #f0abfc;"></span>Итого к оплате</span><span>${formatPrice(total)} BYN</span></div>
       `;
-      document.getElementById("confirm-btn").textContent = `Оформить заказ • ${formatPrice(total)} BYN`;
+      setConfirmBtnText(`Оформить заказ • ${formatPrice(total)} BYN`);
     }
 
     function renderCart() {
@@ -1564,7 +1633,7 @@
 
     async function submitOrder() {
       haptic(); const order = getOrderData(); if (order.items.length === 0) return;
-      const btn = document.getElementById("confirm-btn"); btn.disabled = true; btn.textContent = "Отправляем заказ...";
+      const btn = document.getElementById("confirm-btn"); btn.disabled = true; setConfirmBtnText("Отправляем заказ...");
 
       const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
       const tgUsername = user && user.username ? `@${user.username}` : "не указан";
@@ -1618,7 +1687,7 @@
       } finally { btn.disabled = false; renderCartSummary(); }
     }
 
-    applyCategoryTheme(); renderCategories(); renderPaymentOptions(); renderCatalog(); syncStocksFromSheet();
+    initSnow(); applyCategoryTheme(); renderCategories(); renderPaymentOptions(); renderCatalog(); syncStocksFromSheet();
   </script>
 </body>
 </html>
